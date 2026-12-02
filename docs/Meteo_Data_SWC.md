@@ -29,7 +29,7 @@ Notebooks:
   [0.2](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.2_1_2020-2025.html) /
   [0.3](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.3_1_2020-2025.html) /
   [0.5](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.5_1_2020-2025.html) m, and the shared
-  [profile download](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_PROFILE_2020-2025.html) they use
+  [profile download](notebooks/10_METEO/20_SCREENING/SWC/00_SWC_FF1_PROFILE_RAW_2020-2026.09.html) they use
   as a cross-check reference.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
 
