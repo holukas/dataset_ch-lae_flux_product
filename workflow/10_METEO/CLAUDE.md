@@ -16,7 +16,9 @@ numbering and substage numbering in separate spaces, so a growing substage can
 never collide with the next decade. A substage whose notebooks have no dependency
 order (`10_REFERENCE/`, `20_SCREENING/`) carries **no** numbers at all: numbering
 independent notebooks asserts an order that does not exist and leaves no
-principled answer to "what number is the new one?".
+principled answer to "what number is the new one?". One exception: the raw SWC
+profile download in `20_SCREENING/SWC/` is prefixed `00_`, because it must run
+before the depth notebooks that read its file.
 
 - **`10_REFERENCE/`** — external reference data, one notebook per station (or,
   for `REGIONAL`, per station *ensemble*). These
@@ -134,7 +136,7 @@ principled answer to "what number is the new one?".
     the maximum rise. And where one field name spans two sensors (`SWC` 0.3 m),
     the audit must be **era-split** or it correlates increments from different
     probes across the dead period and reports nonsense.
-  - **One sanctioned file output.** `SWC/SWC_FF1_PROFILE_2020-2025.ipynb`
+  - **One sanctioned file output.** `SWC/00_SWC_FF1_PROFILE_RAW_2020-2026.09.ipynb`
     downloads the five raw profile depths **once** into a parquet the five
     per-depth notebooks read as their cross-check reference, instead of each of
     them pulling the same 2.5 M records. It is raw, values-only and carries **no
@@ -142,7 +144,10 @@ principled answer to "what number is the new one?".
     download, which needs the tags that travel through screening onto the upload.
     Each depth still downloads its own target live. Re-run it before the depth
     notebooks whenever the raw record grows or is re-ingested; the readers assert
-    it covers their period so a stale file fails loudly.
+    it covers their period so a stale file fails loudly. It writes
+    `00_SWC_FF1_PROFILE_RAW_<period>.parquet`; the 2020-2025 depth notebooks read
+    `SWC_FF1_PROFILE_RAW_2020-2025.parquet`, written before the `00_` prefix.
+    The 2026 depth notebooks have no cross-check and do not read it.
   - **Copies of a notebook must re-derive their own evidence.** The per-depth SWC
     notebooks are copies of the 0.05 m one with `DEPTH` changed — but
     `REMOVE_DATES` belongs to a sensor, not to a variable, and carrying windows
