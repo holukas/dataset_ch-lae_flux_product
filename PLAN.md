@@ -42,8 +42,8 @@ stops. They bound every table below.
 |---|---|---|
 | `IRGA75` fluxes | 2004 - 12 Dec 2017, plus 17 Jan - 20 Mar 2019 | analyser removed Dec 2017; the 2019 window is the stand-in run `2019_3` |
 | `IRGA72` fluxes | 11 Jan 2016 - 30 Sep 2026 | two physical LI-7200 units, exchanged inside the 2019 gap; the Level-0 record ends 2026-10-01 00:45 at the run boundary |
-| tower meteorology, 47 m | 2004 - 30 Sep 2026 | `PA` and `LW_IN` start Sep 2005 with the CNR1 and the pressure sensor; `PREC`, `SW_OUT` and `LW_OUT` products still end 2025 |
-| soil profile FF1 | 2004 - 2025 | sensors replaced as a set on 19 Mar 2020, no overlap across the change; products not yet extended to 2026 |
+| tower meteorology, 47 m | 2004 - 30 Sep 2026 | `PA` and `LW_IN` start Sep 2005 with the CNR1 and the pressure sensor |
+| soil profile FF1 | 2004 - 30 Sep 2026 | sensors replaced as a set on 19 Mar 2020, no overlap across the change; station outage 29 Jun - 4 Jul 2026 |
 | radiometer | CNR1 Sep 2005 - Dec 2021, CNR4 from 14 Dec 2021 | logger constants updated 7 Jan 2022, 24 days later |
 
 Setup periods, their notes and the unusable windows are in `docs/Yearly_Notes.md`
@@ -55,7 +55,7 @@ and are not repeated here.
 ### 3.1 In the dataset
 
 One product notebook per variable in `workflow/10_METEO/30_PRODUCTS/`, joined by
-`99_METEO_MERGED_2004-2026.09.ipynb` (all thirteen; `08` to `13` still end 2025) and documented on a page under
+`99_METEO_MERGED_2004-2026.09.ipynb` (all thirteen, all to Sep 2026) and documented on a page under
 `docs/Meteo_Data.md`.
 
 | variable | series | period | notebook | page | state |
@@ -67,12 +67,12 @@ One product notebook per variable in `workflow/10_METEO/30_PRODUCTS/`, joined by
 | `PA` | air pressure, 47 m | 2005 - Sep 2026 | `05` | yes | done |
 | `LW_IN` | incoming longwave, 47 m | 2005 - Sep 2026 | `06` | yes | done |
 | `VPD` | vapour pressure deficit, 47 m | 2004 - Sep 2026 | `07` | yes | done |
-| `PREC` | precipitation | 2004-2025 | `08` | yes | done |
-| `SWC` | soil water content, 5 depths | 2004-2025 | `09` | yes | done |
-| `TS` | soil temperature, 7 depths | 2004-2025 | `10` | yes | done |
-| `G` | soil heat flux, forest floor, 3 plates | 2004-2025 | `11` | yes | done |
-| `SW_OUT` | outgoing (reflected) shortwave, 47 m | 2005-2025 | `12` | yes | done |
-| `LW_OUT` | outgoing (emitted) longwave, 47 m | 2005-2025 | `13` | yes | done |
+| `PREC` | precipitation | 2004 - Sep 2026 | `08` | yes | done |
+| `SWC` | soil water content, 5 depths | 2004 - Sep 2026 | `09` | yes | done |
+| `TS` | soil temperature, 7 depths | 2004 - Sep 2026 | `10` | yes | done |
+| `G` | soil heat flux, forest floor, 3 plates | 2004 - Sep 2026 | `11` | yes | done |
+| `SW_OUT` | outgoing (reflected) shortwave, 47 m | 2005 - Sep 2026 | `12` | yes | done |
+| `LW_OUT` | outgoing (emitted) longwave, 47 m | 2005 - Sep 2026 | `13` | yes | done |
 
 Six of these are re-formatted for EddyPro by
 `40_EXPORTS/EDDYPRO_BIOMET_CH-LAE_2004-2026.09.ipynb` (`TA`, `RH`, `PA`, `SW_IN`,
@@ -106,11 +106,26 @@ the extension brought:
 `07` is extended: it exports `VPD_T1_47_1` from the measured `TA` and `RH` and
 `VPD_T1_47_1_HOMOGENIZED` from their homogenised columns, and `99` merges both.
 
-Not yet extended, still reading or writing the `*_2025` files: `08` to
-`13`, `RADIATION_SENSOR_CONTINUITY`, `TA_HOMOGENIZATION_OPTIONS` and
+`08` to `13` were extended on 3 Dec 2026, with the OED and regional precipitation references and
+`TS_FF1_SCREENED_30MIN`. Their 2004-2025 values are unchanged apart from differences of at most
+0.01 K, 0.001 % VWC and 0.04 W m-2 that trace back to one record, 2016-12-31 23:45 (diive 0.93
+resolves a duplicate there differently). Fits, factors and gap-filling models use complete years
+only (`LAST_FULL_YEAR = 2025`). Found in 2026:
+
+- `TS` 0.1 m: the primary `TS_FF1_0.1_2` reads 0.4-0.5 K warm against its depth-mate and neighbours
+  from Oct 2025; flagged with `SUSPECT` code 2 (17,282 records), not corrected (decided 3 Dec 2026).
+  Cause unknown; the 2025 values before October are within the checks.
+- `SWC` 0.05 m ends on 26 Sep 2026 (failed reads from about 23 Sep), probable probe failure, no
+  fieldbook entry yet. The 2026 screening limit `minval=15.65` lies close to real dry values (15.75).
+- Both Campbell 109 thermistors at 0.05 m (`TS_FF1_0.05_3`, `_4`) show raised amplitude in 2026; not
+  the primary, no effect on the product.
+- `PREC` 2026 catch ratio is lower, mainly because more precipitation fell on cold days; liquid-day
+  ratio within the normal range.
+
+Not yet extended, still reading the `*_2025` files: `RADIATION_SENSOR_CONTINUITY`, `TA_HOMOGENIZATION_OPTIONS` and
 `build_meteo_dashboard.py` (whose paths `build_calendar_explorer.py` imports). The
 `90_OVERVIEW` notebooks `METEO_TA`, `METEO_SW_IN` and `METEO_VPD` read the `*_2004-2026.09`
-products and cover 2004-2025.
+products and cover 2004-2025; rerun 3 Dec 2026, unchanged. No overview exists for `08` to `13`.
 
 Open method items from the review of the extended notebooks:
 
