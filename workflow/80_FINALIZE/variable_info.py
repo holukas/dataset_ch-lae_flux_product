@@ -293,7 +293,8 @@ METEO_FLAGS = {
     'SOURCE': 'Source flag of {v}: which sensor, record or calibration each value comes from',
     'MISSING': 'Flag of {v}: measured or reconstructed values',
     'METHOD': 'Method flag of {v}: measured (and by which sensor generation) or modelled',
-    'SUSPECT': 'Flag of {v} for the period in which the early soil profile disagreed with itself',
+    'SUSPECT': ('Suspect flag of {v} (0 = no indication; 1 = the early soil profile disagreed with '
+                'itself; 2 = the primary sensor departs from its neighbours, values kept, not corrected)'),
     'NPLATES': 'Number of heat flux plates behind each value of {v}',
     'INSTRUMENT': 'Instrument flag of {v}: which radiometer and calibration constant',
 }
