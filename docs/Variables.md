@@ -94,4 +94,5 @@ Column suffixes:
 - `_HOMOGENIZED`: corrected for sensor changes, so the record is consistent over time.
 - `_gfXG`, `_GAPFILLED`: gap-filled.
 
-`PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 and are empty in 2026.
+In FP2026.1, `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 and are
+empty in 2026. In FP2026.2 they run to 30 September 2026, like the other meteo columns.

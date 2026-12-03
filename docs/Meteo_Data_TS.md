@@ -1,18 +1,29 @@
 # Soil temperature at the forest floor
 
-Half-hourly soil temperature at seven depths of the `FF1` profile at CH-LAE, 2004-2025. The file
-is `10_METEO_TS_FF1_2004-2025` (parquet and CSV): **373,728 records** on a continuous 30-minute
-index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local time (UTC+01:00, no daylight
-saving), from 2004-09-07 00:15 to 2025-12-31 23:45. Values are in **°C**. The index begins in
-September 2004 because the soil record begins then.
+Half-hourly soil temperature at seven depths of the `FF1` profile at CH-LAE, 2004 to September
+2026. The file is `10_METEO_TS_FF1_2004-2026.09` (parquet and CSV): **386,832 records** on a
+continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local time
+(UTC+01:00, no daylight saving), from 2004-09-07 00:15 to 2026-09-30 23:45. 2026 is a partial
+year (January to September). Values are in **°C**. The index begins in September 2004 because the
+soil record begins then.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026. The extension to 30 September 2026 is in progress. Both carry the
-seven overall columns and their flags, not the eighteen individual channels.
+The product is part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Version_FP2026.1.html) contains it only to 31 December 2025 and is empty in 2026;
+[FP2026.2](Version_FP2026.2.html) contains it to 30 September 2026. The merged product and the
+releases carry the seven overall columns and their flags, not the eighteen individual channels.
+
+The depth-mate offsets and the gap-fill models are fitted on complete years only (to 2025), so the
+values of 2004-2025 are those of the version that ends in 2025, with three exceptions:
+
+- at one record, 2016-12-31 23:45, where the two early file groups overlap, the early channels at
+  0.05, 0.1 and 0.15 m differ by at most 0.006 K;
+- modelled values of 2010-2024 differ by at most 0.009 K;
+- from 1 October 2025, the 0.1 m column carries the new `SUSPECT` code `2` (see below).
 
 The interactive dashboards summarise one depth each (coverage, provenance, seasonality,
-distributions, extremes and trends). They are standalone files and work offline:
+distributions, extremes and trends). They are standalone files and work offline. They are still
+built from the 2004-2025 version of the product and end in December 2025:
 [0.05](dashboards/METEO_TS_0.05_dashboard.html) /
 [0.1](dashboards/METEO_TS_0.1_dashboard.html) /
 [0.15](dashboards/METEO_TS_0.15_dashboard.html) /
@@ -24,15 +35,16 @@ measured, so 0.15 m ends in 2020, and 0.2 m and 0.6 m begin in 2021.
 
 Notebooks:
 
-- [`10_METEO_TS_FF1`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2025.html): builds the
+- [`10_METEO_TS_FF1`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2026.09.html): builds the
   product. It reconciles the channels, splices the sensor generations, fills the gaps and tests
   the record for breaks.
-- [`TS_FF1_SCREENED_30MIN`](notebooks/10_METEO/30_PRODUCTS/TS_FF1_SCREENED_30MIN_2004-2025.html):
+- [`TS_FF1_SCREENED_30MIN`](notebooks/10_METEO/30_PRODUCTS/TS_FF1_SCREENED_30MIN_2004-2026.09.html):
   downloads the screened channels the product is built from.
 - [`TS_FF1_GAPFILL_ML_COMPARISON`](notebooks/10_METEO/30_PRODUCTS/TS_FF1_GAPFILL_ML_COMPARISON.html):
   the comparison that chose the gap-filling method.
-- The thirteen screening notebooks of the current profile, one per channel, under
-  `10_METEO/20_SCREENING/TS/` in the [notebook index](notebooks/index.html).
+- The screening notebooks of the thirteen channels of the current profile, two per channel (to
+  2025, and January to September 2026), under `10_METEO/20_SCREENING/TS/` in the
+  [notebook index](notebooks/index.html).
 - [`Meteo_Data_SWC`](Meteo_Data_SWC.html): soil water content of the same profile. Its June 2015
   break is attributed using this variable.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
@@ -47,7 +59,7 @@ The file holds two kinds of column.
   screened measurements, one sensor each, with gaps where that sensor was down. Use them for the
   record of a single instrument.
 
-**Filter on `FLAG_..._METHOD` before analysis.** At 0.3 m and 0.5 m about **47 % of the overall
+**Filter on `FLAG_..._METHOD` before analysis.** At 0.3 m and 0.5 m about **45 % of the overall
 column is modelled**, because those depths had no sensor between March 2010 and April 2020.
 
 **Do not compute a diurnal or seasonal amplitude across April 2020.** The levels are reconciled,
@@ -60,13 +72,13 @@ but the amplitudes are not: they differ by a factor of three at 0.05 m.
 Thirty-five columns: eighteen individual channels, seven overall columns, seven `METHOD` flags and
 three `SUSPECT` flags. `<d>` is one of `0.05`, `0.1`, `0.15`, `0.2`, `0.3`, `0.5`, `0.6`.
 
-: Columns of `10_METEO_TS_FF1_2004-2025`. {#tbl-ts-cols}
+: Columns of `10_METEO_TS_FF1_2004-2026.09`. {#tbl-ts-cols}
 
 | column | unit | description |
 |---|---|---|
 | `TS_FF1_<d>_HOMOGENIZED_GAPFILLED` | °C | One series per depth: the depth's sensors reconciled into one record, the generation step removed where measurable, gaps filled from the other depths. |
 | `FLAG_..._METHOD` | - | Whether each value was measured, and by which generation, or modelled. |
-| `FLAG_..._SUSPECT` | - | `1` where the early profile disagreed with itself. Only at 0.05, 0.1 and 0.15 m. |
+| `FLAG_..._SUSPECT` | - | `1` where the early profile disagreed with itself; `2` where the current primary at 0.1 m reads warm against its neighbours. Only at 0.05, 0.1 and 0.15 m. |
 | eighteen `TS_FF1_*` / `TS_PRF_FF1_*` | °C | The individual screened channels, one sensor each. Never gap-filled. |
 
 ### `FLAG_TS_FF1_<d>_HOMOGENIZED_GAPFILLED_METHOD`
@@ -77,8 +89,8 @@ Keep `METHOD` `1` or `2` for measured values only.
 
 | code | meaning | 0.05 m | 0.1 m | 0.15 m | 0.2 m | 0.3 m | 0.5 m | 0.6 m |
 |---|---|---|---|---|---|---|---|---|
-| 0 | no value | 21,398 | 21,398 | 104,050 | 274,381 | 21,398 | 21,398 | 274,381 |
-| 1 | measured, current profile | 99,347 | 98,611 | 0 | 98,571 | 98,692 | 98,590 | 98,617 |
+| 0 | no value | 21,635 | 21,635 | 117,154 | 274,618 | 21,635 | 21,635 | 274,618 |
+| 1 | measured, current profile | 112,214 | 111,478 | 0 | 111,438 | 111,559 | 111,457 | 111,484 |
 | 2 | measured, early profile | 252,848 | 252,880 | 269,389 | 0 | 88,151 | 88,188 | 0 |
 | 3 | modelled, nearest contributing depth ≤ 0.15 m away | 98 | 802 | 252 | 0 | 164,795 | 0 | 0 |
 | 4 | modelled, nearest contributing depth further away | 37 | 37 | 37 | 776 | 692 | 165,552 | 730 |
@@ -88,10 +100,31 @@ ranking: the fill uses every available depth at once, so a `4` is not necessaril
 
 ### `FLAG_TS_FF1_<d>_HOMOGENIZED_GAPFILLED_SUSPECT`
 
-`1` marks the period in which the three channels of the early profile disagreed with each other
-beyond their own seasonal norm. The flag exists at three depths and covers 8,121 to 20,297
-records between January 2009 and May 2012. **Filter on it before using the early era
-quantitatively.**
+The flag exists at 0.05, 0.1 and 0.15 m and has two codes. `0` means no indication.
+
+: Suspect codes, periods and record counts. {#tbl-ts-suspect}
+
+| code | meaning | depth | period | records |
+|---|---|---|---|---|
+| 1 | the three channels of the early profile disagreed with each other beyond their own seasonal norm | 0.05 m | 2009-01-26 to 2011-09-29 | 20,297 |
+| 1 | as above | 0.1 m | 2009-07-05 to 2012-05-05 | 8,121 |
+| 1 | as above | 0.15 m | 2009-01-30 to 2012-04-12 | 13,219 |
+| 2 | the current primary `TS_FF1_0.1_2` reads warm against its depth-mate and the neighbouring depths; not corrected | 0.1 m | 2025-10-01 to 2026-09-30 | 17,282 |
+
+**Filter on code `1` before using the early era quantitatively.**
+
+Code `2` marks the records of the 0.1 m column that come from the primary `TS_FF1_0.1_2` (a
+TEROS 12) in the months in which it departs from its depth-mate `TS_FF1_0.1_1` by more than
+0.3 K, against the same month of 2020-2024, and from the primaries at 0.05 m and 0.2 m in the same
+direction. The largest monthly departure from the depth-mate in 2020-2024 is 0.26 K. Over January
+to September 2026, the primary reads 0.49 K warmer relative to its depth-mate than in the same
+months of the complete years, and 0.40 K and 0.45 K warmer relative to the primaries at 0.05 m
+and 0.2 m. The depth-mate departs from those primaries by at most 0.1 K. The 0.1 m column
+therefore reads about 0.4 to 0.5 K warm from October 2025. In January to September 2025 the
+departure from the depth-mate is at most 0.16 K and is not flagged. The values are not corrected:
+the drift develops over months rather than at a date, the fieldbook records no intervention on
+the probe, and nothing outside the profile measures 0.1 m. `TS_FF1_0.1_1`, exported beside the
+column, does not drift, but it is a more damped sensor that behaves like one at about 0.2 m.
 
 ## Coverage
 
@@ -99,19 +132,19 @@ quantitatively.**
 
 | depth | span | coverage of the file | coverage within its span | measured | modelled | range |
 |---|---|---|---|---|---|---|
-| 0.05 m | 2004-09-07 to 2025-12-31 | 94.3 % | 94.3 % | 99.96 % | 0.04 % | −3.6 to 28.8 |
-| 0.1 m | 2004-09-07 to 2025-12-31 | 94.3 % | 94.3 % | 99.8 % | 0.2 % | −0.7 to 22.8 |
-| 0.15 m | 2004-09-07 to 2021-03-24 | 72.2 % | 93.0 % | 99.9 % | 0.1 % | 0.1 to 19.9 |
-| 0.2 m | 2020-04-10 to 2025-12-31 | 26.6 % | 99.0 % | 99.2 % | 0.8 % | 1.8 to 19.2 |
-| 0.3 m | 2004-09-07 to 2025-12-31 | 94.3 % | 94.3 % | 53.0 % | 47.0 % | 1.2 to 18.9 |
-| 0.5 m | 2004-09-07 to 2025-12-31 | 94.3 % | 94.3 % | 53.0 % | 47.0 % | 1.7 to 17.2 |
-| 0.6 m | 2020-04-10 to 2025-12-31 | 26.6 % | 99.0 % | 99.3 % | 0.7 % | 3.6 to 16.9 |
+| 0.05 m | 2004-09-07 to 2026-09-30 | 94.4 % | 94.4 % | 99.96 % | 0.04 % | −3.6 to 28.8 |
+| 0.1 m | 2004-09-07 to 2026-09-30 | 94.4 % | 94.4 % | 99.8 % | 0.2 % | −0.7 to 22.8 |
+| 0.15 m | 2004-09-07 to 2021-03-24 | 69.7 % | 93.0 % | 99.9 % | 0.1 % | 0.1 to 19.9 |
+| 0.2 m | 2020-04-10 to 2026-09-30 | 29.0 % | 98.9 % | 99.3 % | 0.7 % | 1.8 to 19.2 |
+| 0.3 m | 2004-09-07 to 2026-09-30 | 94.4 % | 94.4 % | 54.7 % | 45.3 % | 1.2 to 19.1 |
+| 0.5 m | 2004-09-07 to 2026-09-30 | 94.4 % | 94.4 % | 54.7 % | 45.3 % | 1.7 to 17.6 |
+| 0.6 m | 2020-04-10 to 2026-09-30 | 29.0 % | 98.9 % | 99.3 % | 0.7 % | 3.6 to 17.7 |
 
 The spans differ because the sensors did: **0.15 m exists only in the early profile**, **0.2 m and
 0.6 m only from 2020**, and the other depths span the whole record.
 
-Where one depth has no value, no depth has. **5.7 % of records are missing at every depth at
-once**, during station outages of the early era. The four longest are:
+Where one depth has no value, no depth has. **5.6 % of records are missing at every depth at
+once**, mostly during station outages of the early era. The four longest are:
 
 - 124 days from February 2011;
 - 93 days from March 2009;
@@ -120,6 +153,10 @@ once**, during station outages of the early era. The four longest are:
 
 The site record names two of them: a failed logger, and a fuse that slipped out of the
 battery-powered forest-floor station.
+
+In January to September 2026 every depth column is measured by its primary channel and nothing is
+modelled. The only gaps, 1.8 % of those months, are missing at every depth at once; 232 of the 237
+half-hours are the station outage from 2026-06-29 05:15 to 2026-07-04 00:45.
 
 ***
 
@@ -177,7 +214,9 @@ from the shallow ones alone.
 
 Each depth is filled only within its own measured span and is not extrapolated. This is why
 0.2 m and 0.6 m have no values before 2020, and 0.15 m none after March 2021. Within a span, the
-only remaining gaps are the station outages. The individual channels are never filled.
+only remaining gaps are the station outages. The individual channels are never filled. The fit
+uses complete years only (to 2025), so the partial year 2026 does not change a filled value of an
+earlier year.
 
 ## Known limitations
 
@@ -185,19 +224,29 @@ only remaining gaps are the station outages. The individual channels are never f
   to the surface than the current ones at the same nominal depth. The diurnal and seasonal
   amplitude therefore changes with the hardware, by a factor of three at 0.05 m. No correction is
   applied to the amplitudes.
-- **Records between January 2009 and May 2012 carry the `SUSPECT` flag.** The three early
+- **Records between January 2009 and May 2012 carry `SUSPECT` code `1`.** The three early
   channels differ from one another by 1.5 to 3.5 K over that period, and which of them is wrong
   cannot be established. Filter on the flag before using those years quantitatively.
+- **The 0.1 m column reads about 0.4 to 0.5 K warm from October 2025.** Its primary,
+  `TS_FF1_0.1_2`, has drifted warm against its depth-mate and the neighbouring depths. The records
+  carry `SUSPECT` code `2` and are not corrected. The drift begins in 2025; the smaller departure
+  of January to September 2025 is not flagged.
+- **Both Campbell 109 thermistors at 0.05 m show a raised daily amplitude in 2026.** The median
+  summer daily amplitude of `TS_FF1_0.05_3` is 1.77 K in 2026, against 0.86 to 1.08 K in
+  2021-2025, and that of `TS_FF1_0.05_4` is 8.4 K, against 1.4 to 1.6 K. Neither is the
+  primary, and neither supplies a 2026 value of the 0.05 m column. Both sit beside the soil
+  heat-flux plates, not in the profile pit; the two 0.05 m probes of the pit keep their earlier
+  amplitude. Their individual channels are exported as screened.
 - **The deep columns have no usable diurnal cycle.** At 0.5 m and 0.6 m the sensors report in
   steps of 0.1 K, and the median summer daily amplitude at those depths is 0.10 K, one reporting
   step. A diurnal cycle in the deep columns reflects the instrument resolution, not the soil.
-- **Nearly half of 0.3 m and 0.5 m is modelled.** Both are 47 % modelled over the file, almost
+- **Nearly half of 0.3 m and 0.5 m is modelled.** Both are 45 % modelled over the file, almost
   all of it in the ten years between March 2010 and April 2020 when no sensor existed at those
   depths. These values are estimates from the other depths.
 - **Depths are not replicates.** They share a logger, a power supply and a data bus, so they fail
   together. They measure different soil, however, and the differences between them are real.
 - **The early era was screened once, with the deprecated MeteoScreeningTool, and never
-  re-screened.** The thirteen screening notebooks cover the current channels only. The product
+  re-screened.** The screening notebooks cover the thirteen current channels only. The product
   notebook checks the early era for physical consistency but does not re-screen it.
 - **Some early field names do not describe their content.** All thirteen below are excluded from
   this product. In the raw database, do not take these names at face value.

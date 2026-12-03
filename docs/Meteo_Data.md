@@ -1,8 +1,8 @@
 # Meteo Data
 
 Thirteen meteo products from the CH-LAE tower and the forest-floor soil profile. Each is a
-half-hourly file with value columns and provenance flags. Products `01` to `07` run to
-30 September 2026; products `08` to `13` still end on 31 December 2025. This page covers
+half-hourly file with value columns and provenance flags. All products run to
+30 September 2026. This page covers
 what all products share. Each variable has its own page with its columns, units, coverage,
 flag codes and known limitations.
 
@@ -50,11 +50,10 @@ Notebook `99` joins all thirteen products onto one half-hourly index. The file i
 The values are exactly what each product notebook exported. The merge computes and corrects
 nothing.
 
-- **`01` to `07`** (`SW_IN`, `TA`, `PPFD_IN`, `RH`, `PA`, `LW_IN`, `VPD`) run to
-  30 September 2026.
-- **`08` to `13`** (`PREC`, `SWC`, `TS`, `G`, `SW_OUT`, `LW_OUT`) still end on
-  31 December 2025. Their columns are `NaN` from January to September 2026 until their
-  notebooks are extended.
+- All thirteen products run to 30 September 2026. `08` to `13` (`PREC`, `SWC`, `TS`, `G`,
+  `SW_OUT`, `LW_OUT`) were extended from 31 December 2025 on 3 December 2026. Their
+  2004-2025 values are unchanged, apart from differences below 0.01 K (`TS`), 0.001 % VWC
+  (`SWC`) and 0.04 W m^-2^ (`G`) that trace back to one record, 2016-12-31 23:45.
 - For `TS` and `G` the merged file carries only the reconciled series: one per depth, and
   one plate mean. The individual channels and plates remain in the product files.
 
@@ -63,9 +62,10 @@ unit, range and flag codes, and why each series has gaps. Use the column list th
 page does not repeat it.
 
 **FP2026.1 carries all 61 meteo columns** of the merged file, cut to the FP2026.1 period,
-1 January 2016 to 30 September 2026. The six products that end in 2025 are therefore empty
-in FP2026.1 for January to September 2026. FP2026.2, in progress, covers 2004 to
-September 2026, the full period of the merged file. See [Dataset versions](Dataset_Versions.html).
+1 January 2016 to 30 September 2026. It was built before `08` to `13` were extended, so
+`PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` are empty in FP2026.1 from January to
+September 2026. FP2026.2, in progress, covers 2004 to September 2026 with all thirteen
+products complete. See [Dataset versions](Dataset_Versions.html).
 
 ## Calendar explorer
 
@@ -120,16 +120,16 @@ carrying a value; flag columns are defined at every record. `<d>` is the depth i
 | `LW_IN_T1_47_1` | W m^-2^ | 2005-Sep 2026 | 98.7 % | `SOURCE`, gaps left in |
 | `VPD_T1_47_1` | kPa | 2004-Sep 2026 | 100 % | `ISFILLED` + `SOURCE` |
 | `VPD_T1_47_1_HOMOGENIZED` | kPa | 2004-Sep 2026 | 100 % | `ISFILLED` + `SOURCE` |
-| `PREC_TOT_T1_47_1` | mm (30 min) | 2004-2025 | 99.4 % | `SOURCE` + `ISFILLED` |
-| `PREC_TOT_T1_47_1_HOMOGENIZED` | mm (30 min) | 2004-2025 | 99.4 % | `SOURCE` + `ISFILLED` |
-| `SWC_FF1_<d>_1`, depths 0.05 / 0.1 / 0.2 / 0.3 / 0.5 m | % VWC | 2004-2025 | 26-96 % | `SOURCE` |
-| `SWC_FF1_<d>_1_HOMOGENIZED`, the four depths above 0.5 m | % VWC | 2004-2025 | 81-96 % | `SOURCE` |
-| `TS_FF1_<d>_HOMOGENIZED_GAPFILLED`, depths 0.05 / 0.1 / 0.15 / 0.2 / 0.3 / 0.5 / 0.6 m | °C | 2004-2025 | 27-94 % | `METHOD` + `SUSPECT` |
-| eighteen individual `TS_FF1_*` / `TS_PRF_FF1_*` channels | °C | 2004-2025 | 21-72 % | none, raw as screened |
-| `G_FF1_0.05_<n>`, three plates | W m^-2^ | 2004-2025 | 73-96 % | `SOURCE` |
-| `G_FF1_0.05_HOMOGENIZED`, the plate mean | W m^-2^ | 2004-2025 | 94.5 % | `NPLATES` |
-| `SW_OUT_T1_47_1` | W m^-2^ | 2005-2025 | 98.8 % | `INSTRUMENT` + `SOURCE` |
-| `LW_OUT_T1_47_1` | W m^-2^ | 2005-2025 | 98.1 % | `SOURCE`, gaps left in |
+| `PREC_TOT_T1_47_1` | mm (30 min) | 2004-Sep 2026 | 99.4 % | `SOURCE` + `ISFILLED` |
+| `PREC_TOT_T1_47_1_HOMOGENIZED` | mm (30 min) | 2004-Sep 2026 | 99.4 % | `SOURCE` + `ISFILLED` |
+| `SWC_FF1_<d>_1`, depths 0.05 / 0.1 / 0.2 / 0.3 / 0.5 m | % VWC | 2004-Sep 2026 | 29-96 % | `SOURCE` |
+| `SWC_FF1_<d>_1_HOMOGENIZED`, the four depths above 0.5 m | % VWC | 2004-Sep 2026 | 81-96 % | `SOURCE` |
+| `TS_FF1_<d>_HOMOGENIZED_GAPFILLED`, depths 0.05 / 0.1 / 0.15 / 0.2 / 0.3 / 0.5 / 0.6 m | °C | 2004-Sep 2026 | 29-94 % | `METHOD` + `SUSPECT` |
+| eighteen individual `TS_FF1_*` / `TS_PRF_FF1_*` channels | °C | 2004-Sep 2026 | 23-70 % | none, raw as screened |
+| `G_FF1_0.05_<n>`, three plates | W m^-2^ | 2004-Sep 2026 | 71-96 % | `SOURCE` |
+| `G_FF1_0.05_HOMOGENIZED`, the plate mean | W m^-2^ | 2004-Sep 2026 | 94.6 % | `NPLATES` |
+| `SW_OUT_T1_47_1` | W m^-2^ | 2005-Sep 2026 | 98.8 % | `INSTRUMENT` + `SOURCE` |
+| `LW_OUT_T1_47_1` | W m^-2^ | 2005-Sep 2026 | 98.1 % | `SOURCE`, gaps left in |
 
 Flag names are given by their suffix; the full column is `FLAG_<variable>_<suffix>`.
 
@@ -202,12 +202,12 @@ Each notebook documents its own decisions and the evidence behind them:
 [`05` `PA`](notebooks/10_METEO/30_PRODUCTS/05_METEO_PA_2005-2026.09.html),
 [`06` `LW_IN`](notebooks/10_METEO/30_PRODUCTS/06_METEO_LW_IN_2005-2026.09.html),
 [`07` `VPD`](notebooks/10_METEO/30_PRODUCTS/07_METEO_VPD_2004-2026.09.html),
-[`08` `PREC`](notebooks/10_METEO/30_PRODUCTS/08_METEO_PREC_2004-2025.html),
-[`09` `SWC`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2025.html),
-[`10` `TS`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2025.html),
-[`11` `G`](notebooks/10_METEO/30_PRODUCTS/11_METEO_G_FF1_2004-2025.html),
-[`12` `SW_OUT`](notebooks/10_METEO/30_PRODUCTS/12_METEO_SW_OUT_2005-2025.html),
-[`13` `LW_OUT`](notebooks/10_METEO/30_PRODUCTS/13_METEO_LW_OUT_2005-2025.html), and
+[`08` `PREC`](notebooks/10_METEO/30_PRODUCTS/08_METEO_PREC_2004-2026.09.html),
+[`09` `SWC`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2026.09.html),
+[`10` `TS`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2026.09.html),
+[`11` `G`](notebooks/10_METEO/30_PRODUCTS/11_METEO_G_FF1_2004-2026.09.html),
+[`12` `SW_OUT`](notebooks/10_METEO/30_PRODUCTS/12_METEO_SW_OUT_2005-2026.09.html),
+[`13` `LW_OUT`](notebooks/10_METEO/30_PRODUCTS/13_METEO_LW_OUT_2005-2026.09.html), and
 [`99`](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), the merge.
 Unnumbered notebooks beside them export nothing; each settles one question, such as
 [`RADIATION_SENSOR_CONTINUITY`](notebooks/10_METEO/30_PRODUCTS/RADIATION_SENSOR_CONTINUITY.html).

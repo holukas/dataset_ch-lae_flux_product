@@ -91,4 +91,6 @@ Two changes were prepared after the first runs of FP2026.2 and are applied since
   nights they keep, not in the turbulence they measure
   ([Threshold constraints](L3.3_Constraints.md)).
 
-Also planned: the extension of `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` to September 2026.
+All thirteen meteo products run to 30 September 2026. `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and
+`LW_OUT`, which end on 31 December 2025 in FP2026.1, were extended on 3 December 2026
+([Meteo Data](Meteo_Data.md)).

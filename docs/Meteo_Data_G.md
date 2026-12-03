@@ -1,32 +1,39 @@
 # Soil heat flux at the forest floor
 
 Half-hourly soil heat flux from the three Hukseflux HFP01 plates of the `FF1` forest-floor station
-at CH-LAE, 2004-2025. The file is `11_METEO_G_FF1_2004-2025` (parquet and CSV): **373,728
-records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local
-time (UTC+01:00, no daylight saving), from 2004-09-07 00:15 to 2025-12-31 23:45. The index begins
-in September 2004 because the plate record begins then. Values are in **W m^-2^**, and **positive
-means heat moving down into the soil**.
+at CH-LAE, September 2004 to September 2026. The file is `11_METEO_G_FF1_2004-2026.09` (parquet and
+CSV): **386,832 records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the
+half-hour), in local time (UTC+01:00, no daylight saving), from 2004-09-07 00:15 to 2026-09-30
+23:45. The index begins in September 2004 because the plate record begins then. 2026 holds January
+to September only. Values are in **W m^-2^**, and **positive means heat moving down into the
+soil**.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026; the extension to 30 September 2026 is in progress. Both contain the
-reconciled column `G_FF1_0.05_HOMOGENIZED` and its `NPLATES` flag, not the three plate columns.
+The series runs to 30 September 2026, and so does its part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Dataset_Versions.html), already released, contains it only to 31 December 2025 and is
+`NaN` from 1 January 2026. FP2026.2 contains it to 30 September 2026. The releases and the merged
+product contain the reconciled column `G_FF1_0.05_HOMOGENIZED` and its `NPLATES` flag, not the
+three plate columns.
 
 The [interactive dashboard](dashboards/METEO_G_dashboard.html) summarises the reconciled column
-(coverage, provenance, seasonality, distributions, extremes and trends). The three plate columns
-are shown in the notebook only.
+(coverage, provenance, seasonality, distributions, extremes and trends). It is still built from the
+2004-2025 version of the product and ends in December 2025. The three plate columns are shown in
+the notebook only.
 
 Notebooks:
 
-- [`11_METEO_G_FF1`](notebooks/10_METEO/30_PRODUCTS/11_METEO_G_FF1_2004-2025.html) builds the
+- [`11_METEO_G_FF1`](notebooks/10_METEO/30_PRODUCTS/11_METEO_G_FF1_2004-2026.09.html) builds the
   product. It separates the acquisition changes from the field renames in the database, tests the
   declared depth, derives the scale correction and measures what the correction leaves.
-- The screening notebooks of the two plates still in use after the 2021 rebuild,
-  [plate 1](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_1_2021-2025.html) and
-  [plate 2](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_2_2021-2025.html), apply each plate's
-  absolute limits to the raw record.
-- [`10_METEO_TS_FF1`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2025.html) and
-  [`09_METEO_SWC_FF1`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2025.html) are the soil
+- The screening notebooks of the two plates still in use after the 2021 rebuild: plate 1
+  ([2021-2025](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_1_2021-2025.html),
+  [2026](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_1_2026.09.html)) and plate 2
+  ([2021-2025](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_2_2021-2025.html),
+  [2026](notebooks/10_METEO/20_SCREENING/G/G_FF1_0.05_2_2026.09.html)). In 2021-2025 they apply
+  each plate's absolute limits to the raw record. In 2026 they apply rolling outlier tests and no
+  absolute limit.
+- [`10_METEO_TS_FF1`](notebooks/10_METEO/30_PRODUCTS/10_METEO_TS_FF1_2004-2026.09.html) and
+  [`09_METEO_SWC_FF1`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2026.09.html) are the soil
   temperature and soil water content of the same profile. They are used for the depth test and the
   storage-term estimate and contribute no values to this product.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
@@ -58,7 +65,7 @@ energy-balance closure computed from these columns is a closure at 0.05 m, not a
 Eight columns: a value and a source flag for each of the three plates, then the reconciled column
 and its plate-count flag. `<n>` is one of `1`, `2`, `3`.
 
-: Columns of `11_METEO_G_FF1_2004-2025`. {#tbl-g-cols}
+: Columns of `11_METEO_G_FF1_2004-2026.09`. {#tbl-g-cols}
 
 | column | unit | description |
 |---|---|---|
@@ -80,15 +87,15 @@ belong to no setup, and code `0` is no measurement.
 
 | code | acquisition setup | plate 1 | plate 2 | plate 3 |
 |---|---|---|---|---|
-| 0 | no measurement: a gap, or after this plate was removed | 16,418 | 21,571 | 99,069 |
+| 0 | no measurement: a gap, or after this plate was removed | 16,655 | 21,808 | 112,173 |
 | 1 | original forest-floor acquisition, screened with the MeteoScreeningTool | 115,738 | 101,558 | 120,055 |
 | 2 | the same station after the 2012 reconfiguration, MeteoScreeningTool | 154,604 | 152,837 | 154,604 |
-| 3 | after the March 2021 logger-box rebuild, screened with diive | 82,648 | 82,652 | 0 |
+| 3 | after the March 2021 logger-box rebuild, screened with diive | 95,515 | 95,519 | 0 |
 | 4 | the 2012 reconfiguration itself: recorded, but on neither setup's scale | 0 | 519 | 0 |
 | 5 | the plate read with reversed sign | 4,320 | 14,591 | 0 |
 
 Code `1` runs from the start of the record to 2012-03-22 08:45, code `2` from 2012-04-12 13:45 to
-2021-03-24 09:45, and code `3` from 2021-03-26 15:15. Plate 3 was removed at the rebuild. It has no
+2021-03-24 09:45, and code `3` from 2021-03-26 15:15 to the end of the record. Plate 3 was removed at the rebuild. It has no
 code `3`, and its flag is `0` from then on because there is no instrument.
 
 Code `5` marks three periods, all in the original acquisition (see
@@ -100,23 +107,24 @@ Code `5` marks three periods, all in the original acquisition (see
 
 | code | meaning | records | share |
 |---|---|---|---|
-| 0 | neither contributing plate had a usable value | 20,734 | 5.5 % |
-| 1 | one of the two: the other has a gap, or its record belongs to no setup | 15,951 | 4.3 % |
-| 2 | both plates | 337,043 | 90.2 % |
+| 0 | neither contributing plate had a usable value | 20,971 | 5.4 % |
+| 1 | one of the two: the other has a gap, or its record belongs to no setup | 15,951 | 4.1 % |
+| 2 | both plates | 349,910 | 90.5 % |
 
 The count never reaches `3`, because plate 3 is excluded from this column over the whole record
 (see [The reconciled column](#the-reconciled-column)).
 
 ## Coverage
 
-: Coverage and range of each exported column over the full 2004-2025 index. {#tbl-g-cov}
+: Coverage and range of each exported column over the full index, 2004-09-07 to 2026-09-30, in
+W m^-2^. Mean and sd are over the complete years to 2025. {#tbl-g-cov}
 
 | column | coverage | range | mean | sd |
 |---|---|---|---|---|
-| `G_FF1_0.05_1` | 95.6 % | −90.7 to 84.1 | −1.33 | 5.99 |
-| `G_FF1_0.05_2` | 94.2 % | −84.5 to 129.3 | −1.26 | 5.78 |
-| `G_FF1_0.05_3` | 73.5 % | −65.9 to 100.6 | −5.03 | 9.93 |
-| `G_FF1_0.05_HOMOGENIZED` | 94.5 % | −80.6 to 45.6 | −0.37 | 5.15 |
+| `G_FF1_0.05_1` | 95.7 % | −90.7 to 84.1 | −1.33 | 5.99 |
+| `G_FF1_0.05_2` | 94.4 % | −84.5 to 129.3 | −1.26 | 5.78 |
+| `G_FF1_0.05_3` | 71.0 % | −65.9 to 100.6 | −5.03 | 9.93 |
+| `G_FF1_0.05_HOMOGENIZED` | 94.6 % | −80.6 to 45.6 | −0.37 | 5.15 |
 
 Plate 3 has the lowest coverage because it has no instrument after March 2021. Its mean is
 furthest from zero because its zero point drifted. Otherwise the plates fail together, because
@@ -129,6 +137,10 @@ outages in which no plate measured:
 
 Across the three plate columns, 31 gaps exceed five days. In the early era the forest-floor logger
 ran on a battery, so a flat battery or a slipped fuse stopped the whole station.
+
+In January to September 2026 both plates measured 12,867 of 13,104 half-hours (98.2 %). The only
+gap longer than a day is a station outage from 29 June 05:15 to 4 July 00:45 (4.8 days), at both
+plates. The maintenance record files it under both plates.
 
 ***
 
@@ -170,7 +182,8 @@ stay ordinary in size and keep a daily cycle, so limit tests pass them.
 
 Heat moves into the soil around midday and out at night, so a plate's mean day must be higher at
 midday than at night. The product checks this for each plate and calendar month separately. Twelve
-plate-months fail, the weakest at −1.16 W m^-2^. The other 673 are all above −0.34 W m^-2^.
+plate-months fail, the weakest at −1.16 W m^-2^. The other 691 outside the three periods are all
+above −0.34 W m^-2^. All 18 plate-months of 2026 pass, at +1.16 to +6.81 W m^-2^.
 
 : The three periods in which a plate read with reversed sign. All carry source flag `5`. {#tbl-g-reversed}
 
@@ -188,7 +201,7 @@ The periods are whole calendar months. Plate 2 reverses within one half-hour, on
 between 09:15 and 09:45, when it steps by −17 W m^-2^ while plate 1 does not move. The month of the
 change is excluded with the rest.
 
-**The values are not negated.** Negated, these periods lie 5.0 to 10.8 W m^-2^ from the same
+**The values are not negated.** Negated, these periods lie 4.4 to 13.2 W m^-2^ from the same
 plate's readings in the same calendar months of the nearest unaffected years of the same setup.
 Over July to December 2011, for example, plate 2 as measured is at −8.4 W m^-2^, close to plate 1
 at −9.0. Negated it would be +8.4, while the plate normally reads about −4.8. A swapped wire
@@ -216,9 +229,9 @@ plate was rewired backwards at a boundary.
 
 **The forest-floor rewiring of 25 June 2015** stepped soil water content by about 3.9 % VWC but
 left no measurable trace here. The change in each plate's spread across that date stays within
-what late June ordinarily shows. The comparison rests on twelve to seventeen years and is
-one-sided (a rewiring would raise the spread, not lower it), so the date is unremarkable rather
-than cleared.
+what late June ordinarily shows. The comparison rests on twelve to eighteen years, 2026 included,
+and is one-sided (a rewiring would raise the spread, not lower it), so the date is unremarkable
+rather than cleared.
 
 ***
 
@@ -245,15 +258,18 @@ The correction has two terms, applied in this order.
    They are smaller than these level differences because the gain, applied first, also moves the
    mean.
 
-Both terms are fitted on climatology alone. No service measures soil heat flux at this plot, the
-setups do not overlap by a single half-hour, and all three plates change together at both
-boundaries. Only the near-zero annual mean ties the additive term to something outside the
-record. The gain has no such anchor.
+Both terms are fitted on climatology alone, over the complete years to 2025. No service measures
+soil heat flux at this plot, the setups do not overlap by a single half-hour, and all three plates
+change together at both boundaries. Only the near-zero annual mean ties the additive term to
+something outside the record. The gain has no such anchor.
+
+The 2026 records belong to the reference setup, which neither term changes. In 2026 the reconciled
+column is therefore the mean of the two plates as measured.
 
 **What remains.** The season-matched level of the reconciled column steps by **+0.47 W m^-2^ at
 2012 and −0.03 W m^-2^ at 2021**. The same statistic at 33 dates inside a single setup moves by
-0.46 W m^-2^ in the median and up to 1.89 W m^-2^. Both boundaries are therefore within the
-ordinary variation, but this test cannot detect a step smaller than 1.89 W m^-2^. With the gain
+0.42 W m^-2^ in the median and up to 1.17 W m^-2^. Both boundaries are therefore within the
+ordinary variation, but this test cannot detect a step smaller than 1.17 W m^-2^. With the gain
 alone, the 2012 boundary failed the same check.
 
 ## The storage term above the plates
@@ -267,12 +283,20 @@ above and below it.
 
 In the reference setup the storage term has a spread of **2.36 W m^-2^ against 5.09 W m^-2^ for
 the measured flux, about 46 %**. In the earlier setups it is 2.06 times the measured flux
-(reconfigured) and 3.44 times (original). These ratios compare different instruments, because the
+(reconfigured) and 3.37 times (original). These figures cover the complete years to 2025. These ratios compare different instruments, because the
 plates' own spread and the diurnal amplitude of the temperature reference both change at the setup
 boundaries. Use the value for the setup you work in, not an average of the three. The term
 averages near zero over a long record, so it changes the daily and seasonal course, not the level.
 Adding it properly would require a measured bulk density and a temperature above the plate, and
 neither is available at this site.
+
+**In 2026** the problems of the soil temperature and soil water content products reach only this
+estimate, which is not exported; no exported column uses either product. The soil temperature at
+0.05 m comes from the TEROS 12 throughout 2026, not from the two Campbell 109 sensors whose daily
+amplitude rose, and the 0.1 m sensor that drifted warm is not used. The soil water content at
+0.05 m ends on 26 September 2026, so the last days of September have no estimate. Over January to
+September the estimate covers 95 % of the plate records, and its spread is 0.43 times that of the
+plate flux, against 0.50 to 0.63 in the same months of 2022-2025.
 
 ## Known limitations
 
@@ -298,7 +322,7 @@ neither is available at this site.
   level.
 - **A residual zero-point drift remains.** After correction, the annual means of the corrected
   setups still drift by up to 0.35 W m^-2^ per year. Over the original acquisition the reconciled
-  column's annual means range from −1.07 to +0.96 W m^-2^, with a slope of −0.30 W m^-2^ per year.
+  column's annual means range from −1.07 to +0.96 W m^-2^, with a slope of −0.29 W m^-2^ per year.
   Interannual variability in the early years is a real signal plus this drift, and the product
   cannot separate them. A per-year offset was rejected, because it would force every year's mean
   onto the reference and remove any interannual signal.
@@ -320,15 +344,25 @@ neither is available at this site.
 - **Nothing is gap-filled.** There is no soil heat flux reference near this plot to fill from, and
   the gaps are failed loggers, a flat battery and a rebuild, not weather.
 - **The pre-2021 record was screened once, with the deprecated MeteoScreeningTool, and never
-  re-screened.** The two screening notebooks cover the current plates only. Where the raw
+  re-screened.** The screening notebooks cover the current plates only. Where the raw
   10-minute stream and the screened record overlap they are identical, so that screening changed no
   value there. A plate that stopped responding while still reporting plausible values would pass
   it; only the comparison between plates could reveal that.
-- **The two current plates were screened with different absolute limits**: −20 to 40 W m^-2^ for
-  plate 1 and −25 to 999 W m^-2^ for plate 2. Neither limit was reached, so they removed no value,
-  and the threefold difference between the two plates' maxima is a property of the plates. The
-  difference will matter for a future record, because the gains are fitted on the within-month
-  spread, and a removed sunfleck lowers a spread just as a smaller flux would.
+- **The two current plates were screened with different absolute limits in 2021-2025**: −20 to
+  40 W m^-2^ for plate 1 and −25 to 999 W m^-2^ for plate 2. Neither limit was reached, so they
+  removed no value, and the threefold difference between the two plates' maxima is a property of
+  the plates. The difference will matter for a future record, because the gains are fitted on the
+  within-month spread, and a removed sunfleck lowers a spread just as a smaller flux would. The
+  2026 screening applies no absolute limit to either plate, only rolling outlier tests. No 2026
+  value lies outside the limits of 2021-2025, so those limits would have removed nothing.
+- **2026 is a partial year and enters no fit.** It is counted in every coverage, gap and flag
+  table, but the gains, the offsets and every per-setup statistic stop at the end of 2025, and
+  2026 has no annual mean. Adding it changed no value and no flag of 2004-2025, except one record,
+  2016-12-31 23:45, which differs from the earlier version by at most 0.04 W m^-2^ after a change
+  of diive version. In January to September 2026 the two plates agree as closely as in the same
+  months of 2022-2025 (correlation 0.980, against 0.953 to 0.982). The ratio of their spreads rose
+  in 2025, from 0.95 to 1.08 in 2022-2024 to 1.37, and stays at 1.37 in 2026. No maintenance
+  entry explains it.
 - **Sub-daily timestamps in August 2012 are uncertain.** A logger clock error that month is
   corrected in the tower products. These plates are on the forest-floor logger, and whether it had
   the same error is not recorded. The daily cycle could only be aligned against a clock this
