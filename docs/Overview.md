@@ -62,8 +62,8 @@ and [`20_CH-LAE_FP2026.1_2016-2026.09`](notebooks/80_FINALIZE/20_CH-LAE_FP2026.1
     of [Level 1.1](L1.1.md). They are not in the merged record.
   - [Comparisons of the LI-7500 years](IRGA75_Comparisons.md) compares the LI-7500 years with
     earlier estimates.
-- `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` for January to September 2026. These columns
-  end on 31 December 2025.
+- `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` for January to September 2026. In FP2026.1
+  these columns end on 31 December 2025; FP2026.2 carries them to 30 September 2026.
 - The partitioning of `NEE` into `GPP` and `RECO`, which is run for FP2026.2.
 - A correction of `LE` and `H` for the energy balance closure.
 

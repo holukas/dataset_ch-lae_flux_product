@@ -1,34 +1,40 @@
 # Outgoing longwave radiation at 47 m
 
-Half-hourly outgoing (upwelling) longwave radiation at 47 m on the CH-LAE tower, 2005-2025,
-exported as measured. The file is `13_METEO_LW_OUT_2005-2025` (parquet and CSV): **355,872
-records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local
-time (UTC+01:00, no daylight saving), from 2005-09-14 00:15 to 2025-12-31 23:45. The first
-measurement is at 2005-09-14 13:15.
+Half-hourly outgoing (upwelling) longwave radiation at 47 m on the CH-LAE tower, September 2005
+to September 2026, exported as measured. The file is `13_METEO_LW_OUT_2005-2026.09` (parquet and
+CSV): **368,976 records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the
+half-hour), in local time (UTC+01:00, no daylight saving), from 2005-09-14 00:15 to 2026-09-30
+23:45. The first measurement is at 2005-09-14 13:15. 2026 holds January to September only.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026; the extension to 30 September 2026 is in progress.
+The series runs to 30 September 2026, and so does its part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Dataset_Versions.html), already released, contains it only to 31 December 2025 and is
+`NaN` from 1 January 2026. FP2026.2 contains it to 30 September 2026.
 
 The [interactive dashboard](dashboards/METEO_LW_OUT_dashboard.html) summarises coverage,
-provenance, seasonality, distributions, extremes and trends. Read its trend together with the
-instrument card: the record steps in June 2016 and again in December 2021, neither step is
-corrected, and a trend over the whole record includes both.
+provenance, seasonality, distributions, extremes and trends. It is still built from the 2005-2025
+version of the product and ends in December 2025. Read its trend together with the instrument
+card: the record steps in June 2016 and again in December 2021, neither step is corrected, and a
+trend over the whole record includes both.
 
 Notebooks:
 
-- [`13_METEO_LW_OUT`](notebooks/10_METEO/30_PRODUCTS/13_METEO_LW_OUT_2005-2025.html) builds the
+- [`13_METEO_LW_OUT`](notebooks/10_METEO/30_PRODUCTS/13_METEO_LW_OUT_2005-2026.09.html) builds the
   product. It compares the two screenings where they overlap, applies the 2012 corrections, removes
   the excursion during the radiometer exchange, and identifies the instrument and calibration
   factor behind each part of the record.
-- [`LW_OUT_T1_47_1`](notebooks/10_METEO/20_SCREENING/LW_OUT/LW_OUT_T1_47_1_2020-2025.html): the
-  screening of the current era, which dates the radiometer exchange to the minute.
+- `LW_OUT_T1_47_1`: the screening of the current era,
+  [2020-2025](notebooks/10_METEO/20_SCREENING/LW_OUT/LW_OUT_T1_47_1_2020-2025.html) and
+  [2026](notebooks/10_METEO/20_SCREENING/LW_OUT/LW_OUT_T1_47_1_2026.09.html). The 2020-2025
+  notebook dates the radiometer exchange to the minute. The 2026 screening applies no outlier test.
 - [`06_METEO_LW_IN`](notebooks/10_METEO/30_PRODUCTS/06_METEO_LW_IN_2005-2026.09.html): the second
   pyrgeometer of the same instrument. Together the two give the net longwave exchange. They are
   separate detectors with separate calibration factors, so each era question is tested again here.
 - [`02_METEO_TA`](notebooks/10_METEO/30_PRODUCTS/02_METEO_TA_2004-2026.09.html): air temperature,
   which gives the Stefan-Boltzmann emission used in every check on this page. Its homogenised
-  column is used, because the checks cross January 2016.
+  column is used, because the checks cross January 2016. At night that column differs from the
+  measured one by one constant per sensor era, which notebook `13` asserts. Two of those eras begin
+  in May 2025 and June 2026, after every date this page examines.
 - [`Meteo_Data_SW_OUT`](Meteo_Data_SW_OUT.html): the outgoing shortwave channel of the same
   instrument, with the same December 2021 boundary.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
@@ -54,7 +60,8 @@ measurement.
 
 The values are **upwelling longwave irradiance**: the thermal emission of the canopy seen from
 47 m, plus the small part of the downwelling flux that the canopy reflects. The median is
-**356.7 W m^-2^**, the mean 359.1 W m^-2^, and the range 239.6 to 503.5 W m^-2^.
+**357.3 W m^-2^**, the mean 360.0 W m^-2^, and the range 239.6 to 513.8 W m^-2^. The maximum is
+on 30 July 2026; the maximum to 2025 is 503.5 W m^-2^.
 
 A pyrgeometer's voltage measures only the *net* exchange between the viewed surface and the
 instrument body, so the instrument's own emission is added to obtain the irradiance. Every value in
@@ -70,15 +77,15 @@ Two physical checks pass:
 
 - **Emission near air temperature.** The ratio of the measured value to the Stefan-Boltzmann
   emission at air temperature has a nighttime median of **0.979** (5th to 95th percentile 0.963 to
-  0.996) and a daytime median of 0.990, as expected for a canopy radiating near air temperature.
+  0.996) and a daytime median of 0.991, as expected for a canopy radiating near air temperature.
 - **Net longwave loss.** The site loses longwave radiation in most half-hours. The median of
-  `LW_IN − LW_OUT` is **−46.4 W m^-2^**, and 81 % of nighttime and 85 % of daytime half-hours are
+  `LW_IN − LW_OUT` is **−47.9 W m^-2^**, and 81 % of nighttime and 85 % of daytime half-hours are
   net losses. This check would detect the two channels having been swapped anywhere between the
   logger and this file.
 
 ## Columns
 
-: Columns of `13_METEO_LW_OUT_2005-2025`. {#tbl-lwout-cols}
+: Columns of `13_METEO_LW_OUT_2005-2026.09`. {#tbl-lwout-cols}
 
 | column | unit | description |
 |---|---|---|
@@ -90,13 +97,13 @@ the same way.
 
 ### `FLAG_LW_OUT_T1_47_1_SOURCE`
 
-: Provenance codes and their record counts. Shares are of the 348,958 measured records. {#tbl-lwout-source}
+: Provenance codes and their record counts. Shares are of the 362,062 measured records. {#tbl-lwout-source}
 
 | code | meaning | period | records | measured | share |
 |---|---|---|---|---|---|
-| 0 | CNR4, this channel with its own factor of 11.33 µV/W/m^2^ | from 2022-01-07 | 69,840 | 69,724 | 20.0 % |
-| 1 | CNR1, under the logger program of 7 June 2016 | 2016-06-07 to 2021-12-13 | 96,768 | 95,996 | 27.5 % |
-| 2 | CNR1 at 10.03 µV/W/m^2^, the pyranometer's factor | to 2016-06-06 | 188,112 | 182,102 | 52.2 % |
+| 0 | CNR4, this channel with its own factor of 11.33 µV/W/m^2^ | from 2022-01-07 | 82,944 | 82,828 | 22.9 % |
+| 1 | CNR1, under the logger program of 7 June 2016 | 2016-06-07 to 2021-12-13 | 96,768 | 95,996 | 26.5 % |
+| 2 | CNR1 at 10.03 µV/W/m^2^, the pyranometer's factor | to 2016-06-06 | 188,112 | 182,102 | 50.3 % |
 | 3 | changeover, calibration undetermined | 2021-12-14 to 2022-01-06 | 1,152 | 1,136 | 0.3 % |
 
 ::: {.callout-note title="These codes differ from those of `LW_IN`"}
@@ -111,8 +118,9 @@ the next day. Do not carry a code from one file to the other.
 
 ## Coverage
 
-Of the 355,872 records, **348,958 have a value (98.1 %)**. Of 972 gaps, 933 are one hour or
-shorter and nine exceed a day.
+Of the 368,976 records, **362,062 have a value (98.1 %)**. Of 972 gaps, 933 are one hour or
+shorter and nine exceed a day. January to September 2026 is 100 % measured. Adding 2026 changed no
+value and no flag of 2005-2025.
 
 : The five longest gaps. {#tbl-lwout-gaps}
 
@@ -129,7 +137,8 @@ through those six weeks (99.0 % coverage in 2015), and `SW_OUT` has no gap there
 is not known.
 
 Five years are below 97 % measured: 2015 at 88.1 %, 2012 at 92.3 %, 2016 at 94.3 %, 2019 at 95.7 %
-and 2009 at 96.6 %. 2005 is a partial year, beginning in September.
+and 2009 at 96.6 %. 2005 is a partial year, beginning in September, and 2026 one ending in
+September.
 
 This product removed three sets of records:
 
@@ -180,8 +189,9 @@ more than half the record.
 ## The December 2021 exchange and the 24 days after it
 
 Measured the same way, the first half of 2022 gives an envelope ratio of **0.710** against the
-three preceding years. This is outside the range of 0.808 to 1.050 that the statistic shows in
-years without a boundary, so the record steps at the exchange. The screenings agree, so the cause
+three preceding years. This is outside the range of 0.808 to 1.189 that the statistic shows in
+years without a boundary, so the record steps at the exchange. The upper end of that range is
+January to June 2026; without 2026 the range ends at 1.050. The screenings agree, so the cause
 is the instrument or the weather, and the CNR1 was replaced by the CNR4 on that date. Nothing is
 corrected; the flag separates the two instruments.
 
@@ -223,6 +233,12 @@ it can be dropped where an unambiguous calibration is needed.
   boundary.
 - **The six-week gap of August and September 2015 has no known cause**, and it makes 2015 the least
   complete year. No other channel of the same instrument shares it.
+- **January to September 2026 has the highest median of the record for those months**:
+  383.4 W m^-2^, against 355.9 to 377.7 W m^-2^ in 2006-2025. It lies 15.8 W m^-2^ above the
+  middle of those years, 2.6 times their year-to-year standard deviation, inside the notebook's
+  limit of four. It follows the air temperature: the measured mean over the same months, 13.3 °C,
+  is also the highest of the record (9.4 to 12.1 °C in 2006-2025). The surface ratio, 0.996, is
+  the same as in 2023-2025, and a sensor change would move it.
 - **The 2012 windows were removed without evidence from this series**, as in `06`. They rest on a
   documented logger-wide fault, and this variable has no reference that could show a level error
   there.

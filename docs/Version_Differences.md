@@ -18,7 +18,7 @@ in progress, so its column describes the current processing.
 | USTAR thresholds ([L3.3](L3.3.md)) | Three fixed thresholds (`CUT_16`, `CUT_50`, `CUT_84`): 0.272, 0.304 and 0.340 m s-1, from REddyProc with non-default settings | Detected anew with the ONEFlux moving point method on each analyser's complete years, one set per analyser: 0.416, 0.526 and 0.647 m s-1 (LI-7200, 2016-2025), 0.318, 0.435 and 0.546 m s-1 (LI-7500, 2004-2017); one set for both analysers is not adopted |
 | Gap-filling ([L4.1](L4.1.md)) | XGBoost; MDS for comparison | The same; the models are trained anew in every run |
 | Partitioning of `NEE` ([L4.2](L4.2.md)) | Not included | `GPP` and `RECO` from the nighttime and the daytime method; the daytime method from 14 September 2005, the first measured shortwave radiation |
-| Meteorological data | Thirteen products; `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 | The same; their extension to September 2026 is planned |
+| Meteorological data | Thirteen products; `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 | The same thirteen products, all to 30 September 2026 |
 
 : Main differences between FP2026.1 and FP2026.2. {#tbl-version-differences}
 

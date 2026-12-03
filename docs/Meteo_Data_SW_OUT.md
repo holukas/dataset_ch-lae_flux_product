@@ -1,27 +1,31 @@
 # Outgoing shortwave radiation at 47 m
 
-Half-hourly outgoing (reflected) shortwave radiation at 47 m on the CH-LAE tower, 2005-2025,
-exported as measured. The file is `12_METEO_SW_OUT_2005-2025` (parquet and CSV): **355,872
-records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local
-time (UTC+01:00, no daylight saving), from 2005-09-14 00:15 to 2025-12-31 23:45. The first
-measurement is at 2005-09-14 11:15.
+Half-hourly outgoing (reflected) shortwave radiation at 47 m on the CH-LAE tower, September 2005
+to September 2026, exported as measured. The file is `12_METEO_SW_OUT_2005-2026.09` (parquet and
+CSV): **368,976 records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the
+half-hour), in local time (UTC+01:00, no daylight saving), from 2005-09-14 00:15 to 2026-09-30
+23:45. The first measurement is at 2005-09-14 11:15. 2026 holds January to September only.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026; the extension to 30 September 2026 is in progress.
+The series runs to 30 September 2026, and so does its part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Dataset_Versions.html), already released, contains it only to 31 December 2025 and is
+`NaN` from 1 January 2026. FP2026.2 contains it to 30 September 2026.
 
 The [interactive dashboard](dashboards/METEO_SW_OUT_dashboard.html) summarises coverage,
 provenance, seasonality, distributions, extremes and trends. Its instrument card shows how much of
-each year came from the CNR1, the changeover window and the CNR4.
+each year came from the CNR1, the changeover window and the CNR4. It is still built from the
+2005-2025 version of the product and ends in December 2025.
 
 Notebooks:
 
-- [`12_METEO_SW_OUT`](notebooks/10_METEO/30_PRODUCTS/12_METEO_SW_OUT_2005-2025.html) builds the
+- [`12_METEO_SW_OUT`](notebooks/10_METEO/30_PRODUCTS/12_METEO_SW_OUT_2005-2026.09.html) builds the
   product. It merges the two screenings and shows that they are on one scale, applies the 2012
   corrections and the nighttime offset, and identifies the instrument and conversion constant
   behind each part of the record.
-- [`SW_OUT_T1_47_1`](notebooks/10_METEO/20_SCREENING/SW_OUT/SW_OUT_T1_47_1_2020-2025.html): the
-  screening of the current era.
+- `SW_OUT_T1_47_1`: the screening of the current era,
+  [2020-2025](notebooks/10_METEO/20_SCREENING/SW_OUT/SW_OUT_T1_47_1_2020-2025.html) and
+  [2026](notebooks/10_METEO/20_SCREENING/SW_OUT/SW_OUT_T1_47_1_2026.09.html). The 2026 screening
+  applies no outlier test. Like that of 2020-2025, it removes the nighttime zero offset.
 - [`01_METEO_SW_IN`](notebooks/10_METEO/30_PRODUCTS/01_METEO_SW_IN_2004-2026.09.html): the incoming
   channel of the same radiometer. `SW_OUT / SW_IN` is the surface albedo, the only diagnostic
   available for this product and the basis of every albedo figure below.
@@ -53,17 +57,17 @@ measurement. Nighttime values are exactly `0`, which is a physical value, not a 
 
 The values are **upwelling shortwave irradiance** above the canopy. The stand reflects roughly a
 tenth of the incoming shortwave, so the values are an order of magnitude smaller than `SW_IN`. The
-daylight median is **22.0 W m^-2^**, the daylight mean 32.4 W m^-2^, and the largest half-hour
+daylight median is **22.3 W m^-2^**, the daylight mean 32.6 W m^-2^, and the largest half-hour
 236.2 W m^-2^. Over the whole record, nights included, the median is 0.2 W m^-2^.
 
-Dividing by `SW_IN` gives the surface albedo. Over the 157,444 half-hours with an incoming flux
+Dividing by `SW_IN` gives the surface albedo. Over the 163,993 half-hours with an incoming flux
 above 20 W m^-2^ and a measured reflected flux, the **median ratio is 0.112**. Thirty-five of them
-(0.022 %) give a ratio above 1.05. They occur at low incoming flux, and 28 fall between December
-and March, as expected from snow on the upward-facing sensor and a low sun.
+(0.021 %) give a ratio above 1.05, none of them in 2026. They occur at low incoming flux, and 28
+fall between December and March, as expected from snow on the upward-facing sensor and a low sun.
 
 ## Columns
 
-: Columns of `12_METEO_SW_OUT_2005-2025`. {#tbl-swout-cols}
+: Columns of `12_METEO_SW_OUT_2005-2026.09`. {#tbl-swout-cols}
 
 | column | unit | description |
 |---|---|---|
@@ -76,12 +80,12 @@ the same way.
 
 ### `FLAG_SW_OUT_T1_47_1_SOURCE`
 
-: Screening codes and their record counts. Shares are of the 351,612 measured records. {#tbl-swout-source}
+: Screening codes and their record counts. Shares are of the 364,716 measured records. {#tbl-swout-source}
 
 | code | meaning | records | measured | share |
 |---|---|---|---|---|
-| 0 | diive screening, from 2022 | 70,048 | 70,048 | 19.9 % |
-| 1 | MeteoScreeningTool, to the end of 2021, shown to be on the same scale | 282,776 | 281,564 | 80.1 % |
+| 0 | diive screening, from 2022 | 83,152 | 83,152 | 22.8 % |
+| 1 | MeteoScreeningTool, to the end of 2021, shown to be on the same scale | 282,776 | 281,564 | 77.2 % |
 | 2 | neither screening supplied this half-hour | 3,048 | 0 | 0 % |
 
 Code `2` is not the same as a gap. A half-hour that a screening supplied and this product then
@@ -94,8 +98,8 @@ removed (for example a record inside the 2012 fault windows) keeps that screenin
 
 | code | meaning | period | records | measured | share |
 |---|---|---|---|---|---|
-| 0 | CNR4, this channel with its own constant of 14.38 µV/W/m^2^ | from 2022-01-07 | 69,840 | 69,760 | 19.8 % |
-| 1 | CNR1, one constant of 10.03 µV/W/m^2^ for all four channels | to 2021-12-14 13:15 | 284,907 | 280,729 | 79.8 % |
+| 0 | CNR4, this channel with its own constant of 14.38 µV/W/m^2^ | from 2022-01-07 | 82,944 | 82,864 | 22.7 % |
+| 1 | CNR1, one constant of 10.03 µV/W/m^2^ for all four channels | to 2021-12-14 13:15 | 284,907 | 280,729 | 77.0 % |
 | 2 | changeover: CNR4 installed, CNR1 constant still in the logger program | 2021-12-14 13:45 to 2022-01-06 23:45 | 1,125 | 1,123 | 0.3 % |
 
 There is **no code for either 2016 date**. The tower logger was replaced in January 2016 and a
@@ -104,8 +108,9 @@ radiometer calibration factor was corrected in June 2016, and neither moved this
 
 ## Coverage
 
-Of the 355,872 records, **351,612 have a value (98.8 %)**. Most gaps are short: of 452 gaps, 431
-are one hour or shorter and seven exceed a day.
+Of the 368,976 records, **364,716 have a value (98.8 %)**. Most gaps are short: of 452 gaps, 431
+are one hour or shorter and seven exceed a day. January to September 2026 is 100 % measured. Adding
+2026 changed no value and no flag of 2005-2025.
 
 : The five longest gaps. {#tbl-swout-gaps}
 
@@ -127,8 +132,8 @@ Two corrections change values:
   variables. Unlike `LW_IN`, this variable can confirm the shift: reflected shortwave follows the
   sun, so its correlation with potential radiation shows whether the block is on the solar clock.
 - The **nighttime zero offset** is removed per day over the whole record, because only the newer
-  screening had removed it. Without this step the first sixteen years would carry an offset that
-  the last four do not.
+  screening had removed it. Without this step the years to 2021 would carry an offset that the
+  years from 2022 do not.
 
 ***
 
@@ -169,6 +174,9 @@ between two periods of the CNR4 era in which nothing changed. The growing-season
 stand varies from year to year by more than the instrument difference, so with the years available
 the CNR1's channel mismatch cannot be separated from it. Nothing is corrected, because that would
 require the CNR1's two detector sensitivities, which were not recorded at this site.
+
+These comparisons use the complete years to 2025 only. The April to September albedo of 2026,
+**0.104**, lies inside the range of the CNR4 years 2022-2025 (0.097 to 0.112).
 
 Code `2` isolates the weeks between the installation of the CNR4 and the update of its constants
 in the logger program. Compared with MeteoSwiss Lägern, which measures the incoming channel

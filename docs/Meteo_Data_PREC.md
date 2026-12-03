@@ -1,26 +1,30 @@
 # Precipitation at 47 m
 
-Half-hourly precipitation from the rain gauge at 47 m on the CH-LAE tower, 2004-2025. The file
-is `08_METEO_PREC_GAPFILLED_2004-2025` (parquet and CSV): **385,728 records** on a continuous
-30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local time (UTC+01:00, no
-daylight saving), from 2004-01-01 00:15 to 2025-12-31 23:45. Values are sums over each half-hour
-in mm, on the gauge's 0.1 mm tipping-bucket grid. Divide by 0.5 h for a rate.
+Half-hourly precipitation from the rain gauge at 47 m on the CH-LAE tower, 2004 to September
+2026. The file is `08_METEO_PREC_GAPFILLED_2004-2026.09` (parquet and CSV): **398,832 records** on
+a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local time
+(UTC+01:00, no daylight saving), from 2004-01-01 00:15 to 2026-09-30 23:45. 2026 is a partial year
+(January to September). Values are sums over each half-hour in mm, on the gauge's 0.1 mm
+tipping-bucket grid. Divide by 0.5 h for a rate.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026. The extension to 30 September 2026 is in progress.
+The product is part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Version_FP2026.1.html) contains it only to 31 December 2025 and is empty in 2026;
+[FP2026.2](Version_FP2026.2.html) contains it to 30 September 2026. The era factors, the
+homogenisation factors and the fill factors are fitted on complete years only (2004-2025), so the
+values of 2004-2025 are the same as in the version that ends in 2025.
 
 The [interactive dashboard](dashboards/METEO_PREC_dashboard.html) summarises coverage,
 provenance, seasonality, distributions, extremes and trends. It is a standalone file and works
-offline.
+offline. It is still built from the 2004-2025 version of the product and ends in December 2025.
 
 Notebooks:
 
-- [`08_METEO_PREC`](notebooks/10_METEO/30_PRODUCTS/08_METEO_PREC_2004-2025.html): builds the
+- [`08_METEO_PREC`](notebooks/10_METEO/30_PRODUCTS/08_METEO_PREC_2004-2026.09.html): builds the
   product and tests every hardware boundary in the record.
-- [`MeteoSwiss_OED_PREC`](notebooks/10_METEO/10_REFERENCE/MeteoSwiss_OED_PREC_2004-2025.html):
+- [`MeteoSwiss_OED_PREC`](notebooks/10_METEO/10_REFERENCE/MeteoSwiss_OED_PREC_2004-2026.09.html):
   the Ehrendingen gauge, used both as diagnostic and as fill source.
-- [`MeteoSwiss_REGIONAL_PREC`](notebooks/10_METEO/10_REFERENCE/MeteoSwiss_REGIONAL_PREC_2004-2025.html):
+- [`MeteoSwiss_REGIONAL_PREC`](notebooks/10_METEO/10_REFERENCE/MeteoSwiss_REGIONAL_PREC_2004-2026.09.html):
   the thirteen stations within 21 km that show which gauge moved in 2018.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
 
@@ -34,7 +38,7 @@ it.
 - Across mid-2018, use `PREC_TOT_T1_47_1_HOMOGENIZED`. In the measured column, a total across
   the change is dominated by the acquisition change, not by the weather.
 
-Neither column is complete: 0.58 % of records are `NaN`, the last of them on 4 June 2014. A
+Neither column is complete: 0.56 % of records are `NaN`, the last of them on 4 June 2014. A
 missing record is not a dry one.
 
 :::
@@ -44,7 +48,7 @@ missing record is not a dry one.
 Both value columns are `NaN` at the same records. The flags apply to both, because the
 homogenisation changes values, not provenance.
 
-: Columns of `08_METEO_PREC_GAPFILLED_2004-2025`. {#tbl-prec-cols}
+: Columns of `08_METEO_PREC_GAPFILLED_2004-2026.09`. {#tbl-prec-cols}
 
 | column | unit | description |
 |---|---|---|
@@ -62,12 +66,12 @@ The two flags are complementary: `ISFILLED == 0` exactly where `SOURCE > 0`, and
 
 | code | acquisition and screening | period | records |
 |---|---|---|---|
-| 0 | not measured at the tower: filled or missing | scattered, 2004-05-04 to 2025-09-26 | 3,156 |
+| 0 | not measured at the tower: filled or missing | scattered, 2004-05-04 to 2026-06-11 | 3,157 |
 | 1 | EMPA acquisition, diive screening | 2004-01-01 00:15 to 2018-05-28 23:45 | 250,327 |
 | 2 | changeover in progress, era undetermined | 2018-05-29 00:15 to 2018-08-07 23:45 | 3,408 |
 | 3 | ETH logger, diive screening | 2018-08-08 00:15 to 2018-12-31 23:45 | 7,008 |
 | 4 | ETH logger, MeteoScreeningTool screening | 2019-01-01 00:15 to 2020-01-02 00:45 | 16,811 |
-| 5 | ETH logger, diive screening | 2020-01-02 01:15 to 2025-12-31 23:45 | 105,018 |
+| 5 | ETH logger, diive screening | 2020-01-02 01:15 to 2026-09-30 23:45 | 118,121 |
 
 Codes `3`, `4` and `5` are one acquisition chain, split only by the screened record that
 delivered the values. Where records `4` and `5` overlap, they agree value for value over two
@@ -87,12 +91,12 @@ Filter on `== 0` for measured records.
 
 | code | meaning | records | share |
 |---|---|---|---|
-| 0 | measured at the tower | 382,572 | 99.18 % |
-| 1 | filled from MeteoSwiss Ehrendingen, rescaled by a monthly factor | 932 | 0.24 % |
-| 2 | still missing: no sub-daily reference exists | 2,224 | 0.58 % |
+| 0 | measured at the tower | 395,675 | 99.21 % |
+| 1 | filled from MeteoSwiss Ehrendingen, rescaled by a monthly factor | 933 | 0.23 % |
+| 2 | still missing: no sub-daily reference exists | 2,224 | 0.56 % |
 
-The 932 filled records add 56.4 mm, and only 96 of them are wet; 759 of them fill the 16-day
-outage of November 2019. The 2,224 unfilled records run from 2004-05-04 13:45 to
+The 933 filled records add 56.4 mm, and only 96 of them are wet; 759 of them fill the 16-day
+outage of November 2019. One falls in 2026: a dry half-hour on 2026-06-11. The 2,224 unfilled records run from 2004-05-04 13:45 to
 2014-06-04 10:15, because Ehrendingen has no sub-daily data before September 2014.
 
 ***
@@ -137,8 +141,9 @@ tool in January 2020.
   this product is what the gauge caught, not what fell.
 - **Winter totals are biased low, and the bias changes at 2018.** The gauge misses snow as it
   falls and releases part of it days later on melt, so sub-daily timing in winter is unreliable
-  in both eras. On days below 2 °C the catch ratio averages 0.62 before 2018 and 0.56 after, but
-  individual winters vary by more than that. The maintenance record has three entries on the
+  in both eras. On days below 2 °C the catch ratio averages 0.61 before 2018, 0.56 in the six
+  winters with the heating disconnected (2018/19 to 2023/24) and 0.80 in the two winters since
+  (2024/25 and 2025/26), but individual winters vary by more than that. The maintenance record has three entries on the
   gauge heating:
   - disconnected on 8 August 2018, the day the gauge was rewired;
   - still inactive in January 2024;
@@ -165,7 +170,15 @@ tool in January 2020.
   this product contains `NaN`. Code that assumes a complete series will fail or propagate `NaN`.
 - **2008 is the only year with low coverage, 93.2 %.** A 24.6-day outage in May and June falls
   in the period that cannot be filled; Ehrendingen recorded 58.5 mm over that window. Every other
-  year has a value for at least 98.3 % of its records.
-- **Zeros are data.** 91.2 % of records with a value are exactly `0`. This is the correct value
+  year has a value for at least 98.3 % of its records, and January to September 2026 is complete.
+- **January to September 2026 catches less relative to the references than the same months of
+  2019-2025.** The catch ratio is 0.91 against Ehrendingen and against the regional index, against
+  1.08 and 1.01 in the same months of 2019-2025. On liquid-precipitation days (daily mean air
+  temperature above 3 °C) the ratio is 0.99, against 1.03, inside the range of single years
+  (0.98 to 1.07). Most of the difference comes from cold days: 23 % of the reference precipitation
+  of 2026 fell on days below 2 °C, against 10 % in the same months of 2019-2025, and the gauge
+  under-catches on those days in every winter. Whether anything else changed can be judged once
+  the year is complete.
+- **Zeros are data.** 91.3 % of records with a value are exactly `0`. This is the correct value
   for no rain, not a missing-value code. The largest half-hour in the record is 27.7 mm, on
   2023-07-12.

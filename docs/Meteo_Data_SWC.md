@@ -1,17 +1,24 @@
 # Soil water content at the forest floor
 
 Half-hourly volumetric soil water content at five depths of the `FF1` soil profile at CH-LAE,
-2004-2025. The file is `09_METEO_SWC_FF1_2004-2025` (parquet and CSV): **373,728 records** on a
-continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the half-hour), in local time
-(UTC+01:00, no daylight saving), from 2004-09-07 00:15 to 2025-12-31 23:45. Values are in
-**% VWC**. The index begins in September 2004 because the soil record begins then.
+2004 to September 2026. The file is `09_METEO_SWC_FF1_2004-2026.09` (parquet and CSV):
+**386,832 records** on a continuous 30-minute index, `TIMESTAMP_MIDDLE` (middle of the
+half-hour), in local time (UTC+01:00, no daylight saving), from 2004-09-07 00:15 to
+2026-09-30 23:45. 2026 is a partial year (January to September). Values are in **% VWC**. The
+index begins in September 2004 because the soil record begins then.
 
-The series ends on 31 December 2025. It is part of [FP2026.1](Dataset_Versions.html) and of the
-[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), where it
-is `NaN` from 1 January 2026. The extension to 30 September 2026 is in progress.
+The product is part of the
+[merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
+[FP2026.1](Version_FP2026.1.html) contains it only to 31 December 2025 and is empty in 2026;
+[FP2026.2](Version_FP2026.2.html) contains it to 30 September 2026. The homogenisation offsets are
+fitted on complete years only (to 2025), so the values of 2004-2025 are those of the version that
+ends in 2025. The only differences are at one record, 2016-12-31 23:45, where the two pre-2020
+file groups overlap (at most 0.0004 % VWC), and in the homogenised pre-2020 values, which move by
+less than 0.001 % VWC as a result.
 
 The interactive dashboards summarise one depth each (coverage, provenance, seasonality,
-distributions, extremes and trends). They are standalone files and work offline:
+distributions, extremes and trends). They are standalone files and work offline. They are still
+built from the 2004-2025 version of the product and end in December 2025:
 [0.05](dashboards/METEO_SWC_0.05_dashboard.html) /
 [0.1](dashboards/METEO_SWC_0.1_dashboard.html) /
 [0.2](dashboards/METEO_SWC_0.2_dashboard.html) /
@@ -20,17 +27,22 @@ distributions, extremes and trends). They are standalone files and work offline:
 
 Notebooks:
 
-- [`09_METEO_SWC_FF1`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2025.html): builds
+- [`09_METEO_SWC_FF1`](notebooks/10_METEO/30_PRODUCTS/09_METEO_SWC_FF1_2004-2026.09.html): builds
   the product, splices the sensor generations and tests the older era for internal breaks.
 - The screening notebooks of the current profile, one per depth, which screen the raw
-  high-resolution record before this product reads it:
+  high-resolution record before this product reads it. For 2020-2025:
   [0.05](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.05_1_2020-2025.html) /
   [0.1](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.1_1_2020-2025.html) /
   [0.2](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.2_1_2020-2025.html) /
   [0.3](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.3_1_2020-2025.html) /
-  [0.5](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.5_1_2020-2025.html) m, and the shared
-  [profile download](notebooks/10_METEO/20_SCREENING/SWC/00_SWC_FF1_PROFILE_RAW_2020-2026.09.html) they use
-  as a cross-check reference.
+  [0.5](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.5_1_2020-2025.html) m. For January to September 2026:
+  [0.05](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.05_1_2026.09.html) /
+  [0.1](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.1_1_2026.09.html) /
+  [0.2](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.2_1_2026.09.html) /
+  [0.3](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.3_1_2026.09.html) /
+  [0.5](notebooks/10_METEO/20_SCREENING/SWC/SWC_FF1_0.5_1_2026.09.html) m. The 2020-2025 notebooks use the shared
+  [profile download](notebooks/10_METEO/20_SCREENING/SWC/00_SWC_FF1_PROFILE_RAW_2020-2026.09.html) as a
+  cross-check reference; the 2026 notebooks do not run that cross-check.
 - [`Meteo_Product_Chain`](Meteo_Product_Chain.html): where this product sits in the chain.
 
 ::: {.callout-important title="Which column to use"}
@@ -44,8 +56,8 @@ change, not weather.
   this column rests on climatology alone and is a derived estimate, not a measurement.
 - At **0.5 m there is no homogenised column**, because that depth has only one profile.
 
-**Nothing in this product is gap-filled.** Coverage over the full period ranges from 80.8 % at
-0.05 m to 96.0 % at 0.2 m. A missing record is `NaN`, never `0`.
+**Nothing in this product is gap-filled.** Coverage over the full period ranges from 81.3 % at
+0.05 m to 96.1 % at 0.2 m. A missing record is `NaN`, never `0`.
 
 :::
 
@@ -55,7 +67,7 @@ Fourteen columns, grouped by depth: per depth one measured value, one homogenise
 flag. The exception is 0.5 m, which has no homogenised column. `<d>` is one of `0.05`, `0.1`,
 `0.2`, `0.3`, `0.5`.
 
-: Columns of `09_METEO_SWC_FF1_2004-2025`. {#tbl-swc-cols}
+: Columns of `09_METEO_SWC_FF1_2004-2026.09`. {#tbl-swc-cols}
 
 | column | unit | description |
 |---|---|---|
@@ -75,10 +87,10 @@ filter on `> 0` for measurements.
 
 | code | sensor generation | 0.05 m | 0.1 m | 0.2 m | 0.3 m | 0.5 m |
 |---|---|---|---|---|---|---|
-| 0 | no measurement: a gap, or before this depth's record begins | 71,670 | 36,422 | 14,865 | 50,638 | 275,140 |
+| 0 | no measurement: a gap, or before this depth's record begins | 72,277 | 36,659 | 15,102 | 50,875 | 275,377 |
 | 1 | EC-20 profile, screened with the MeteoScreeningTool | 207,596 | 238,767 | 260,311 | 239,424 | 0 |
-| 2 | TEROS 12 `FF1` profile, installed 19 March 2020 | 94,462 | 98,539 | 98,552 | 69,152 | 98,588 |
-| 3 | TEROS 12 replacement probe, 40 cm downslope | 0 | 0 | 0 | 14,514 | 0 |
+| 2 | TEROS 12 `FF1` profile, installed 19 March 2020 | 106,959 | 111,406 | 111,419 | 69,152 | 111,455 |
+| 3 | TEROS 12 replacement probe, 40 cm downslope | 0 | 0 | 0 | 27,381 | 0 |
 
 - Code `1` runs from 2004 until each probe failed, between December 2018 and March 2020.
 - Code `2` begins on 2020-04-10 at every depth.
@@ -95,11 +107,11 @@ time, and none was replaced until the whole profile was.
 
 | depth | record begins | coverage | gaps | gaps > 30 d | longest gap | ends | range | mean |
 |---|---|---|---|---|---|---|---|---|
-| 0.05 m | 2004-09-07 | 80.8 % | 100 | 6 | 695 d | 2015-06-03 | 7.7-39.7 | 23.5 |
-| 0.1 m | 2004-09-07 | 90.3 % | 105 | 3 | 480 d | 2020-04-10 | 0.8-41.7 | 22.9 |
-| 0.2 m | 2004-09-07 | 96.0 % | 108 | 2 | 92 d | 2009-06-11 | 7.3-39.0 | 23.6 |
-| 0.3 m | 2004-09-07 | 86.5 % | 70 | 6 | 328 d | 2025-03-04 | 3.3-36.4 | 21.1 |
-| 0.5 m | 2020-04-10 | 98.2 % | 31 | 0 | 14 d | 2024-04-23 | 18.9-31.7 | 24.1 |
+| 0.05 m | 2004-09-07 | 81.3 % | 116 | 6 | 695 d | 2015-06-03 | 7.7-39.7 | 23.5 |
+| 0.1 m | 2004-09-07 | 90.5 % | 109 | 3 | 480 d | 2020-04-10 | 0.8-41.7 | 22.9 |
+| 0.2 m | 2004-09-07 | 96.1 % | 112 | 2 | 92 d | 2009-06-11 | 7.3-39.0 | 23.7 |
+| 0.3 m | 2004-09-07 | 86.9 % | 74 | 6 | 328 d | 2025-03-04 | 3.3-36.4 | 21.3 |
+| 0.5 m | 2020-04-10 | 98.2 % | 35 | 0 | 14 d | 2024-04-23 | 18.8-31.7 | 24.0 |
 
 Means and ranges mix the two profiles and are for orientation only. The three longest gaps are
 not station outages:
@@ -126,8 +138,8 @@ trend work that has to cross 2020. Do not read a homogenised pre-2020 value as a
 water content at the time.
 
 The homogenised columns are **not on one common reference period**. Each is shifted onto its own
-depth's current-profile era. At 0.3 m this era ends at the April 2024 probe failure; elsewhere it
-runs to the end of 2025. Within a depth this has no effect, but a difference *between* depths
+depth's current-profile era. At 0.3 m this era ends at the April 2024 probe failure; elsewhere the
+part used for the fit runs to the end of 2025, and the records of 2026 enter no fit. Within a depth this has no effect, but a difference *between* depths
 across 2020 includes it.
 
 ## The 2015 break in the older era
@@ -176,7 +188,7 @@ level nor any single half-hour changes at the date. The notebook asserts all thr
   re-screened.** Values outside the physical range are removed here. These are failed sensor
   reads, which this hardware stores as a fixed negative value instead of a gap. A probe that
   stopped responding to rain while still reporting plausible values would not be caught. The
-  per-depth screening notebooks run that test for the current profile only.
+  per-depth screening notebooks of 2020-2025 run that test for the current profile only.
 - **The two largest gaps of the older era are power failures** documented in the site record:
   10 March to 11 June 2009, and 6 March to 28 May 2010, when a fuse slipped out and the
   battery-powered forest-floor logger lost power. There is no site record for the forest floor
@@ -184,6 +196,16 @@ level nor any single half-hour changes at the date. The notebook asserts all thr
 - **The nearly two-year gap at 0.05 m** (July 2013 to June 2015) has no explanation in the site
   record. Unlike the 2009 and 2010 gaps, it affects one depth only. It is why 0.05 m has the
   lowest coverage and the longest gap of the five depths.
+- **2026 has one station outage and ends early at 0.05 m.** All five depths are missing from
+  2026-06-29 05:15 to 2026-07-04 00:45, when the station was offline. The 0.05 m record ends on
+  2026-09-26 02:15. In the days before, the probe returned more and more failed reads (near
+  -25 % VWC), which the screening removed. A probe failure is probable; the fieldbook has no entry
+  on it yet. The 2026 screening did not compare each depth with the other depths, as the
+  2020-2025 screening did.
+- **Summer 2026 has the lowest soil water content of the current profile.** At every depth, the
+  mean and the minimum of July to September 2026 are below those of every year since 2020; at
+  0.05 m the mean is 17.5 % VWC, against 21.0 to 30.0 % VWC in 2020-2025. The lowest value of the
+  0.5 m record, 18.8 % VWC, is from August 2026.
 - **Sub-daily timestamps in August 2012 are uncertain.** A logger clock error that month is
   corrected in the tower products. Whether the forest-floor logger had the same error is not
   recorded, and soil moisture has no diurnal cycle to check it against. No shift is applied.
