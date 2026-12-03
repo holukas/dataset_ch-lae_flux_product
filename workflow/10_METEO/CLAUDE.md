@@ -26,10 +26,10 @@ before the depth notebooks that read its file.
   write **files**; nothing here goes into the database. Outputs land flat in
   `10_REFERENCE/` on the data side, named
   `[<VAR>_]<provider>_<station>_<resolution>_<years>` — the leading `<VAR>_` only
-  when the product holds a single variable (`PREC_MeteoSwiss_OED_30MIN_2014-2025`
+  when the product holds a single variable (`PREC_MeteoSwiss_OED_30MIN_2014-2026.09`
   vs. the multi-variable `MeteoSwiss_LAE_30MIN_2004-2026.09`). `<years>` is
   `YYYY-YYYY` when the last year is complete and `YYYY-YYYY.MM` when it is not
-  (LAE now ends 30 Sep 2026; OED and REGIONAL are still on 2025). Reference columns are
+  (LAE, OED and REGIONAL end 30 Sep 2026). Reference columns are
   suffixed `_<station>_MS` so they cannot be confused with tower columns.
   Because references are addressed by *path* rather than by database name, moving
   one breaks every reader — keep the filenames stable. A reference notebook may
@@ -195,10 +195,8 @@ before the depth notebooks that read its file.
   read it, so adding a variable there is what makes it arrive everywhere.
   **It merges every product, so it holds all meteo data available so far.**
   `PRODUCTS` is all of `REGISTRY`. A stem ending in `PERIOD_LABEL` (`2026.09`) must
-  end at `PERIOD_END`; a stem ending in `2025` (at present `08`-`13`) must end at
-  `OLD_END` (2025-12-31 23:45) and is `NaN` after it, with that reason added to its
-  `MAY_HAVE_GAPS` entry. Extending one means changing its stem in `REGISTRY`; a stem
-  ending in neither period raises. Every code of a drawn flag must have a
+  end at `PERIOD_END`. Since 3 Dec 2026 every product does; extending the record again
+  means changing the stems in `REGISTRY`. Every code of a drawn flag must have a
   `FLAG_LABELS` entry. A
   multi-column product contributes **one entry per series a reader would
   analyse**, not one per column in its file — `09` five soil-moisture depths plus
@@ -206,14 +204,16 @@ before the depth notebooks that read its file.
   **not** the eighteen individual channels, which are one sensor each and stay in
   their own notebook. Every entry needs its `MAY_HAVE_GAPS` reason if it can
   contain `NaN` and its `FLAG_LABELS` vocabulary for the flag drawn first.
-  - **The record is being extended to 30 September 2026, notebook by notebook.**
-    `01`-`07`, `99` and the LAE reference end there and carry the label `2026.09`;
-    `08`-`13` and the unnumbered investigations still carry `2004-2025`
-    names and read the **2025** files of their inputs, so they see neither the
+  - **The record runs to 30 September 2026.** `01`-`13`, `99`, the three references
+    and `TS_FF1_SCREENED_30MIN` carry the label `2026.09` (`08`-`13` since 3 Dec 2026).
+    The unnumbered investigations `RADIATION_SENSOR_CONTINUITY` and
+    `TA_HOMOGENIZATION_OPTIONS` still read the **2025** files, so they see neither the
     2026 data nor the changes made while extending (the HygroVUE10 era, the new
-    `RH_T1_47_1_HOMOGENIZED`). Extending one means renaming it, pointing every
-    path at the `2026.09` files and re-checking every statement and guard that
-    assumed the record ends on 31 December.
+    `RH_T1_47_1_HOMOGENIZED`). Extending a notebook means renaming it, pointing every
+    path at the `2026.09` files, keeping every fit that sets 2004-2025 values on
+    complete years (a `fit_until` or `FIT_END` cutoff, so adding months cannot move
+    older values), and re-checking every statement and guard that assumed the record
+    ends on 31 December. Compare the new file with the old one on the old period.
   - **Two settings carry the end of the record.** `PERIOD_END = '2026-09-30
     23:45:00'` (`TIMESTAMP_MID` of the last record) is declared in the settings,
     used for the index and asserted at export (`export_df.index[-1] ==
