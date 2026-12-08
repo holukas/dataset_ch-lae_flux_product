@@ -23,8 +23,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-DEFAULT_MAP = Path(r"F:\Sync\luhk_work\dev-data\datasets-data"
-                   r"\dataset_ch-lae_flux_product-data\fieldbook_gin\redact_names.csv")
+DEFAULT_MAP = Path(r"F:\Sync\luhk_work\sites\LAE"
+                   r"\Info\fieldbook_gin\redact_names.csv")
 
 # Deliberate exceptions, and build/vendor trees that are not ours to police.
 SKIP_FILES = {"docs/index.md",           # acknowledgements: published credit, not a leak

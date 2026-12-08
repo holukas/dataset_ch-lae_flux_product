@@ -139,7 +139,7 @@ the narrative pages.
 | Script | Purpose |
 | --- | --- |
 | [`build_notebooks.py`](build_notebooks.py) | Stage `workflow/**/*.ipynb` into `docs/notebooks/` for the Quarto render; `--clean` removes the staging. |
-| [`build_fieldbook_md.py`](build_fieldbook_md.py) | Render the GIN fieldbook export as one readable, redacted markdown file. Writes beside the export in the external data folder, never into this repository. |
+| [`build_fieldbook_md.py`](build_fieldbook_md.py) | Render the GIN fieldbook export as one readable, redacted markdown file. Writes beside the export in the information folder of the site, never into this repository. |
 | [`check_no_names.py`](check_no_names.py) | Fail if any name from the fieldbook redaction map appears anywhere in the repository. Run before publishing. |
 
 ## Conventions

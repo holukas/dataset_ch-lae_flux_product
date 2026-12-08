@@ -40,8 +40,8 @@ from pathlib import Path
 
 import pandas as pd
 
-FIELDBOOK_DIR = Path(r"F:\Sync\luhk_work\dev-data\datasets-data"
-                     r"\dataset_ch-lae_flux_product-data\fieldbook_gin")
+FIELDBOOK_DIR = Path(r"F:\Sync\luhk_work\sites\LAE"
+                     r"\Info\fieldbook_gin")
 EXPORT_GLOB = "CH-LAE-laegeren-export_*.csv"
 DEFAULT_UNTIL = "2025-12-31"
 
@@ -377,7 +377,7 @@ REPO = Path(__file__).resolve().parent
 def refuse_repo_path(out_path: Path) -> None:
     """Refuse to write the rendered fieldbook anywhere inside this repository.
 
-    The record belongs beside the export, in the untracked data folder. It is derived data, it is
+    The record belongs beside the export, in the information folder of the site. It is derived data, it is
     a personnel record even after redaction, and anything under docs/ would additionally be
     rendered onto the public website by Quarto whether or not it is listed in the navigation.
     Redaction makes the file shareable; it does not make it publishable.
@@ -386,7 +386,7 @@ def refuse_repo_path(out_path: Path) -> None:
     if resolved == REPO or REPO in resolved.parents:
         raise ValueError(
             f"refusing to write the rendered fieldbook inside the repository ({resolved}). It "
-            f"belongs beside the export in the external data folder. Pass an --out path outside "
+            f"belongs beside the export in the site information folder. Pass an --out path outside "
             f"{REPO}.")
 
 

@@ -230,10 +230,11 @@ before the depth notebooks that read its file.
 
 ## The GIN fieldbook
 
-The site's maintenance record is exported from GIN and lives in the external data
-folder **beside** `workflow/`, not inside it (it is an input to many stages, not
-the output of one):
-`...\dataset_ch-lae_flux_product-data\fieldbook_gin\CH-LAE-laegeren-export_<yyyymmdd>.csv`.
+The site's maintenance record is exported from GIN. It is not in the external data
+folder but in the information folder of the site, which all projects use (moved on
+8 Dec 2026):
+`F:\Sync\luhk_work\sites\LAE\Info\fieldbook_gin\CH-LAE-laegeren-export_<yyyymmdd>.csv`.
+Keep the old exports: each notebook names the export that it used.
 Columns: `Date` (`dd.mm.yyyy`), `Operation Tag`, `Event Tag`, `Location`,
 `Device Model`, `Text`. The body is **HTML** — strip tags and unescape entities
 before matching or printing.
@@ -425,16 +426,16 @@ before matching or printing.
 ## The logger programs
 
 The dataloggers' own programs say what a sensor was and how its raw signal was
-converted, which the fieldbook usually does not. They live in the external data
-folder beside `workflow/`, like the fieldbook:
-`...\dataset_ch-lae_flux_product-data\csi_loggerscripts\` (the CR10X `.CSI`
+converted, which the fieldbook usually does not. They live in the information
+folder of the site, like the fieldbook (`F:\Sync\luhk_work\sites\LAE\Info\`):
+`logger_programs\csi_loggerscripts\` (the CR10X `.CSI`
 programs, 2004-2006) and
-`...\logger_scripts\ch-lae_idl_t1_47_1-Version_20160118\` (the CR1000 `.CR1`
+`logger_programs\ch-lae_idl_t1_47_1-Version_20160118\` (the CR1000 `.CR1`
 program). They are what dates and identifies the 2016 `TA` change and give both
 eras' calibration constants.
 
 - **Declare the constant in the notebook, then verify it against the program when
-  the program is there.** The external data folder cannot be assumed present: a
+  the program is there.** The site information folder cannot be assumed present: a
   notebook that only parses cannot run without it, and a reader of the published
   page sees no number, only the claim that one was read. So write each constant
   into the settings with a comment naming its source file, use *that* value
