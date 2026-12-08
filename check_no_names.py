@@ -5,7 +5,7 @@ are personal data and this repository is published as a website, so they must no
 notebook (in a cell's source, in its stored output, or in a traceback), into a narrative page, or
 into a code comment.
 
-The map itself lives outside the repository, beside the export it belongs to, so this checker
+The map itself lives outside the repository, with the lists of privacy-check, so this checker
 needs no name of its own.
 
     uv run python check_no_names.py            # scan, print where, exit 1 if anything found
@@ -23,8 +23,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-DEFAULT_MAP = Path(r"F:\Sync\luhk_work\sites\LAE"
-                   r"\Info\fieldbook_gin\redact_names.csv")
+DEFAULT_MAP = Path(r"F:\Sync\luhk_work\dev-data\privacy-check-data\redact_names.csv")
 
 # Deliberate exceptions, and build/vendor trees that are not ours to police.
 SKIP_FILES = {"docs/index.md",           # acknowledgements: published credit, not a leak
@@ -89,7 +88,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--map", type=Path, default=DEFAULT_MAP,
-                    help="the name -> pseudonym csv (default: beside the GIN export)")
+                    help="the name -> pseudonym csv (default: in privacy-check-data)")
     ap.add_argument("--quiet", action="store_true",
                     help="report locations but never echo the name (for shared logs)")
     args = ap.parse_args()

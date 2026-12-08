@@ -245,7 +245,7 @@ before matching or printing.
   `redact_people()`, applied *inside* the notebook's own flattening helper
   (`plaintext()` / `bulk_plaintext()` / `strip_html()` / `_plaintext()`), so a
   print site added later is covered without anyone remembering it. The
-  name → pseudonym map is `fieldbook_gin/redact_names.csv`, beside the export and
+  name → pseudonym map is `privacy-check-data/redact_names.csv`, shared with the privacy-check tool and
   **outside this repository**, so the repo never carries a real name; pseudonyms
   (`person 01`, `person 02`, …) are stable and append-only, so a re-run reproduces
   the same text. A missing map **raises** — carrying on with redaction quietly
@@ -257,7 +257,7 @@ before matching or printing.
     allowlisted technical term (`redact_allow.csv`) nor an all-caps device code
     raises. It never prints the candidates: an exception message is stored in a
     notebook like any other output, so the list goes to `redact_unmapped.txt`
-    beside the map and only the count is shown. A third shape, any capitalised
+    beside the export and only the count is shown. A third shape, any capitalised
     pair, was measured and **rejected** — 560 distinct tokens, nearly all sentence
     starters and device names, which would bury the signal.
   - **Names in prose and comments count too.** A worked example in a markdown cell
@@ -298,7 +298,7 @@ before matching or printing.
   - **A case-insensitive second pass is needed** (the record writes some
     names in lower case) and is dangerous: short mapped forms are
     ordinary words once lowercased. It runs on forms of five characters or more,
-    minus `redact_ci_exclude.csv` beside the map — outside this repo, because
+    minus `redact_ci_exclude.csv` beside the export — outside this repo, because
     naming the two German nouns concerned here would carry a real surname.
   - **A bare given name can be a physical constant.** `Stefan` was added and
     matched `Stefan-Boltzmann` — word boundaries do not see the hyphen. It was
@@ -504,7 +504,7 @@ eras' calibration constants.
 - **The redaction net fires on logger-program syntax too.** `Diff` (from
   `Volt (Diff) (P2)`) and `Kin` (from `Messung von Kin`) are name-shaped and were
   added to `redact_allow.csv` — the sanctioned fix, since that file lives beside
-  the map outside this repository. Adding a row: the reason field is free text, so
+  the export outside this repository. Adding a row: the reason field is free text, so
   **quote it or keep commas out of it**, or the csv gains a third column and every
   later read raises a tokenizing error.
 
