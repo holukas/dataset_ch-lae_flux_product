@@ -55,10 +55,11 @@ LEGACY_MARKER = "Additional old fieldbook entries"
 # character and as the raw C1 control, and only one of those is spellable in a source file.
 MOJIBAKE_RX = re.compile(r"[ÃâÂ][\x80-ſ]{1,2}")
 
-# The record writes a name in lower case now and then (a first name in the middle of a sentence), so
-# redaction gets a second, case-insensitive pass. It runs on the longer surface forms only: the
-# map holds four-letter ones that are ordinary words once lowercased, and a case-insensitive pass
-# over those would eat the prose. A few longer forms are ordinary German words as well - they are
+# The record writes a name in lower case now and then (a first name in the middle of a sentence,
+# say), so redaction gets a second, case-insensitive pass. It runs on the longer surface forms
+# only: the map holds four-letter ones that are ordinary words once lowercased, and a
+# case-insensitive pass over those would eat the prose. A few longer forms are ordinary German
+# words as well - they are
 # listed in a file beside the map, since naming them here would put a real surname in this
 # repository, which is the thing the map exists to prevent.
 CI_MIN_LEN = 5
@@ -199,7 +200,10 @@ def wide_name_candidates(texts, export: pd.DataFrame, allow_path: Path, report: 
 # ---------------------------------------------------------------------------------------------
 # credentials and network configuration
 # ---------------------------------------------------------------------------------------------
-ACCOUNTS = ("root", "admin")
+# Generic accounts only. The site's own acquisition account is listed in a file beside the map:
+# this file is public, and naming the account here would publish what the rule removes.
+GENERIC_ACCOUNTS = ("root", "admin")
+ACCOUNTS_FILE = "redact_accounts.csv"
 CRED_CONTEXT = re.compile(r"(?i)\b(ssh|login|user\s?name|user|account|nas)\b")
 
 IPV4 = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\d)")
@@ -227,7 +231,23 @@ SANITIZERS = (
 )
 
 
-def sanitize(text: str, counts: Counter) -> str:
+def load_accounts(path: Path) -> tuple:
+    """Load the site's account names and add the generic ones.
+
+    Raises if the file is missing or empty: without it the site's own account would pass through
+    the sanitiser and the leak check alike.
+    """
+    if not path.is_file():
+        raise FileNotFoundError(f"the list of site account names is missing: {path}. Without it "
+                                f"those accounts would be written out.")
+    with path.open(encoding="utf-8") as fh:
+        site = [r["account"].strip() for r in csv.DictReader(fh) if r.get("account", "").strip()]
+    if not site:
+        raise ValueError(f"{path}: holds no account names.")
+    return GENERIC_ACCOUNTS + tuple(site)
+
+
+def sanitize(text: str, counts: Counter, accounts: tuple) -> str:
     """Remove credentials and network configuration, counting what each rule took out."""
     for label, rx, repl in SANITIZERS:
         text, n = rx.subn(repl, text)
@@ -236,7 +256,7 @@ def sanitize(text: str, counts: Counter) -> str:
     out_lines = []
     for line in text.split("\n"):
         if CRED_CONTEXT.search(line):
-            for account in ACCOUNTS:
+            for account in accounts:
                 line, n = re.subn(rf"(?<!\w){account}(?!\w)", "[account removed]", line)
                 counts["account name"] += n
         if re.search(r"(?i)\bport\b", line):
@@ -257,7 +277,7 @@ LEAK_CHECKS = (
 )
 
 
-def assert_no_leaks(text: str) -> None:
+def assert_no_leaks(text: str, accounts: tuple) -> None:
     """Fail loudly rather than write a file that still carries what it claims to have removed."""
     for label, rx in LEAK_CHECKS:
         hits = rx.findall(text)
@@ -265,7 +285,7 @@ def assert_no_leaks(text: str) -> None:
             raise ValueError(f"{len(hits)} {label}(es) survived sanitising - refusing to write.")
     for line in text.split("\n"):
         if CRED_CONTEXT.search(line):
-            for account in ACCOUNTS:
+            for account in accounts:
                 if re.search(rf"(?<!\w){account}(?!\w)", line):
                     raise ValueError("an account name survived sanitising - refusing to write.")
     print("  leak check: no e-mail address, IP address or account name in the output")
@@ -400,7 +420,7 @@ def self_test(redact: Redactor, allow_path: Path) -> None:
     """
     probe = ("Ada Lovelace set login = fieldworker on 10.0.0.1, wrote to ada@example.org "
              "and left it in file:///C:/Users/somebody/notes.txt")
-    clean = sanitize(probe, Counter())
+    clean = sanitize(probe, Counter(), GENERIC_ACCOUNTS)
     for leftover in ("10.0.0.1", "ada@example.org", "file:///", "fieldworker"):
         if leftover in clean:
             raise AssertionError(f"(!) the sanitiser left {leftover!r} standing - it is broken.")
@@ -444,6 +464,7 @@ def main() -> int:
     raw["date"] = pd.to_datetime(raw["Date"], format="%d.%m.%Y")
     redact = Redactor(load_redactions(FIELDBOOK_DIR / "redact_names.csv"),
                       load_ci_exclusions(FIELDBOOK_DIR / CI_EXCLUDE_FILE))
+    accounts = load_accounts(FIELDBOOK_DIR / ACCOUNTS_FILE)
     print("controls:")
     self_test(redact, FIELDBOOK_DIR / "redact_allow.csv")
 
@@ -469,7 +490,7 @@ def main() -> int:
                 "date": when,
                 "meta": redact(meta_line(row)) if not legacy else "from the legacy fieldbook, "
                                                                   "imported 2011-06-03",
-                "body": redact(sanitize(body, counts)),
+                "body": redact(sanitize(body, counts, accounts)),
                 "legacy": legacy,
             })
 
@@ -539,7 +560,7 @@ def main() -> int:
         lines += [e["body"], ""]
 
     text = "\n".join(lines)
-    assert_no_leaks(text)
+    assert_no_leaks(text, accounts)
     out_path.write_text(text, encoding="utf-8")
     print(f"\nwrote {out_path}  ({len(text):,} characters)")
     return 0
