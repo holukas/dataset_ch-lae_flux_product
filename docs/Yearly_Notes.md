@@ -534,46 +534,46 @@ re-run.
 ***
 ## 2011
 
-### Probable LI-7200 measurements, December 2010 to June 2011 {#probable-li-7200-measurements-december-2010-to-june-2011}
+### LI-7200 measurements, September 2010 to July 2011 {#li-7200-measurements-september-2010-to-july-2011}
 
-- An enclosed-path LI-7200 probably measured at the tower beside the LI-7500 from about December
-  2010 to June 2011. The start and end of this period are inferred. The
-  [setup table](#setup-ec) does not list this analyser: `2010_1` and `2011_1` have no second gas
-  analyser. This instrument is separate from the `IRGA72` record, which starts with the
-  installation of January 2016. The flux versions of 2010 and 2011 use the LI-7500 alone.
-- **Documented in the fieldbook**:
-  - 16 December 2010: reference measurement and calibration of the LI-7500 and the LI-7200. The
-    LI-7200 was already installed and running. The entry refers to calibration documents.
-  - 3 January and 1 March 2011: eddy data downloaded.
-  - 15 March 2011: new MOXA installed; eddy data and phenocam images downloaded. The sonic
-    anemometer still had problems, the logger was not yet fully integrated and the CR1000 was
-    still to be adapted.
-  - 29 March 2011: part of the eddy data downloaded; a watchdog installed for the MOXA system; data
-    transfer corrected.
-  - 3 May 2011: LI-7200 serviced (measurement path cleaned, pre-filter replaced). Its data were
-    downloaded, and the data on the memory stick were deleted after a backup.
-  - 30 June 2011: the data of the LI-7200 system at the tower were downloaded and then deleted from
-    the storage medium.
-  - The fieldbook has no later entry on the instrument and records no removal. A colleague does
-    not recall removing it, which does not exclude a removal.
-- **Documented in e-mails**:
-  - 23 June 2011: an LI-7000 and an LI-7200 were delivered. A mounting support for a tower boom at
-    Davos was to be made. It was not yet decided whether the LI-7500 and the LI-7200 would run
-    together at the Davos tower or only the LI-7200 from then on.
-  - 18 July 2011: a relocation list includes the LI-7200, apparently ready in a room (C38).
-- **Inferred**:
-  - The start is inferred from the entry of 16 December 2010. The installation took place on or
-    before that day; its date is not documented.
-  - The end is inferred from the last download, on 30 June 2011, the absence of later entries and
-    the two e-mails. The e-mails suggest that this instrument, or a further unit, was destined for
-    Davos. They do not establish which unit they refer to.
-  - The entries of 3 January to 29 March 2011 concern the eddy data in general and do not name the
-    LI-7200. Continuous operation between 16 December 2010 and 3 May 2011 is therefore not
+- An enclosed-path LI-7200 (head 72H-0126) measured at the tower beside the LI-7500 from
+  **16 September 2010 to 20 July 2011**, run for the ISOFLUX project. It formed a separate
+  eddy-covariance system with its own sonic anemometer, a Gill R3-50, whose wind components and
+  sonic temperature were logged by the LI-7200 interface unit in the same files. The
+  [setup table](#setup-ec) does not list it: `2010_1` and `2011_1` have no second gas analyser.
+  This instrument is separate from the `IRGA72` record, which starts with the installation of
+  January 2016. The flux versions of 2010 and 2011 use the LI-7500 alone; no fluxes have been
+  computed from this system so far.
+- **Setup**, from the project notes of 2011: about 7 m horizontally from the LI-7500; 1 m unheated
+  intake tube; flow 15 slpm. The processing code of 2011 uses a measurement height of 49 m; the
+  main system is at 47 m. The R3-50 was aligned only roughly to north. The inner diameter of the
+  tube and the separation between the inlet and the R3-50 are not documented.
+- **Data**: 20 Hz raw files of 30 min (LI-COR text format), from 16 September 2010 16:10 to
+  20 July 2011 11:58 by the analyser clock. About 99.5 % of the half-hours are complete; the
+  longest gap, 8.7 h, is on 15 February 2011. The files were found in December 2026, after a
+  search of the working data and the site's raw files in November 2026 had found none.
+- **Events in the record** (fieldbook, project notes and the data themselves):
+  - 23 October 2010, about 21:30, to 16 December 2010: the inlet temperature sensor failed. The
+    cell temperature reads about 4 K high in this period, which biases the mole fractions by
+    about 1.5 % until it is recomputed from the outlet temperature. The same failure recurs from
+    15 July 2011, 12:30, until the removal.
+  - 16 December 2010: reference measurement and calibration of the LI-7500 and the LI-7200 (6 h
+    gap); new calibration coefficients of the LI-7200.
+  - 3 May 2011: LI-7200 serviced (measurement path cleaned, pre-filter replaced); data
+    downloaded.
+  - 30 June 2011: data downloaded.
+  - 20 July 2011: removed from the tower around noon and calibrated in the laboratory the same
+    afternoon. The zero check read -7.6 ppm CO2, and the span coefficients changed by 3 % (CO2)
+    and 14 % (H2O) relative to December 2010. The fieldbook records no removal. E-mails of 23 June
+    and 18 July 2011 planned an LI-7200 for the Davos tower; which unit they refer to is not
     documented.
-- **Data**: the LI-7200 data were downloaded separately from the eddy data. A search on
-  4 November 2026 found none of them in the working data of this flux product or in the 2011 raw
-  files of the site. A search of other storage media is in progress (November 2026). Whether the
-  downloaded files still exist, and whether they will be found, is not known.
+- **Analyser clock**: the clock of the LI-7200 was not synchronised with the main system. Checks
+  between January and July 2011 found offsets from 80 s slow to 34 min fast, with at least one
+  reset. The record has to be aligned to the main system before the two are compared.
+- **Main system in the same period**: on 15 March 2011 a new MOXA was installed, and the sonic
+  anemometer still had problems (fieldbook). These concern the HS-50 of the main system, not the
+  R3-50: its binary files of 15 March to 3 June 2011 carry an erroneous value in their header and must
+  be processed with the number of records per hour set by hand (fieldbook, 3 June 2011).
 
 ### Deprecated versions
 
@@ -592,13 +592,14 @@ re-run.
 ***
 ## 2010
 
-### LI-7200 at the tower in December 2010 {#li-7200-at-the-tower-in-december-2010}
+### LI-7200 at the tower from September 2010 {#li-7200-at-the-tower-from-september-2010}
 
-- The fieldbook entry of 16 December 2010 records a reference measurement and calibration of the
-  LI-7500 and an LI-7200, which was already installed and running. The date of its installation is
-  not documented. The [setup table](#setup-ec) does not list this analyser. The probable
-  measurement period, about December 2010 to June 2011, and its evidence are given under
-  [2011](#probable-li-7200-measurements-december-2010-to-june-2011).
+- A separate eddy-covariance system with an enclosed-path LI-7200 and a Gill R3-50 sonic
+  measured beside the LI-7500 from 16 September 2010 to 20 July 2011. The
+  [setup table](#setup-ec) does not list it. Its installation is not in the fieldbook; the start
+  is taken from the first raw file. The fieldbook entry of 16 December 2010 records a reference
+  measurement and calibration of the LI-7500 and the LI-7200. Setup, data and events are given
+  under [2011](#li-7200-measurements-september-2010-to-july-2011).
 
 ### Deprecated versions
 
