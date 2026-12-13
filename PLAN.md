@@ -1392,28 +1392,35 @@ In order. Each item is blocked by the one above it, except that the flux items
     - Options if no mechanism is found: fix the nights together with the days (wet-night fill in
       place, a cloud term proposed), and state the per-year daytime uncertainty in step 3; T14 as the
       bound of a matched-condition scaling of 2004-2007, only as a sensitivity column.
-26. **A possible closed-path reference in the `IRGA75` years: LI-7200, Dec 2010 to Jun 2011**
-    (recorded 9 Nov 2026 from the fieldbook and e-mails; **data not found yet**). Evidence, with the
+26. **A closed-path reference in the `IRGA75` years: LI-7200, Sep 2010 to Jul 2011**
+    (recorded 9 Nov 2026 from the fieldbook and e-mails; **data found 13 Dec 2026**). Evidence, with the
     documented and the inferred parts separated: `docs/Yearly_Notes.md`, section 2011. The analyser
     was already running at the 16 Dec 2010 calibration; it was serviced and its data downloaded on
     3 May 2011, and its data were downloaded again on 30 Jun 2011. No removal is recorded; e-mails of
     23 Jun and 18 Jul 2011 suggest that it, or a further unit, went to Davos. The EC setup table
     does not list it.
-    - State of the search: **in progress** (9 Nov 2026). The check of 4 Nov 2026 (first run of the
-      self-heating investigation above) found nothing in the data folder or in the 2011 raw files
-      of the site. The fieldbook records these downloads apart from the eddy data. The search now
-      continues on another hard disk and in other places. The data may still exist or may be lost,
-      and it is open whether they will be found.
-    - To do: look for raw or converted LI-7200 data of Dec 2010 to Jun 2011 in the files downloaded
-      from the tower, the memory stick backups and the institute archive, and for the calibration
-      documents the entry of 16 Dec 2010 refers to.
-    - If they exist: use them as a reference for the LI-7500 gain and self-heating in 2010-2011, as
-      with the QCL periods of 2005 and 2008 (item 17) and the LI-7200 of 2016-2017. This needs the
-      setup of the period (position, tube, flow), which is not documented so far, and attention to
-      the sonic problems noted on 15 Mar 2011.
-    - Limits: the period covers winter to early summer only. It starts at the end of the +30 % H2O
-      gain of May 2008 - Dec 2010 and lies after the low covariance of 2004-2007 (item 25), so it
-      tests neither directly.
+    - **Found (13 Dec 2026).** The raw files of the ISOFLUX project are in
+      `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\` (68.6 GB, not yet moved). Inventory and proposed
+      structure: data folder, `research/reports/isoflux_2010-2011_inventory/REPORT.md`. In brief:
+      - A separate EC system: LI-7200 (head 72H-0126) with its own Gill R3-50 sonic logged in the
+        auxiliary inputs, about 7 m from the LI-7500, 1 m unheated tube, 15 slpm; 49 m height in the
+        2011 MATLAB routine. Tube diameter and inlet-sonic separation are not documented.
+      - 20 Hz LI-COR text files, 30 min each, in eleven monthly RAR archives (29 GB packed). All
+        concentrations, cell temperature, pressure, flow and diagnostics are present.
+      - **16 Sep 2010 16:10 to 20 Jul 2011 11:58**, about 99.5 % complete; longest gap 8.7 h. The
+        16 Dec 2010 calibration, the 3 May 2011 service and the 30 Jun 2011 download are visible.
+        The 15 Mar 2011 sonic problems concern the HS-50 of the main system, not this sonic.
+      - To handle: the analyser clock (offsets -80 s to +34 min, reset at least once), a failed inlet
+        thermistor (23 Oct - 16 Dec 2010, 15-20 Jul 2011), and analyser drift by July 2011 (zero
+        -7.6 ppm, H2O span coefficient changed by 14 %).
+    - Next: the user decides the instrument name, where the raw and converted data go, the setup
+      periods and the role of these fluxes (report, section 9). Then raw diagnostics, the clock
+      offset against the main system, conversion, EddyPro per setup period, and the comparison with
+      the LI-7500, corrected and uncorrected, as for the QCL periods (item 17).
+    - Limits: the comparison is system against system (other sonic, 7 m apart), so `H` of the two
+      systems is compared first. The period covers mid-September to July only. It includes the last
+      three months of the +30 % H2O gain of May 2008 - Dec 2010 and its end on 16 Dec 2010, so it
+      tests that gain directly; it lies after the low covariance of 2004-2007 (item 25).
 
 
 ## 6. Open questions

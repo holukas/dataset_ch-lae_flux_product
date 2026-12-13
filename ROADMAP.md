@@ -38,11 +38,14 @@ once it is scheduled for a release, and its outcome is recorded in `PLAN.md` or 
   reproduces EddyPro and can serve as a start.
 - **R4. Sensitivity of the gap-filled sums to the number of trees** (item 8). The `IRGA72` sum of 2016
   moves from +58 to +188 gC m-2 between 90 and 1000 trees.
+- **R6. The LI-7200 of Sep 2010 to Jul 2011 as a closed-path reference** (item 26; data found
+  13 Dec 2026). A separate EC system with its own R3-50 sonic, 16 Sep 2010 - 20 Jul 2011, 20 Hz
+  raw files about 99.5 % complete. Compute its fluxes per setup period after aligning its clock to
+  the main system, then compare with the `IRGA75`, corrected and uncorrected, as for the QCL
+  periods (item 17). Waits for the decisions listed in item 26.
 
 ## Waiting for outside data
 
 - **R5. An independent constraint of the early `IRGA75` years** (items 17 and 25): biometric data of
   Etzold et al. (2011), TreeNet, MODIS/Landsat greenness, FLUXNET2015 CH-Lae, or QCL or chamber
   data. Decides whether the lower uptake of 2004-2007 is real.
-- **R6. The probable LI-7200 of Dec 2010 to Jun 2011** (item 26). Not in the site's raw files of
-  2010-2011; the search continues on other disks and in the institute archive.
