@@ -539,15 +539,25 @@ re-run.
 - An enclosed-path LI-7200 (head 72H-0126) measured at the tower beside the LI-7500 from
   **16 September 2010 to 20 July 2011**, run for the ISOFLUX project. It formed a separate
   eddy-covariance system with its own sonic anemometer, a Gill R3-50, whose wind components and
-  sonic temperature were logged by the LI-7200 interface unit in the same files. The
-  [setup table](#setup-ec) does not list it: `2010_1` and `2011_1` have no second gas analyser.
+  sonic temperature were logged by the LI-7200 interface unit in the same files. Its two setup
+  periods, `2010_1` and `2011_1`, and its notes `(1)` to `(4)` are in a separate table on the
+  Swiss FluxNet site page,
+  [Setup Isoflux 2010-2011](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/#Setup_Isoflux_2010-2011);
+  the [setup table](#setup-ec) of the main system does not list it.
   This instrument is separate from the `IRGA72` record, which starts with the installation of
   January 2016. The flux versions of 2010 and 2011 use the LI-7500 alone; no fluxes have been
   computed from this system so far.
 - **Setup**, from the project notes of 2011: about 7 m horizontally from the LI-7500; 1 m unheated
   intake tube; flow 15 slpm. The processing code of 2011 uses a measurement height of 49 m; the
   main system is at 47 m. The R3-50 was aligned only roughly to north. The inner diameter of the
-  tube and the separation between the inlet and the R3-50 are not documented.
+  tube is not documented.
+- **Setup on the site webcam** (images below): the R3-50 stood on a vertical post at the tip of a
+  horizontal boom. The LI-7200 sensor head stood upright on the same boom, about 1 m from the
+  sonic post, and the insulated intake tube ran from its top, nearly horizontally, to the sonic
+  post. It ended just below the lower transducer head of the sonic. Estimated from the image,
+  with the 1 m tube as scale, the inlet was about 0.2 m below the centre of the sonic measurement
+  volume and within about 0.1 m of its axis horizontally. The separation is not documented
+  otherwise. The orientation of the boom cannot be read from the images.
 - **Data**: 20 Hz raw files of 30 min (LI-COR text format), from 16 September 2010 16:10 to
   20 July 2011 11:58 by the analyser clock. About 99.5 % of the half-hours are complete; the
   longest gap, 8.7 h, is on 15 February 2011. The files were found in December 2026, after a
@@ -563,10 +573,22 @@ re-run.
     downloaded.
   - 30 June 2011: data downloaded.
   - 20 July 2011: removed from the tower around noon and calibrated in the laboratory the same
-    afternoon. The zero check read -7.6 ppm CO2, and the span coefficients changed by 3 % (CO2)
+    afternoon. The webcam shows the sonic and the LI-7200 in place at 09:30 and removed at 16:30. The zero check read -7.6 ppm CO2, and the span coefficients changed by 3 % (CO2)
     and 14 % (H2O) relative to December 2010. The fieldbook records no removal. E-mails of 23 June
     and 18 July 2011 planned an LI-7200 for the Davos tower; which unit they refer to is not
     documented.
+- **Gas input for the flux calculation** (decided 16 December 2026): the fluxes are computed from
+  the CO2 and H2O molar densities logged by the LI-7200, which EddyPro converts sample by sample to
+  dry mole fractions with the cell pressure and the outlet temperature as cell temperature. The
+  dry mole fractions in the same files are not used: the analyser computed them with its cell
+  temperature, a weighted mean of the inlet and outlet sensors, which reads about 4 K high while
+  the inlet sensor was failed (23 October to 16 December 2010, 16-17 March 2011, 12-13 July 2011
+  and 15-19 July 2011). In these periods the logged mole fractions, and fluxes computed from them,
+  are about 1.5 % high. The molar densities do not depend on the cell temperature. With the
+  outlet temperature used throughout, no period has to be split at the failures; where the inlet
+  sensor worked, the two temperatures differ by a few tenths of a kelvin, which changes the mole
+  fractions by less than 0.05 %. The processing code of 2011 also recomputed the failure periods
+  from the outlet temperature.
 - **Analyser clock**: the clock of the LI-7200 was not synchronised with the main system. Checks
   between January and July 2011 found offsets from 80 s slow to 34 min fast, with at least one
   reset. The record has to be aligned to the main system before the two are compared.
@@ -574,6 +596,10 @@ re-run.
   anemometer still had problems (fieldbook). These concern the HS-50 of the main system, not the
   R3-50: its binary files of 15 March to 3 June 2011 carry an erroneous value in their header and must
   be processed with the number of records per hour set by hand (fieldbook, 3 June 2011).
+
+![CH-LAE 2011: the ISOFLUX system on the site webcam, 14 March 2011, 09:30. At the end of the boom, top right: the Gill R3-50 on its post and, about 1 m from it, the upright LI-7200 sensor head with the insulated intake tube running to the sonic. The date stamp printed in the image is wrong; the date is from the archive file name. Photo: site webcam](images/CH-LAE_2011_isoflux_webcam_2011-03-14.jpg)
+
+![CH-LAE 2011: detail of the image above. Left: the Gill R3-50; right: the LI-7200 sensor head; the intake tube ends next to the sonic post, just below the lower transducer head. Photo: site webcam](images/CH-LAE_2011_isoflux_webcam_2011-03-14_detail.jpg)
 
 ### Deprecated versions
 
@@ -595,11 +621,16 @@ re-run.
 ### LI-7200 at the tower from September 2010 {#li-7200-at-the-tower-from-september-2010}
 
 - A separate eddy-covariance system with an enclosed-path LI-7200 and a Gill R3-50 sonic
-  measured beside the LI-7500 from 16 September 2010 to 20 July 2011. The
-  [setup table](#setup-ec) does not list it. Its installation is not in the fieldbook; the start
-  is taken from the first raw file. The fieldbook entry of 16 December 2010 records a reference
+  measured beside the LI-7500 from 16 September 2010 to 20 July 2011. Its setup is in a separate
+  table, [Setup Isoflux 2010-2011](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/#Setup_Isoflux_2010-2011).
+  Its installation is not in the fieldbook. The site webcam first shows the sonic and the
+  LI-7200 at 15:30 on 16 September 2010; in the earlier images the camera points elsewhere. The
+  first raw file, a test during the installation, starts at 15:24.
+  The fieldbook entry of 16 December 2010 records a reference
   measurement and calibration of the LI-7500 and the LI-7200. Setup, data and events are given
   under [2011](#li-7200-measurements-september-2010-to-july-2011).
+
+![CH-LAE 2010: the ISOFLUX system on the site webcam on the day of its installation, 16 September 2010, 15:30. Top right: the Gill R3-50 and the LI-7200 at the end of the boom. Photo: site webcam](images/CH-LAE_2010_isoflux_webcam_2010-09-16.jpg)
 
 ### Deprecated versions
 
