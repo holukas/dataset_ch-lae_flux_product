@@ -27,14 +27,15 @@ letters have no published legend on either page.
 - **`IRGA72` and `IRGA75` name the analyser, not a period.** `IRGA75` is the
   open-path LI-7500, `IRGA72` the closed-path LI-7200. The LI-7500 runs from
   2004; the `IRGA72` record starts on **11 January 2016** (`2016_2`, first binary
-  `2016011115.b05`, and the merged L0 record does start 2016-01-11 15:15). A
-  separate LI-7200 system with its own R3-50 sonic (ISOFLUX project) ran at the
-  tower from 16 September 2010 to 20 July 2011; it is not in the setup table and
-  has no flux run yet. Its raw files and setup are in
+  `2016011115.b05`, and the merged L0 record does start 2016-01-11 15:15). Both
+  were calculated in parallel through `2017_1`. A separate LI-7200 system with
+  its own R3-50 sonic (ISOFLUX project) ran at the tower from 16 September 2010
+  to 20 July 2011. It has its own table on the Swiss FluxNet page ("Setup Isoflux
+  2010-2011", periods `2010_1` and `2011_1`, notes (1) to (4)), not rows in the
+  main setup table, and no flux run yet. Its raw files and setup are in
   `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\` (`SETUP.md`), its periods in
   `swissfluxnet-metadata` as system `isoflux` (`Yearly_Notes.md`, section 2011;
-  `PLAN.md` item 26). Both
-  were calculated in parallel through `2017_1`. The LI-7500 was **removed from
+  `PLAN.md` item 26). The LI-7500 was **removed from
   the site on 12 December 2017** (note 9) but kept logging empty values in the
   data stream until it was taken out of it on **31 January 2018** (notes 10, 11),
   which is why `2017_2` and `2018_1` list it in parentheses with no flux run.
