@@ -91,6 +91,24 @@ before the depth notebooks that read its file.
     parameters as often as you like before committing. Run only the tests the
     variable actually needs and say in the notebook why the others are off.
     `finalize_outlier_detection()` aggregates the committed flags into `QCF`.
+  - **Where a fact from `swissfluxnet-metadata` is applied** (decided 16 Dec 2026):
+    - **Raw upload (metadata repo, dataflow config):** errors with a known cause and a known
+      size, e.g. a gain, an offset or a wrong unit (D4, D5). The raw bucket already holds the
+      corrected values, so the screening never corrects them again.
+    - **Screening, manual removal (`REMOVE_DATES`):** short periods in which the value is not a
+      measurement of the quantity, e.g. work on the sensor, snow on the sensor, failed reads,
+      rain tips during a site visit. Each entry names its metadata ID or fieldbook date, and is
+      committed only when the plot shows the fault.
+    - **Product (`30_PRODUCTS/`):** values that are measurements with a known error (a fan that
+      does not run, a drift, a probe at the surface) get a flag, not a removal. Decisions that
+      need other sensors or a reference (era boundaries, homogenisation) are made there too.
+    - Rule: remove in the screening only what is not a measurement; flag in the product what is
+      a measurement with an error; correct in the raw upload what has a known cause and size.
+    - **Every new screening notebook** reads three sources of `filegroups/raw/ch-lae/` before it is
+      set up: the README (decisions D, errors E, screening items S), `instruments.yaml`, and the
+      filetype configs of the field (`gain`, `offset`, `ignore_between`, `ignore_after`,
+      `data_vars_from`). The facts for the field go into the cell *Variable and period*, with
+      their IDs; candidate removals go into *Manual removal*.
   - **The raw record can carry more than one time resolution** (SWC: 10MIN before
     the March 2021 logger rebuild, 1MIN after). diive drops resolution groups
     holding <0.2 % of records and **upsamples the coarser era onto the finest
