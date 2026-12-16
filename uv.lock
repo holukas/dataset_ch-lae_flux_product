@@ -348,8 +348,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "diive", extras = ["db"], editable = "../../diive" },
-    { name = "opco", editable = "../../opco" },
+    { name = "diive", extras = ["db"], editable = "../diive" },
+    { name = "opco", editable = "../opco" },
     { name = "scipy", specifier = ">=1.11" },
 ]
 
@@ -398,7 +398,7 @@ wheels = [
 [[package]]
 name = "diive"
 version = "0.93.0"
-source = { editable = "../../diive" }
+source = { editable = "../diive" }
 dependencies = [
     { name = "bokeh" },
     { name = "matplotlib" },
@@ -1413,7 +1413,7 @@ wheels = [
 [[package]]
 name = "opco"
 version = "0.1.0"
-source = { editable = "../../opco" }
+source = { editable = "../opco" }
 dependencies = [
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },

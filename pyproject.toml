@@ -33,5 +33,5 @@ dev = [
 package = false
 
 [tool.uv.sources]
-diive = { path = "../../diive", editable = true }
-opco = { path = "../../opco", editable = true }
+diive = { path = "../diive", editable = true }
+opco = { path = "../opco", editable = true }
