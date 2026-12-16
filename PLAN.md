@@ -1421,8 +1421,26 @@ In order. Each item is blocked by the one above it, except that the flux items
     - Next: EddyPro Level 0 (lag window 0-10 s) per period, then Level 1, the clock offset against
       the main system, and the comparison with the LI-7500, corrected and uncorrected, as for the
       QCL periods (item 17). Still open: the role of these fluxes (reference only, or also in the
-      product) and the undocumented setup values (tube diameter, inlet-sonic separation, height,
-      sonic orientation).
+      product) and the undocumented setup values (tube diameter, height, sonic orientation).
+    - **Decided (16 Dec 2026): fluxes from the molar densities, not the logged dry mole fractions.**
+      EddyPro converts the densities to dry mole fractions with the cell pressure and the outlet
+      temperature as cell temperature (variant B of `SETUP.md`, for all periods). The logged dry
+      mole fractions use the analyser's cell temperature, which reads about 4 K high while the inlet
+      thermocouple was failed (about half of `ISOFLUX_2010_1`), so they are about 1.5 % high there.
+      Where the sensor worked the two differ by less than 0.05 %. Reasoning in `docs/Yearly_Notes.md`,
+      section 2011. To check in the Level-0 output: EddyPro converted sample by sample (no open-path
+      WPL), and the CO2 mole fraction shows no step on 23 Oct or 16 Dec 2010.
+    - **R3-50 orientation, right after Level 0:** run the wind-direction check of stage 00 on the
+      ISOFLUX Level-0 output, as `00_L0_CHECKS/IRGA72/04_IRGA72-L0_check_winddir_2016-2026.09` does
+      for the main system (diive `WindDirOffset`). Reference: the HS-50 of the main system over the
+      same half-hours (`IRGA75` Level 0, north offset 209 deg), after the clock offset is removed.
+      The Level-0 runs use north offset 0 deg, so the result is the R3-50 north offset for the
+      `.metadata` of Level 1 (the 2011 MATLAB routine used 4 deg; the ReadMe says only roughly
+      north). The webcam does not show the orientation.
+    - **Inlet-sonic separation (16 Dec 2026):** estimated from the site webcam (14 Mar 2011): inlet
+      next to the sonic post, about 0.2 m below the centre of the R3-50, within about 0.1 m
+      horizontally. In the `.metadata` as north 0, east 0, vertical -20 cm. Images and estimate:
+      `00_DOCS/photos/` in the ISOFLUX folder; `docs/Yearly_Notes.md`, sections 2010 and 2011.
     - **To do after the fluxes are computed:** move the ISOFLUX raw files to the internal raw data
       server, with a README (setup, periods, renames, known issues), as for the other raw data of
       the site. Which files go (field and laboratory files, documents, EddyPro settings) and the
@@ -1431,6 +1449,43 @@ In order. Each item is blocked by the one above it, except that the flux items
       systems is compared first. The period covers mid-September to July only. It includes the last
       three months of the +30 % H2O gain of May 2008 - Dec 2010 and its end on 16 Dec 2010, so it
       tests that gain directly; it lies after the low covariance of 2004-2007 (item 25).
+27. **Setup facts from `swissfluxnet-metadata`, not stored twice** (decided 16 Dec 2026).
+    - **Rule.** The `swissfluxnet-metadata` repository (`F:\dev\swissfluxnet-metadata`) is the single
+      source of the site and setup facts: instruments, setup periods, heights, separations,
+      orientations, raw-file faults and their dates, clock offsets, events, setup photos, each with
+      its source. This repo keeps the decisions and results of the flux product (which fluxes, the
+      processing choices and why, removed half-hours, lags, figures, deprecated versions). Where a
+      page needs a setup fact, it reads it from the metadata at build time and does not restate it.
+      The flux processing guide follows the same rule.
+    - **No link possible** (the metadata repository is not public). The build therefore stages from
+      the metadata, as `build_notebooks.py` does for the notebooks: copy the needed photos and
+      generate the setup text from a pinned metadata commit into `docs/`, render, then clean the
+      staged files. The page names its source and commit in text. Only fields that the metadata
+      scripts treat as public are rendered (`SENSITIVE` in `sites/instruments.py`), and
+      `check_no_names.py` still runs. If the metadata repository is missing, the build stops with a
+      clear message. The note numbers differ between the Swiss FluxNet web table and the YAML (for
+      example ISOFLUX notes 1-4 = 25-28) and have to be mapped. Alternative, not decided: publish the
+      metadata's own HTML pages (instrument overview, EC raw files) and link to them.
+    - **Photos** go to the metadata repository, as resized copies (about 150-350 kB) in
+      `filegroups/raw/<site>/images/`, with a YAML list (file, date and time, what it shows, which
+      instruments or notes, original path). Originals stay on the server. The three ISOFLUX webcam
+      images now in `docs/images/` (`CH-LAE_2010_isoflux_webcam_*`, `CH-LAE_2011_isoflux_webcam_*`)
+      and the copies in `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\00_DOCS\photos\` move there
+      once the staging exists.
+    - **Step 1: reconcile `docs/Yearly_Notes.md` with the metadata. No information may be lost.**
+      Section by section, find each setup fact of the Yearly Notes in `ec_raw_files.yaml` or
+      `instruments.yaml`, or add it there. Where the two disagree, settle it from the source
+      (fieldbook, file names) and record why. Known disagreement: the July 2013 timestamp shift is
+      "about 14.5 h" in the Yearly Notes (section 2013) but "6 hours subtracted" in note 8 of
+      `ec_raw_files.yaml`, which also states that the web page's own example is a shift of 7.5 h.
+      Product content stays in the Yearly Notes as it is (for example the 2013 figure and its effect
+      on the FP2021 fluxes, the deprecated-version tables, the periods removed by hand).
+    - **Step 2:** generate the setup table and the per-period setup text of the Yearly Notes from the
+      metadata. A handwritten section is replaced only after the generated one covers all of it,
+      checked by comparing the two.
+    - **Step 3:** reduce duplicates elsewhere, for example `SETUP.md` of the ISOFLUX folder to the
+      run-specific values (column map, variants, EddyPro choices). Nothing is moved before step 1 is
+      done.
 
 
 ## 6. Open questions
