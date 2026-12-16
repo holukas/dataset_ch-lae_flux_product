@@ -25,6 +25,14 @@ once it is scheduled for a release, and its outcome is recorded in `PLAN.md` or 
   7 min forward on 29 Sep 2011). If the EC clock is right, shift the meteo series of that period;
   otherwise document it.
 
+- **R7. New meteo screening from 2020, release `FP2027.1`** (decided 16 Dec 2026; item 28). Screen all
+  tower and FF1 variables of 2020-2025 again from the raw bucket `ch-lae_raw_new` and overwrite
+  `meteoscreening_diive`. This replaces the MeteoScreeningTool screening of 2020-2021 for the tower
+  and applies the raw-data decisions of `swissfluxnet-metadata`. The meteo products end on 31 Dec
+  2025 until 2026 is complete. First explain why notebook `12` disagrees with metadata decision D4
+  (CNR4 window, Dec 2021 - Jan 2022). A flux re-run is decided after the old and new meteo products
+  are compared.
+
 ## Later or unscheduled
 
 - **R3. Recompute the `IRGA75` fluxes from the 20 Hz raw data** (noted 3 Nov 2026). With the zero and

@@ -24,6 +24,7 @@ Status vocabulary used throughout:
 |---|---|---|---|
 | `FP2026.1` | 2016 - Sep 2026 | `IRGA72` (LI-7200, enclosed path) | done, released 27 Oct 2026 |
 | `FP2026.2` | 2004 - Sep 2026 | `IRGA75` (LI-7500, open path) 2004-2015 + `IRGA72` from 2016 | open: both chains and the merges run 1 Nov 2026 with the FP2026.2 thresholds and `HAMPEL_3` (4.2) |
+| `FP2027.1` | meteo 2004-2025 (2026 when the year is complete) | as `FP2026.2` | planned: new meteo screening from 2020 (item 28, `ROADMAP.md` R7) |
 
 `FP2026.2` supersedes `FP2026.1` and re-includes it in full. The two releases
 differ in the flux record only; the meteorological product is built once over
@@ -1486,6 +1487,40 @@ In order. Each item is blocked by the one above it, except that the flux items
     - **Step 3:** reduce duplicates elsewhere, for example `SETUP.md` of the ISOFLUX folder to the
       run-specific values (column map, variants, EddyPro choices). Nothing is moved before step 1 is
       done.
+28. **New meteo screening from 2020, for `FP2027.1`** (decided 16 Dec 2026; `ROADMAP.md` R7). Status
+    report and plan: `research/reports/meteo_rescreen_2020/REPORT.md` in the external data folder.
+    - **Why.** Products `01` to `06` take 2020-2021 from `meteoscreening_mst`. The MeteoScreeningTool
+      read delivered CSV files, so these years cannot be reproduced from the raw bucket. The tower
+      screening of 2024 is in the database, but no notebook for it is in this repo. The raw data were
+      uploaded again on 10 Dec 2026 into `ch-lae_raw_new`, with the decisions D1 to D67 of
+      `swissfluxnet-metadata` (`filegroups/raw/ch-lae/README.md`).
+    - **What the new bucket changes for the product fields (2020 on).** `TA`, `RH`, `PA`, `PPFD_IN`
+      and `PREC_TOT` at 47 m are identical, except the day 2020-01-01 (D11). `SW_IN` and `SW_OUT` get
+      the gains 0.9237 and 0.8922 from 14 Dec 2021 to 7 Jan 2022, and `LW_IN`/`LW_OUT` have no data
+      there (D4). FF1: four more days in March 2021 (D48), the FF1 clock in 2026 (D47), restart rows
+      left out (D49). The new 0.3 m probe from 4 Mar 2025 is `SWC_FF1_0.3_3` and `TS_FF1_0.3_3`
+      (D43). The 35 m witness `TA_T1_35_1` is 0.5 K lower from 27 May 2021 to 10 May 2022 (D27).
+    - **Decisions.** Read `ch-lae_raw_new`. Overwrite `meteoscreening_diive` in `ch-lae_processed`.
+      Screen again every variable that has a `diive` screening now: `TA`, `RH`, `PA`, `SW_IN`,
+      `PPFD_IN`, `LW_IN`, `SW_OUT`, `LW_OUT`, `PREC_TOT`, and FF1 `SWC`, `TS`, `G`. One notebook per
+      variable for 2020-2025; the 2026 notebook follows when 2026 is complete. Until then the meteo
+      products end on 31 Dec 2025. Delete the `diive` values of `SWC_FF1_0.3_1` and `TS_FF1_0.3_2`
+      from 4 Mar 2025, so that each period has one field name. Flag, do not correct: the CNR4 fan
+      that does not run from 7 Feb 2024 (`SW_IN`, `SW_OUT`), the CS215 shield on the wrong terminal
+      until 13 Jun 2022 (`TA`, `RH`), the warm drift of `TS_FF1_0.6_1`, and `TS_FF1_0.05_4` at the
+      surface. Corrections are decided at the harmonisation.
+    - **Before the radiation products use the new bucket:** find out why `12` disagrees with D4.
+      `12` finds the levels of the 24-day CNR4 window not consistent with the old constant still in
+      use. Until this is explained, the window keeps its "unverified" flag in `01`, `06`, `12` and
+      `13` (section 6).
+    - **Order.** Template update (raw bucket as a setting); tower screening; FF1 screening (re-run
+      `00_SWC_FF1_PROFILE_RAW` first); comparison of the old and new screening per field and year;
+      the products in the order of `workflow/10_METEO/CLAUDE.md`, with the `mst`/`diive` boundary at
+      1 Jan 2020 and `PERIOD_END = 2025-12-31 23:45`; then `99` and `40_EXPORTS`. The 2022-2023,
+      2025 and 2026.09 screening notebooks are retired. Values of 2004-2019 must not change.
+    - **Flux side.** Decide after the comparison whether the `IRGA72` Level-1 runs from 2020 and the
+      flux chain are run again with the new biomet file.
+    - **Open.** The repair date of the CNR4 fan (question to the site team, metadata README Q2).
 
 
 ## 6. Open questions
