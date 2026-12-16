@@ -42,7 +42,8 @@ once it is scheduled for a release, and its outcome is recorded in `PLAN.md` or 
   13 Dec 2026). A separate EC system with its own R3-50 sonic, 16 Sep 2010 - 20 Jul 2011, 20 Hz
   raw files about 99.5 % complete. Compute its fluxes per setup period after aligning its clock to
   the main system, then compare with the `IRGA75`, corrected and uncorrected, as for the QCL
-  periods (item 17). Waits for the decisions listed in item 26.
+  periods (item 17). Setup and periods decided on 13 Dec 2026 (item 26); the EddyPro runs are next.
+  Afterwards the raw files go to the internal raw data server with a README (item 26).
 
 ## Waiting for outside data
 

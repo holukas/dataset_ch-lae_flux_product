@@ -465,9 +465,8 @@ estimates:
   per year in the overlap is as large as the step between the eras. The same head (75H-0640) is
   recorded in Dec 2010 and 2016-2017. Next, ranked: (1) the LI-7200 data of Dec 2010 - Jun 2011
   (fieldbook: calibrated 16 Dec 2010, serviced 3 May 2011, data downloaded from its memory stick on
-  3 May and 30 Jun 2011), the only out-of-sample test before 2016; **not found so far** (searched
-  4 Nov 2026: not in the data folder, not in the 2011 raw files of the site; search continuing, see
-  item 26); (2) retrain opco with part of 2016-2017 held out and run A and B
+  3 May and 30 Jun 2011), the only out-of-sample test before 2016; **found 13 Dec 2026**, see
+  item 26; (2) retrain opco with part of 2016-2017 held out and run A and B
   there; (3) separate day and night factors; (4) B with the anchored difference instead of the
   placebo subtraction; (5) split the overlap difference into wet records, selection, USTAR and
   gap-filling; (6) s by hour or season; (7) raw-data reprocessing.
@@ -1413,10 +1412,21 @@ In order. Each item is blocked by the one above it, except that the flux items
       - To handle: the analyser clock (offsets -80 s to +34 min, reset at least once), a failed inlet
         thermistor (23 Oct - 16 Dec 2010, 15-20 Jul 2011), and analyser drift by July 2011 (zero
         -7.6 ppm, H2O span coefficient changed by 14 %).
-    - Next: the user decides the instrument name, where the raw and converted data go, the setup
-      periods and the role of these fluxes (report, section 9). Then raw diagnostics, the clock
-      offset against the main system, conversion, EddyPro per setup period, and the comparison with
-      the LI-7500, corrected and uncorrected, as for the QCL periods (item 17).
+    - **Decided (13 Dec 2026).** Work stays in `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\` for
+      now. The raw files are used exactly as logged; faults are handled in the EddyPro settings. The
+      field files were renamed once to `CH-LAE_ec-isoflux_yyyymmdd-HHMMSS.txt`. System `isoflux`,
+      setup periods `ISOFLUX_2010_1` and `ISOFLUX_2011_1`. Setup, column map and known issues:
+      `SETUP.md` in that folder; raw-file table and notes: `swissfluxnet-metadata`,
+      `filegroups/raw/ch-lae/ec_raw_files.yaml` (system `isoflux`).
+    - Next: EddyPro Level 0 (lag window 0-10 s) per period, then Level 1, the clock offset against
+      the main system, and the comparison with the LI-7500, corrected and uncorrected, as for the
+      QCL periods (item 17). Still open: the role of these fluxes (reference only, or also in the
+      product) and the undocumented setup values (tube diameter, inlet-sonic separation, height,
+      sonic orientation).
+    - **To do after the fluxes are computed:** move the ISOFLUX raw files to the internal raw data
+      server, with a README (setup, periods, renames, known issues), as for the other raw data of
+      the site. Which files go (field and laboratory files, documents, EddyPro settings) and the
+      folder layout there are decided then.
     - Limits: the comparison is system against system (other sonic, 7 m apart), so `H` of the two
       systems is compared first. The period covers mid-September to July only. It includes the last
       three months of the +30 % H2O gain of May 2008 - Dec 2010 and its end on 16 Dec 2010, so it
