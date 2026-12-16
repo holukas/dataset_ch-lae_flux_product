@@ -24,6 +24,13 @@ They carry the corrections, the unusable periods and the time-lag settings — a
 setup period read without its note looks clean when it is not. The BICO and `FR`
 letters have no published legend on either page.
 
+The run-by-run state of the processing (bico conversion, Level-0 and Level-1
+runs, fluxrun and BICO versions, which periods were pooled into one run, upload
+to FLUXNET) is logged per setup period in the public, read-only
+[flux processing log](https://docs.google.com/spreadsheets/d/1kltV0Vuh9L1IR_z9HWqLBzEKpT6-G7C3TUN7H6uvA4A/edit?gid=0#gid=0)
+(Google Sheets, tabs `NOTES`, `Binary Conversion`, `Flux Calculations IRGA`,
+`After Processing`). `docs/Links.md` links it for readers of the site.
+
 - **`IRGA72` and `IRGA75` name the analyser, not a period.** `IRGA75` is the
   open-path LI-7500, `IRGA72` the closed-path LI-7200. The LI-7500 runs from
   2004; the `IRGA72` record starts on **11 January 2016** (`2016_2`, first binary

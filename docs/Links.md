@@ -22,6 +22,11 @@
   reported problems
 - [Commit history](https://github.com/holukas/dataset_ch-lae_flux_product/commits/main/)
 - [Dataset versions](Dataset_Versions.md)
+- [Flux processing log, CH-LAE FP2026 (2004-2026)](https://docs.google.com/spreadsheets/d/1kltV0Vuh9L1IR_z9HWqLBzEKpT6-G7C3TUN7H6uvA4A/edit?gid=0#gid=0)
+  (Google Sheets, read-only): the processing state of each setup period, from the
+  conversion of the raw binary files with bico, through the Level-0 and Level-1
+  EddyPro runs with fluxrun, to the transfer of the results to the server and to
+  FLUXNET
 
 ## Software
 
