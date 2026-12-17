@@ -2,16 +2,16 @@
 
 The fluxes are processed along the
 [Swiss FluxNet flux processing chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/).
-EddyPro calculates the fluxes (Levels 0 and 1); the Python library
+EddyPro calculates the fluxes (Levels 0 and 1). The Python library
 [diive](https://github.com/holukas/diive) runs the post-processing (Levels 2 to 4).
 
 ::: {.callout-note title="FP2026.1 and FP2026.2"}
 FP2026.1 contains the fluxes of the enclosed-path LI-7200 (`IRGA72`), 2016 to September 2026, up
 to Level 4.1. The fluxes of the open-path LI-7500 (`IRGA75`, 2004 to 2017 and 2019) pass through
 the additional correction of Level 1.1 (self-heating and a switching error of the analyser). They
-are in progress for FP2026.2 and are not part of FP2026.1. FP2026.2 joins the two chains into one
-record: the LI-7500 from 2004 to 2015, the LI-7200 from 2016, with `FLAG_FLUX_SOURCE` (75 or 72)
-naming the analyser of each half-hour.
+are in progress for FP2026.2. They are not part of FP2026.1. FP2026.2 joins the two chains into one
+record: the LI-7500 from 2004 to 2015 and the LI-7200 from 2016. `FLAG_FLUX_SOURCE` (75 or 72)
+gives the analyser of each half-hour.
 :::
 
 ## Flowchart
@@ -110,5 +110,5 @@ These notebooks produce the flux record of FP2026.2, which is in progress.
 : Notebooks of the post-processing chain for `IRGA75` and of the merged record. {#tbl-fpc-notebooks-75}
 
 [Comparisons of the LI-7500 years](IRGA75_Comparisons.md) summarises the checks of the early
-LI-7500 years, whether the correction of Level 1.1 holds for them and whether the analyser measured
-the full flux, and links their notebooks.
+LI-7500 years and links their notebooks. The checks test whether the correction of Level 1.1 holds
+for these years and whether the analyser measured the full flux.
