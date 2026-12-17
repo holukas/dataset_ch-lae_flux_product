@@ -2,9 +2,9 @@
 
 The CH-LAE flux product holds the half-hourly ecosystem fluxes and meteorological data of the
 mixed forest site CH-LAE ([Site information](Site_Info.md)). The current version is
-**FP2026.1**, released on 27 October 2026 and available on request from the
-[Grassland Sciences group, ETH Zurich](https://gl.ethz.ch/). Release details are in
-[Dataset Versions](Dataset_Versions.md).
+**FP2026.1**. It was released on 27 October 2026 and is available on request from the
+[Grassland Sciences group, ETH Zurich](https://gl.ethz.ch/). [Dataset Versions](Dataset_Versions.md)
+gives the release details.
 
 ## What FP2026.1 contains
 
@@ -19,15 +19,16 @@ mixed forest site CH-LAE ([Site information](Site_Info.md)). The current version
 : FP2026.1 at a glance. {#tbl-overview-release}
 
 - **Fluxes** from the enclosed-path LI-7200 gas analyser (`IRGA72`), measured from 11 January
-  2016: `NEE`, `LE`, `ET` and `H`, quality-controlled and gap-filled, with the random, USTAR and
-  joint uncertainty of `NEE`. The full Level-1 output of EddyPro is also included.
+  2016: `NEE`, `LE`, `ET` and `H`. The fluxes are quality-controlled and gap-filled. The dataset
+  also gives the random, USTAR and joint uncertainty of `NEE`, and the full Level-1 output of
+  EddyPro.
 - **Meteorological data**: thirteen products, from radiation and air temperature at 47 m to soil
   water content and soil temperature at the forest floor. See [Meteo Data](Meteo_Data.md).
 
-Column names and units are on [Variables](Variables.md). Use the columns gap-filled with XGBoost
-(`_gfXG`). The MDS columns (`_gfMDS`) are for comparison only, because MDS fills long gaps poorly.
-In April and May 2016, after the start-up period of the analyser was removed, MDS gives an `NEE`
-of -235 gC m^-2^, against -113 gC m^-2^ with XGBoost.
+[Variables](Variables.md) gives the column names and units. Use the columns gap-filled with
+XGBoost (`_gfXG`). The MDS columns (`_gfMDS`) are for comparison only, because MDS fills long gaps
+poorly. In April and May 2016, after the removal of the start-up period of the analyser, MDS gives
+an `NEE` of -235 gC m^-2^. XGBoost gives -113 gC m^-2^.
 
 ## How the fluxes were produced
 
@@ -45,25 +46,25 @@ of -235 gC m^-2^, against -113 gC m^-2^ with XGBoost.
    [Level 4.1](L4.1.md) gap-filling.
    [Level 4.2](L4.2.md), the partitioning of `NEE`, is not part of FP2026.1.
 
-FP2026.1 was produced with the earlier, stricter test of negative nighttime `NEE` values. The tests
-used since 30 October 2026 ([Level 3.2](L3.2.md)) apply to FP2026.2.
+FP2026.1 uses the earlier, stricter test of negative nighttime `NEE` values. FP2026.2 uses the
+tests that are in use since 30 October 2026 ([Level 3.2](L3.2.md)).
 
-The dataset file is cut from a collection of all fluxes and meteorological data from 2004:
+The dataset file is cut from a collection of all fluxes and meteorological data from 2004. See
 [`10_FLUXES_and_METEO_2004-2026.09`](notebooks/80_FINALIZE/10_FLUXES_and_METEO_2004-2026.09.html)
 and [`20_CH-LAE_FP2026.1_2016-2026.09`](notebooks/80_FINALIZE/20_CH-LAE_FP2026.1_2016-2026.09.html).
 
 ## Not yet included
 
 - The fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015. They are in progress for
-  FP2026.2, which will extend the flux record back to 2004 and supersede FP2026.1.
+  FP2026.2. FP2026.2 will extend the flux record back to 2004 and supersede FP2026.1.
   - The merged record of FP2026.2 takes the LI-7500 until 2015 and the LI-7200 from 1 January
     2016.
-  - The LI-7500 data of the parallel period 2016-2017 are used to train and check the correction
-    of [Level 1.1](L1.1.md). They are not in the merged record.
+  - The correction of [Level 1.1](L1.1.md) uses the LI-7500 data of the parallel period
+    2016-2017 for training and for checks. These data are not in the merged record.
   - [Comparisons of the LI-7500 years](IRGA75_Comparisons.md) compares the LI-7500 years with
     earlier estimates.
 - `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` for January to September 2026. In FP2026.1
-  these columns end on 31 December 2025; FP2026.2 carries them to 30 September 2026.
+  these columns end on 31 December 2025. FP2026.2 carries them to 30 September 2026.
 - The partitioning of `NEE` into `GPP` and `RECO`, which is run for FP2026.2.
 - A correction of `LE` and `H` for the energy balance closure.
 
@@ -71,17 +72,17 @@ and [`20_CH-LAE_FP2026.1_2016-2026.09`](notebooks/80_FINALIZE/20_CH-LAE_FP2026.1
 
 - `H` is missing from 10 January to 20 March 2019. The gap-filled `H` in that period is model
   output only.
-- `H` in 2024 is about a third lower than in the other years. The cause is the weather of 2024,
-  with less radiation, more rain and a lower `VPD`. No instrument fault was found.
+- `H` in 2024 is about a third lower than in the other years. The cause is the weather of 2024:
+  less radiation, more rain and a lower `VPD`. No instrument fault was found.
 - `LE` and `ET` of the LI-7200 may be too low in humid and cold conditions.
 
-All known issues, including those of the LI-7500 years of FP2026.2, are on [Issues](Issues.md).
+[Issues](Issues.md) lists all known issues, including those of the LI-7500 years of FP2026.2.
 For the LI-7500 years:
 
 - The storage term drifts, because wet or blocked windows make the analyser read too high a CO~2~
-  concentration. FP2026.2 screens these readings before the storage term is computed.
-- The nighttime `NEE` of the LI-7500 years lies about 200 gC m^-2^ per year below the values
-  expected from the LI-7200 years; this is stated as an uncertainty and not corrected. By day, the
-  correction of the LI-7500 flux is scaled by 0.6 before 2008, with 0.4 to 1.0 as the stated
-  uncertainty; the daytime `NEE` of the growing seasons of 2004-2006 and 2008-2009 still lies about
-  180 to 220 gC m^-2^ per year above the LI-7200 years.
+  concentration. For FP2026.2, the chain screens these readings before it calculates the storage term.
+- The nighttime `NEE` of the LI-7500 years is about 200 gC m^-2^ per year below the values
+  expected from the LI-7200 years. The dataset states this difference as an uncertainty and does
+  not correct it. By day, the correction of the LI-7500 flux is scaled by 0.6 before 2008, with
+  0.4 to 1.0 as the stated uncertainty. The daytime `NEE` of the growing seasons of 2004-2006 and
+  2008-2009 is still about 180 to 220 gC m^-2^ per year above the LI-7200 years.

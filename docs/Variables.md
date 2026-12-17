@@ -1,9 +1,9 @@
 # Variables
 
-The main variables of FP2026.1: column name, unit and meaning. All are half-hourly. The index
+This page gives the main variables of FP2026.1: column name, unit and meaning. All are half-hourly. The index
 `TIMESTAMP_MIDDLE` marks the middle of each half-hour, in UTC+01:00 all year (no daylight
 saving). The `_INFO.md` file that comes with the dataset lists all 548 columns with unit and
-description; this page covers the columns most users need.
+description. This page covers the columns that most users need.
 
 ## Fluxes
 
@@ -38,8 +38,8 @@ example, `NEE_L3.1_L3.3_CUT_50_QCF_gfXG` reads as follows:
 | `FLAG_<column>_ISFILLED` | - | 0 where the value was measured, otherwise filled. | [L4.1](L4.1.md) |
 
 Each gap-filled column also exists with `_gfMDS` instead of `_gfXG`, filled with MDS. The MDS
-columns are for comparison only; use the XGBoost columns. The three USTAR thresholds of each analyser are
-given in [Level 3.3](L3.3.md).
+columns are for comparison only. Use the XGBoost columns. [Level 3.3](L3.3.md) gives the three USTAR
+thresholds of each analyser.
 
 : Measured fluxes and auxiliary columns. {#tbl-vars-flux-aux}
 
@@ -66,10 +66,10 @@ from EddyPro is in mm h^-1^.
 
 ## Meteorological variables
 
-Measured at the tower at 47 m (`T1_47_1`) or in the soil profile at the forest floor
-(`FF1_<depth>`, depth in metres). Each variable has its own page with its columns, flags,
-coverage and known limitations. The provenance flags (`FLAG_<column>_ISFILLED`, `_SOURCE` and
-others) are defined there.
+The variables are measured at the tower at 47 m (`T1_47_1`) or in the soil profile at the forest
+floor (`FF1_<depth>`, depth in metres). Each variable has its own page with its columns, flags,
+coverage and known limitations. These pages also define the provenance flags
+(`FLAG_<column>_ISFILLED`, `_SOURCE` and others).
 
 : Meteorological variables. {#tbl-vars-meteo}
 

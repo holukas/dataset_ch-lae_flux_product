@@ -1,8 +1,8 @@
 # QCF: overall quality control flag
 
 The overall quality flag `QCF` combines the test flags of the post-processing chain into one flag
-per record. It is calculated after each level and includes the tests of the levels before it, so
-the flag after Level 3.3 accounts for all tests.
+for each record. The chain calculates it after each level. It includes the tests of the earlier
+levels, so the flag after Level 3.3 includes all tests.
 
 Notebook: [`05_FPPC_IRGA72_NEE`](notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA72/05_FPPC_IRGA72_NEE_2016-2026.09.html),
 the tables "result of each Level-2 test" and "result of each Level-3.2 test" and Step 5.
@@ -17,13 +17,13 @@ the tables "result of each Level-2 test" and "result of each Level-3.2 test" and
 
 : Values of the overall quality flag. {#tbl-qcf-values}
 
-Each test flags a record 0 (passed), 1 (soft flag, a warning) or 2 (hard flag, rejected). Most
-tests set only hard flags. Soft flags come from the SSITC test (flag 1 as reported by EddyPro) and
-from the spectral correction factor test (`SCF` from 2 to below 4). A missing flux is rejected by
-the missing-value test, so it always has `QCF` 2.
+Each test gives a record the flag 0 (passed), 1 (soft flag, a warning) or 2 (hard flag, rejected).
+Most tests set only hard flags. Two tests set soft flags: the SSITC test (flag 1 from EddyPro) and
+the spectral correction factor test (`SCF` from 2 to below 4). The missing-value test rejects a
+missing flux, so a missing flux always has `QCF` 2.
 
-By day and by night, records with `QCF` 0 and 1 are kept. FP2026.2 uses this rule for both gas
-analysers. For the open-path LI-7500 (`IRGA75`) the notebook is
+The chain keeps the records with `QCF` 0 and 1, by day and by night. FP2026.2 applies this rule to
+both gas analysers. For the open-path LI-7500 (`IRGA75`), the notebook is
 [`05_FPPC_IRGA75_NEE_OPCO`](notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA75/05_FPPC_IRGA75_NEE_OPCO_2004-2017.html).
 
 ## Columns
@@ -42,9 +42,9 @@ For a flux `<flux>` after level `<level>`, for example `NEE_L3.1` after Level 3.
 
 : Columns of the overall quality flag, for `NEE` after Level 3.3 (`CUT_50`). {#tbl-qcf-columns}
 
-The same columns exist after each level: `FLAG_L2_FC_QCF`, `FLAG_L3.1_NEE_QCF`,
-`FLAG_L3.2_NEE_L3.1_QCF` and `FLAG_L3.3_<CUT>_NEE_L3.1_QCF` for `NEE`, and the same pattern for
-`LE` and `H`, whose Level-3.3 columns carry `CUT_NONE`.
+The same columns exist after each level. For `NEE`, the flags are `FLAG_L2_FC_QCF`, `FLAG_L3.1_NEE_QCF`,
+`FLAG_L3.2_NEE_L3.1_QCF` and `FLAG_L3.3_<CUT>_NEE_L3.1_QCF`. `LE` and `H` use the same pattern,
+and their Level-3.3 columns carry `CUT_NONE`.
 
 ## Which columns to use
 
@@ -56,5 +56,5 @@ The same columns exist after each level: `FLAG_L2_FC_QCF`, `FLAG_L3.1_NEE_QCF`,
 
 ## Records per flag
 
-The records per flag value after each level are given in the notebooks of the chain, for `NEE`
-in the notebook linked above. `QCF` 2 includes the records without a measured flux.
+The notebooks of the chain give the number of records for each flag value after each level. For
+`NEE`, see the notebook linked above. `QCF` 2 includes the records without a measured flux.

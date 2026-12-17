@@ -1,9 +1,9 @@
 # FP2026.1 (2016-2026.09)
 
-**Current version.** The first release of this dataset holds the ecosystem fluxes measured with
-the enclosed-path LI-7200 gas analyser (`IRGA72`) and the meteorological data of the site, from
-January 2016 to September 2026. What changes with the next release is listed under
-[Differences between versions](Version_Differences.md).
+**Current version.** The first release of this dataset holds the ecosystem fluxes and the
+meteorological data of the site from January 2016 to September 2026. The fluxes were measured with
+the enclosed-path LI-7200 gas analyser (`IRGA72`).
+[Differences between versions](Version_Differences.md) lists what changes with the next release.
 
 | | |
 |---|---|
@@ -32,9 +32,9 @@ January 2016 to September 2026. What changes with the next release is listed und
   `SW_IN`, `TA`, `PPFD_IN`, `RH`, `PA`, `LW_IN` and `VPD` run to September 2026. `PREC`,
   `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 and are empty in 2026.
 
-See [Variables](Variables.md) for the main variables and the column suffixes, and the
+See [Variables](Variables.md) for the main variables and the column suffixes. See the
 [post-processing chain](FPC.qmd) for the levels behind the flux columns. The column names of the
-dataset are those of the processing; a shorter set of names for publication is not defined yet.
+dataset are those of the processing. A shorter set of names for publication is not defined yet.
 
 ## Not included
 
@@ -46,21 +46,23 @@ dataset are those of the processing; a shorter set of names for publication is n
 ## Known problems of this release
 
 - **Periods of low sample flow are still in the data.** In these periods the measuring cell of the
-  LI-7200 was not flushed, and `FC` and `LE` stayed near zero; the values passed the automatic
+  LI-7200 was not flushed, and `FC` and `LE` stayed near zero. The values passed the automatic
   tests. They were found after the release and are removed by hand from FP2026.2. In FP2026.1,
-  exclude `NEE`, `LE` and `ET` of the periods in @tbl-fp2026-1-lowflow, gap-filled values included.
-- **Low sample flow in December 2022.** The night-time `NEE` of 5 to 20 December 2022 is far too
-  high. FP2026.2 removes them, in `NEE` and `LE`
+  exclude `NEE`, `LE` and `ET` of the periods in @tbl-fp2026-1-lowflow. Also exclude the
+  gap-filled values of these periods.
+- **Low sample flow in December 2022.** The nighttime `NEE` of 5 to 20 December 2022 is far too
+  high. FP2026.2 removes these values in `NEE` and `LE`
   ([Issues](Issues.md#faulty-sample-flow-of-the-li-7200-in-december-2022)).
 - **`LE` of 23 January to 29 February 2016.** Between the low-flow periods of February 2016, the
-  H~2~O flux of the LI-7200 does not follow that of the LI-7500, which measured in parallel (slope
-  0.04, r 0.17), and `LE` is far too low. In FP2026.1, exclude `LE` and `ET` of this period,
-  gap-filled values included. FP2026.2 removes them
+  H~2~O flux of the LI-7200 does not follow the flux of the LI-7500, which measured in parallel
+  (slope 0.04, r 0.17). `LE` is far too low. In FP2026.1, exclude `LE` and `ET` of this
+  period. Also exclude the gap-filled values. FP2026.2 removes these values
   ([Yearly Notes, 2016](Yearly_Notes.md#start-up-of-the-li-7200-in-2016)).
-- **Settings of two outlier tests.** FP2026.1 was produced with the earlier, stricter test of
-  negative nighttime `NEE` values, based on the spread of all nighttime values within ±15 days; in
-  the released file it flags 180 values. Its absolute limits for `LE` were −50 to 800 W m-2. The
-  tests used since 30 October 2026 are described under [Level 3.2](L3.2.md) and apply to FP2026.2.
+- **Settings of two outlier tests.** FP2026.1 uses the earlier, stricter test of negative
+  nighttime `NEE` values. This test uses the spread of all nighttime values within ±15 days. In
+  the released file, it flags 180 values. The absolute limits of FP2026.1 for `LE` were −50 to
+  800 W m-2. [Level 3.2](L3.2.md) describes the tests in use since 30 October 2026. These tests
+  apply to FP2026.2.
 
 | Year | Periods of low sample flow | Details |
 |---|---|---|
@@ -71,4 +73,4 @@ dataset are those of the processing; a shorter set of names for publication is n
 
 : Periods of low sample flow of the LI-7200 that are still in FP2026.1. {#tbl-fp2026-1-lowflow}
 
-The other known issues, which apply to both versions, are listed on [Issues](Issues.md).
+[Issues](Issues.md) lists the other known issues, which apply to both versions.

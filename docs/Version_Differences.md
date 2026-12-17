@@ -1,6 +1,6 @@
 # Differences between versions
 
-The main differences between the releases, one row per aspect. The pages of
+This page gives the main differences between the releases, one row for each aspect. The pages of
 [FP2026.1](Version_FP2026.1.md) and [FP2026.2](Version_FP2026.2.md) give the details. FP2026.2 is
 in progress, so its column describes the current processing.
 
@@ -24,17 +24,17 @@ in progress, so its column describes the current processing.
 
 ## Effect on the LI-7200 fluxes
 
-FP2026.2 contains the LI-7200 years of FP2026.1, processed again with the changes above. Their
-effect on the annual `NEE` and `ET` sums of 2016-2025 is given under
-[FP2026.2](Version_FP2026.2.md#changes-to-the-li-7200-fluxes); the main cause is the higher USTAR
-threshold. The periods of low sample flow change `NEE`, `LE` and `ET` in the years concerned. In
-FP2026.1 their near-zero fluxes are kept as measured values and enter the training of the
-gap-filling models; in FP2026.2 they are removed and gap-filled.
+FP2026.2 contains the LI-7200 years of FP2026.1, processed again with the changes above. The page
+[FP2026.2](Version_FP2026.2.md#changes-to-the-li-7200-fluxes) gives the effect of these changes on
+the annual `NEE` and `ET` sums of 2016-2025. The main cause is the higher USTAR threshold. The
+periods of low sample flow change `NEE`, `LE` and `ET` in the years concerned. In FP2026.1, the
+near-zero fluxes of these periods are kept as measured values. They go into the training of the
+gap-filling models. In FP2026.2, these fluxes are removed and gap-filled.
 
 ## Moving from FP2026.1 to FP2026.2
 
-- Use `FLAG_FLUX_SOURCE` to tell the two gas analysers apart; the step at 1 January 2016 is partly
-  instrumental (see [Issues](Issues.md)).
-- Recompute results that used annual sums of 2016 to 2026; do not combine sums from the two
+- Use `FLAG_FLUX_SOURCE` to tell the two gas analysers apart. The step at 1 January 2016 is
+  partly instrumental (see [Issues](Issues.md)).
+- Recompute results that used annual sums of 2016 to 2026. Do not combine sums from the two
   versions.
 - The `GPP` and `RECO` columns are new.
