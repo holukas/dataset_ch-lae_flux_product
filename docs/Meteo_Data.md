@@ -1,14 +1,14 @@
 # Meteo Data
 
-Thirteen meteo products from the CH-LAE tower and the forest-floor soil profile. Each is a
-half-hourly file with value columns and provenance flags. All products run to
-30 September 2026. This page covers
-what all products share. Each variable has its own page with its columns, units, coverage,
-flag codes and known limitations.
+The meteo data are thirteen products from the CH-LAE tower and the forest-floor soil profile.
+Each product is a half-hourly file with value columns and provenance flags. All products run to
+30 September 2026. This page describes
+what all products have in common. Each variable has its own page, which gives its columns, units,
+coverage, flag codes and known limitations.
 
 ## Pages for the individual variables
 
-An entry without a working link is a page or dashboard not yet written, not a variable
+If an entry has no working link, the page or dashboard is not written yet. The variable is not
 missing from the dataset.
 
 : The per-variable pages and dashboards. {#tbl-meteo-pages}
@@ -29,15 +29,15 @@ missing from the dataset.
 | `SW_OUT` | outgoing shortwave radiation | [Outgoing shortwave radiation at 47 m](Meteo_Data_SW_OUT.html) | [`SW_OUT`](dashboards/METEO_SW_OUT_dashboard.html) |
 | `LW_OUT` | outgoing longwave radiation | [Outgoing longwave radiation at 47 m](Meteo_Data_LW_OUT.html) | [`LW_OUT`](dashboards/METEO_LW_OUT_dashboard.html) |
 
-Each dashboard is a standalone page for one exported series and works offline. It shows
-coverage and provenance, seasonality, distributions, extremes, trends and, where one exists,
-the comparison with the reference station, with a table view behind every chart. Where a
-product exports both a measured and a `_HOMOGENIZED` column, the dashboard shows the
-homogenised one and names it at the top.
+Each dashboard is a standalone page for one exported series. It works offline. It shows
+coverage and provenance, seasonality, distributions, extremes and trends. Where a reference
+station exists, it also shows the comparison with that station. Each chart has a table view
+behind it. If a product exports both a measured and a `_HOMOGENIZED` column, the dashboard
+shows the homogenised column and names it at the top.
 
-The dashboards and the calendar explorer are still built from the 2004-2025 product files
-and end in December 2025. For `RH` and `VPD` they show the single column of that version,
-because the homogenised `RH` and `VPD` were added with the extension to September 2026.
+The dashboards and the calendar explorer are still built from the 2004-2025 product files. They
+end in December 2025. For `RH` and `VPD`, they show the single column of that version. The
+homogenised `RH` and `VPD` were added with the extension to September 2026.
 
 ## The merged file and FP2026.1
 
@@ -47,51 +47,52 @@ Notebook `99` joins all thirteen products onto one half-hourly index. The file i
 - 398,832 records, 2004-01-01 00:15 to 2026-09-30 23:45;
 - 61 columns: 31 data series and 30 flag columns.
 
-The values are exactly what each product notebook exported. The merge computes and corrects
-nothing.
+The values are exactly the values that each product notebook exported. The merge does not
+calculate or correct any value.
 
-- All thirteen products run to 30 September 2026. `08` to `13` (`PREC`, `SWC`, `TS`, `G`,
-  `SW_OUT`, `LW_OUT`) were extended from 31 December 2025 on 3 December 2026. Their
-  2004-2025 values are unchanged, apart from differences below 0.01 K (`TS`), 0.001 % VWC
-  (`SWC`) and 0.04 W m^-2^ (`G`) that trace back to one record, 2016-12-31 23:45.
-- For `TS` and `G` the merged file carries only the reconciled series: one per depth, and
-  one plate mean. The individual channels and plates remain in the product files.
+- All thirteen products run to 30 September 2026. On 3 December 2026, `08` to `13` (`PREC`,
+  `SWC`, `TS`, `G`, `SW_OUT`, `LW_OUT`) were extended from 31 December 2025. Their 2004-2025
+  values did not change, except for differences below 0.01 K (`TS`), 0.001 % VWC (`SWC`) and
+  0.04 W m^-2^ (`G`). These differences come from one record, 2016-12-31 23:45.
+- For `TS` and `G`, the merged file carries only the reconciled series: one per depth, and one
+  plate mean. The individual channels and plates stay in the product files.
 
-`99_METEO_MERGED_2004-2026.09_INFO.md`, written beside the data, lists every column with its
-unit, range and flag codes, and why each series has gaps. Use the column list there; this
-page does not repeat it.
+The file `99_METEO_MERGED_2004-2026.09_INFO.md` is written beside the data. It lists every
+column with its unit, range and flag codes. It also gives the reason for the gaps in each
+series. Use the column list in that file. This page does not repeat it.
 
-**FP2026.1 carries all 61 meteo columns** of the merged file, cut to the FP2026.1 period,
-1 January 2016 to 30 September 2026. It was built before `08` to `13` were extended, so
-`PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` are empty in FP2026.1 from January to
-September 2026. FP2026.2, in progress, covers 2004 to September 2026 with all thirteen
-products complete. See [Dataset versions](Dataset_Versions.html).
+**FP2026.1 carries all 61 meteo columns** of the merged file, cut to the FP2026.1 period
+(1 January 2016 to 30 September 2026). FP2026.1 was built before `08` to `13` were extended.
+For this reason, `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` are empty in FP2026.1 from
+January to September 2026. FP2026.2 is in progress. It covers 2004 to September 2026, with
+all thirteen products complete. See [Dataset versions](Dataset_Versions.html).
 
 ## Calendar explorer
 
 **[Every month of the record on one grid](dashboards/METEO_CALENDAR_explorer.html)**
 
-One tile per month, coloured by the selected metric and marked with what was notable in
-that month. The grid has three resolutions: months, meteorological seasons and single days.
-Only the daily raster does not split a spell at a boundary.
+The explorer shows one tile for each month. The colour of the tile shows the selected metric,
+and a mark shows what was notable in that month. The grid has three resolutions: months,
+meteorological seasons and single days. Only the daily raster does not split a spell at a
+boundary.
 
 - Open a month for its statistics against the calendar-month normal, its rank among the
   same month of the other years, and a calendar of its days.
 - Open a day for its statistics, flags and diurnal course.
 
-The explorer aggregates and compares the exported products and corrects nothing. A month
-with too few measured records carries no badge and is not ranked. The normal is a period
-average over the whole record, not a stationary climate. The explorer therefore shows the
-trend of each calendar month with it, together with the estimator, the coverage rule and
-the significance test. The file is standalone and works offline.
+The explorer aggregates and compares the exported products. It does not correct any value. A
+month with too few measured records gets no badge and no rank. The normal is a period average
+over the whole record, not a stationary climate. For this reason, the explorer also shows the
+trend of each calendar month, with the estimator, the coverage rule and the significance test.
+The file is standalone and works offline.
 
 ## The meteo products
 
-Each product notebook writes one file per variable, as parquet and CSV. The notebooks are
-numbered `01` to `13` in the order in which they may read one another: `02` and `03` read
-`01`, `04` reads `02`, and `07` reads `02` and `04`. The documentation uses these numbers
-as shorthand. The notebooks are in `workflow/10_METEO/30_PRODUCTS/` in the repository and
-under [Notebooks](notebooks/index.html) on this site; each is linked under
+Each product notebook writes one file for each variable, as parquet and CSV. The numbers `01`
+to `13` follow the order in which the notebooks can read one another. `02` and `03` read `01`,
+`04` reads `02`, and `07` reads `02` and `04`. The documentation uses these numbers as short
+names. The notebooks are in `workflow/10_METEO/30_PRODUCTS/` in the repository and under
+[Notebooks](notebooks/index.html) on this site. Each notebook is linked under
 [How they are built](#how-they-are-built).
 
 Two conventions apply to every product.
@@ -100,13 +101,13 @@ Two conventions apply to every product.
 30-minute index with no daylight saving.** The timestamp marks the middle of the averaging
 period, so `09:15` covers 09:00 to 09:30.
 
-**Apply the provenance flag before analysis.** It states for each record whether the value
-was measured, corrected, reconstructed or modelled. `PA` is the only product without a
+**Apply the provenance flag before analysis.** For each record, the flag gives whether the
+value was measured, corrected, reconstructed or modelled. `PA` is the only product without a
 flag. `PA`, `LW_IN`, `SWC`, `G`, `SW_OUT` and `LW_OUT` are not gap-filled, so their gaps are
 `NaN`.
 
-: Meteo variables in the product files. Coverage is the share of that file's own period
-carrying a value; flag columns are defined at every record. `<d>` is the depth in metres. {#tbl-meteo-vars}
+: Meteo variables in the product files. Coverage is the share of the file's own period that
+has a value. Flag columns are defined at every record. `<d>` is the depth in metres. {#tbl-meteo-vars}
 
 | variable | unit | period | coverage | provenance flag |
 |---|---|---|---|---|
@@ -131,17 +132,17 @@ carrying a value; flag columns are defined at every record. `<d>` is the depth i
 | `SW_OUT_T1_47_1` | W m^-2^ | 2005-Sep 2026 | 98.8 % | `INSTRUMENT` + `SOURCE` |
 | `LW_OUT_T1_47_1` | W m^-2^ | 2005-Sep 2026 | 98.1 % | `SOURCE`, gaps left in |
 
-Flag names are given by their suffix; the full column is `FLAG_<variable>_<suffix>`.
+The table gives the flag names by their suffix. The full column is `FLAG_<variable>_<suffix>`.
 
 ### The derived columns
 
-A `_HOMOGENIZED` or `_GAPFILLED` column sits beside the measured one rather than replacing
-it, so the measured record remains available.
+A `_HOMOGENIZED` or `_GAPFILLED` column is beside the measured column. It does not replace the
+measured column, so the measured record stays available.
 
-**`_HOMOGENIZED`** removes a step that a hardware change left in the values, so that the
-eras on either side can be compared. It does not make either era more accurate: it removes
-the change in the instrument's bias, not the bias itself. Most homogenisations rescale the
-earlier era onto the level of the later one.
+**`_HOMOGENIZED`** removes a step that a hardware change left in the values. The eras before
+and after the change can then be compared. The column does not make either era more accurate.
+It removes the change in the bias of the instrument, not the bias itself. Most homogenisations
+rescale the earlier era to the level of the later era.
 
 : Variables with a homogenised column. {#tbl-meteo-homogenized}
 
@@ -152,49 +153,50 @@ earlier era onto the level of the later one.
 | `PREC` | acquisition system changed in 2018 |
 | `SWC`, one per depth | soil profile replaced in 2020 |
 
-`TA` also corrects the difference between the radiation shields of the probes, which acts
-only in daylight. `RH` lifts the older probe's readings in saturated air to 100 %.
+`TA` also corrects the difference between the radiation shields of the probes. This difference
+acts only in daylight. `RH` lifts the readings of the older probe in saturated air to 100 %.
 
-**`_GAPFILLED`** means a model produced some of the values. For `TS` the model is a
-regression on the other depths of the profile, and the `METHOD` flag marks which values are
+**`_GAPFILLED`** means that a model produced some of the values. For `TS`, the model is a
+regression on the other depths of the profile. The `METHOD` flag marks which values are
 measured and which are modelled.
 
 ### Known limitations
 
-The limitations of each product are on that variable's page under *Known limitations*: the
-dates across which the record is not homogeneous, the columns that are estimates rather
-than measurements, and what a trend or period comparison over the series contains besides
-the weather. @tbl-meteo-pages links every page.
+Each variable page gives the limitations of its product under *Known limitations*. These are
+the dates across which the record is not homogeneous, and the columns that are estimates and
+not measurements. The page also says what a trend or period comparison over the series
+contains besides the weather. @tbl-meteo-pages links every page.
 
-Two limitations belong to a reference rather than to a product, and recur on several pages:
+Two limitations apply to a reference and not to a product. They occur on several pages:
 
 - The MeteoSwiss Lägern station changed level in October 2010, when its instrumentation was
   rebuilt.
 - The NABEL series on the same tower stops being an independent record in mid-2018.
 
-Neither changes a value in any file, but both change what a comparison against those
-series means.
+Neither limitation changes a value in any file. But both change the meaning of a comparison
+against those series.
 
 ### How they are built {#how-they-are-built}
 
-Each measured product reads the quality-screened half-hourly record from the database and
-joins the older `mst` screening to the newer `diive` one. Where the variable was on the
-affected logger, it applies the site's shared 2012 repairs. The product is checked before
-it is written. `VPD` is the exception: `07` computes it from the products of `02` and `04`.
+Each measured product reads the quality-screened half-hourly record from the database. It
+joins the older `mst` screening to the newer `diive` screening. If the variable was on the
+affected logger, the product applies the shared 2012 repairs of the site. The product is
+checked before it is written. `VPD` is the exception: `07` computes it from the products of
+`02` and `04`.
 
-Independent references validate the products and, where a product is filled, supply much
-of the filling:
+Independent references validate the products. Where a product is filled, they also supply
+much of the filling:
 
 - MeteoSwiss Lägern, 2.5 km away;
 - NABEL at 49 m on the same tower, until 2018;
 - the MeteoSwiss gauge at Ehrendingen, for rain;
 - for `PREC`, every MeteoSwiss station within 21 km.
 
-The soil products have no external reference and are checked against the other depths of
-their own profile. [Meteo Product Chain](Meteo_Product_Chain.html) shows which product
-reads which.
+The soil products have no external reference. They are checked against the other depths of
+their own profile. [Meteo Product Chain](Meteo_Product_Chain.html) shows which product reads
+which.
 
-Each notebook documents its own decisions and the evidence behind them:
+Each notebook documents its own decisions and the evidence for them:
 [`01` `SW_IN`](notebooks/10_METEO/30_PRODUCTS/01_METEO_SW_IN_2004-2026.09.html),
 [`02` `TA`](notebooks/10_METEO/30_PRODUCTS/02_METEO_TA_2004-2026.09.html),
 [`03` `PPFD_IN`](notebooks/10_METEO/30_PRODUCTS/03_METEO_PPFD_IN_2004-2026.09.html),
@@ -209,6 +211,6 @@ Each notebook documents its own decisions and the evidence behind them:
 [`12` `SW_OUT`](notebooks/10_METEO/30_PRODUCTS/12_METEO_SW_OUT_2005-2026.09.html),
 [`13` `LW_OUT`](notebooks/10_METEO/30_PRODUCTS/13_METEO_LW_OUT_2005-2026.09.html), and
 [`99`](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html), the merge.
-Unnumbered notebooks beside them export nothing; each settles one question, such as
-[`RADIATION_SENSOR_CONTINUITY`](notebooks/10_METEO/30_PRODUCTS/RADIATION_SENSOR_CONTINUITY.html).
-The variable pages link the ones that bear on them.
+The unnumbered notebooks beside them export nothing. Each of them answers one question, for
+example [`RADIATION_SENSOR_CONTINUITY`](notebooks/10_METEO/30_PRODUCTS/RADIATION_SENSOR_CONTINUITY.html).
+The variable pages link the notebooks that apply to them.
