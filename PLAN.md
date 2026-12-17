@@ -1541,6 +1541,30 @@ In order. Each item is blocked by the one above it, except that the flux items
     - **Flux side.** Decide after the comparison whether the `IRGA72` Level-1 runs from 2020 and the
       flux chain are run again with the new biomet file.
     - **Open.** The repair date of the CNR4 fan (question to the site team, metadata README Q2).
+29. **Inconsistencies between the docs pages** (found 17 Dec 2026 in the STE rewrite of `docs/`;
+    check later, when the processing is further). About 50 items, page by page with line numbers:
+    `research/reports/docs_consistency_2026-12/INCONSISTENCIES.md` in the external data folder. The
+    line numbers refer to the pages of 17 Dec 2026. Nothing is fixed yet. The main items:
+    - USTAR thresholds of the `RECO_DT` comparison: `L3.3` and `L3.3_Constraints` give different
+      threshold sets.
+    - LI-7500 years: "2005-2019" (`L3.3` text, `Software`) against "2005-2017, 2019" (`L3.3` table).
+      LI-7200 years: "2016-2024" once in `IRGA75_Comparisons`, "2016-2025" elsewhere.
+    - Periods removed by hand: `Version_Differences` and `Version_FP2026.2` do not list the low flow
+      of 5-20 Dec 2022 and `LE` of 23 Jan - 29 Feb 2016 (both in `Version_FP2026.1`).
+    - `Yearly_Notes` (2013): a shift of "about 14.5 hours", but the example shows 7.5 h (also item
+      27, step 1).
+    - `L1_EddyPro_Settings`: run ID `Leve-1_FR-20261023-145907` (typo?).
+    - `L4.1`: gap 1-22 Jan 2016, but the LI-7200 record starts on 11 Jan 2016.
+    - CNR1: `SW_OUT` says one constant 10.03 for all four channels until 2021, but `SW_OUT` and
+      `LW_OUT` also give a factor 12.83 from June 2016.
+    - Record counts: `TA` 382,167 and `RH` 382,181 measured records from the same probe.
+    - Photo credit: a real name in the captions and file names in `Site_Info`, `Yearly_Notes` and
+      `index`. `check_no_names.py` does not find it. The repo rule allows no real names.
+    - Sentences left unclear in the rewrite: `L3.3` ("keeps rising with `USTAR` above 1"),
+      `Meteo_Data_PPFD_IN` (tower against station, logic looks reversed), `Meteo_Data_LW_IN` (28 %
+      of the CNR1 factors given for the CNR4), `Meteo_Data_RH` ("All of it was reconstructed from
+      NABEL"), `Meteo_Data_SWC` ("asserts all three" after four facts). To confirm: `Yearly_Notes`
+      2011, "its binary files" now reads "the binary files of the main system".
 
 
 ## 6. Open questions
