@@ -39,7 +39,10 @@ to FLUXNET) is logged per setup period in the public, read-only
   its own R3-50 sonic (ISOFLUX project) ran at the tower from 16 September 2010
   to 20 July 2011. It has its own table on the Swiss FluxNet page ("Setup Isoflux
   2010-2011", periods `2010_1` and `2011_1`, notes (1) to (4)), not rows in the
-  main setup table, and no flux run yet. Its raw files and setup are in
+  main setup table. Its Level-0 output is in the data folder under
+  `workflow/00_DATA/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011` and is checked in its own folder, `IRGA72-ISOFLUX/` (`21` merge, `23`-`25` checks); `24` compares
+  its sonic and clock with the main sonic, because the R3-50 orientation and the analyser clock are
+  not documented. Its raw files and setup are in
   `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\` (`SETUP.md`), its periods in
   `swissfluxnet-metadata` as system `isoflux` (`Yearly_Notes.md`, section 2011;
   `PLAN.md` item 26). The LI-7500 was **removed from

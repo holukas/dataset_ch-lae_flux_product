@@ -1419,9 +1419,8 @@ In order. Each item is blocked by the one above it, except that the flux items
       setup periods `ISOFLUX_2010_1` and `ISOFLUX_2011_1`. Setup, column map and known issues:
       `SETUP.md` in that folder; raw-file table and notes: `swissfluxnet-metadata`,
       `filegroups/raw/ch-lae/ec_raw_files.yaml` (system `isoflux`).
-    - Next: EddyPro Level 0 (lag window 0-10 s) per period, then Level 1, the clock offset against
-      the main system, and the comparison with the LI-7500, corrected and uncorrected, as for the
-      QCL periods (item 17). Still open: the role of these fluxes (reference only, or also in the
+    - Next: Level 1, then the comparison with the LI-7500, corrected and uncorrected, as for the
+      QCL periods (item 17). Level 0 is done (below). Still open: the role of these fluxes (reference only, or also in the
       product) and the undocumented setup values (tube diameter, height, sonic orientation).
     - **Decided (16 Dec 2026): fluxes from the molar densities, not the logged dry mole fractions.**
       EddyPro converts the densities to dry mole fractions with the cell pressure and the outlet
@@ -1431,13 +1430,26 @@ In order. Each item is blocked by the one above it, except that the flux items
       Where the sensor worked the two differ by less than 0.05 %. Reasoning in `docs/Yearly_Notes.md`,
       section 2011. To check in the Level-0 output: EddyPro converted sample by sample (no open-path
       WPL), and the CO2 mole fraction shows no step on 23 Oct or 16 Dec 2010.
-    - **R3-50 orientation, right after Level 0:** run the wind-direction check of stage 00 on the
-      ISOFLUX Level-0 output, as `00_L0_CHECKS/IRGA72/04_IRGA72-L0_check_winddir_2016-2026.09` does
-      for the main system (diive `WindDirOffset`). Reference: the HS-50 of the main system over the
-      same half-hours (`IRGA75` Level 0, north offset 209 deg), after the clock offset is removed.
-      The Level-0 runs use north offset 0 deg, so the result is the R3-50 north offset for the
-      `.metadata` of Level 1 (the 2011 MATLAB routine used 4 deg; the ReadMe says only roughly
-      north). The webcam does not show the orientation.
+    - **Level 0 done (16-17 Dec 2026).** Both periods ran with fluxrun (lag window 0-10 s). Output in
+      the data folder, `workflow/00_DATA/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011/`. Checks
+      in `workflow/00_L0_CHECKS/IRGA72-ISOFLUX/` (`21` merge, `23` fluxes against `IRGA75`, `24` wind
+      direction and clock, `25` time lags). EddyPro rejects 8 of the 9 half-hours with foreign
+      records itself; 2011-07-20 11:30-12:00 has a flux and must be excluded at Level 1 (`21`).
+    - **R3-50 orientation (17 Dec 2026, `24`):** north offset **14 deg** for the Level-1 `.metadata`
+      (Level 0 used 0 deg). It is the median of the paired half-hourly difference to the main
+      sonic (north offset 209 deg), from the half-hours before 3 May 2011, both sonics at least
+      1 m s-1. The difference depends on the wind sector (about 7 to 17 deg); the mean of the
+      sector medians is 12.5 deg. If the main sonic was at 206 deg (note 5), subtract 3 deg. The
+      2011 MATLAB routine used 4 deg.
+    - **Clock (17 Dec 2026, `24`):** at half-hour resolution the wind speeds of the two sonics
+      agree best with no shift until April 2011, then with the ISOFLUX label one half-hour ahead
+      in part of the time; the rough estimate grows from about 15 min (April-June) to about 30 min
+      (July), as the clock checks say. Still to do for Level 1: the exact offset per period from
+      the 20 Hz data or by interpolating between the clock checks, and how to shift the times.
+    - **Time lags (17 Dec 2026, `25`):** CO2 peaks at 0.35 s in all periods, the value of the 2011
+      routine. H2O is longer and spreads more (peaks 0.3 to 1.0 s), as expected for an enclosed
+      path in humid air. About a third of the half-hours give a lag at the window edge, mostly
+      without a clear covariance peak. The Level-1 windows are still to be chosen from the plots.
     - **Inlet-sonic separation (16 Dec 2026):** estimated from the site webcam (14 Mar 2011): inlet
       next to the sonic post, about 0.2 m below the centre of the R3-50, within about 0.1 m
       horizontally. In the `.metadata` as north 0, east 0, vertical -20 cm. Images and estimate:
