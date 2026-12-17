@@ -1446,10 +1446,18 @@ In order. Each item is blocked by the one above it, except that the flux items
       in part of the time; the rough estimate grows from about 15 min (April-June) to about 30 min
       (July), as the clock checks say. Still to do for Level 1: the exact offset per period from
       the 20 Hz data or by interpolating between the clock checks, and how to shift the times.
-    - **Time lags (17 Dec 2026, `25`):** CO2 peaks at 0.35 s in all periods, the value of the 2011
-      routine. H2O is longer and spreads more (peaks 0.3 to 1.0 s), as expected for an enclosed
-      path in humid air. About a third of the half-hours give a lag at the window edge, mostly
-      without a clear covariance peak. The Level-1 windows are still to be chosen from the plots.
+    - **Time lags (decided 17 Dec 2026, `25`):** Level-1 settings, per period (CO2 = `.metadata`
+      column 8, H2O = column 9; `tlag_meth=2` as in the main system's Level-1 runs):
+
+      | Period | CO2 window | CO2 nominal | H2O window | H2O nominal |
+      | --- | --- | --- | --- | --- |
+      | `ISOFLUX_2010_1` | 0.05-1.00 s | 0.35 s | 0.10-5.00 s | 0.30 s |
+      | `ISOFLUX_2011_1` | 0.05-1.00 s | 0.35 s | 0.10-5.00 s | 1.00 s |
+
+      Nominal lag = peak of the lag histogram (most frequent lag), as for the other periods. The H2O
+      window ends at 5 s because lags of 4-5 s occur clearly more often than random lags (cold
+      half-hours: median 3-4 s). No further split: the CO2 lag is constant, also across the service
+      of 3 May 2011, and the H2O lag changes with temperature, not at a date.
     - **Inlet-sonic separation (16 Dec 2026):** estimated from the site webcam (14 Mar 2011): inlet
       next to the sonic post, about 0.2 m below the centre of the R3-50, within about 0.1 m
       horizontally. In the `.metadata` as north 0, east 0, vertical -20 cm. Images and estimate:
