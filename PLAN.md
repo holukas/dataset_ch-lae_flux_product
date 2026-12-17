@@ -1444,8 +1444,20 @@ In order. Each item is blocked by the one above it, except that the flux items
     - **Clock (17 Dec 2026, `24`):** at half-hour resolution the wind speeds of the two sonics
       agree best with no shift until April 2011, then with the ISOFLUX label one half-hour ahead
       in part of the time; the rough estimate grows from about 15 min (April-June) to about 30 min
-      (July), as the clock checks say. Still to do for Level 1: the exact offset per period from
-      the 20 Hz data or by interpolating between the clock checks, and how to shift the times.
+      (July), as the clock checks say.
+    - **Clock correction (done 17 Dec 2026):** Level 1 reads time-corrected copies of the raw files,
+      on the main-system time base, so that both systems cover the same half-hours. The offset
+      comes from cross-correlation of the two sonics (1-s means), a straight line in each of 5
+      segments, with 4 jumps at site visits. The originals in `10_RAW/` are not changed. Method,
+      offsets and the 4 intervals left out: `SETUP.md`, section 5, in the ISOFLUX folder; scripts
+      `24` to `28` there.
+    - **Main-system clock (found 17 Dec 2026, open):** the manual clock readings of the ISOFLUX
+      visits disagree with the offset against the main system by about +6 to +8 min (Jan/Feb 2011)
+      and about -2 min (May/Jun 2011). If the reference was correct time, the main-system EC clock
+      was wrong by minutes in 2010/2011. The drift against the main system changed on 15 Mar 2011,
+      the day the new MOXA was installed, which points to the main-system clock. To check against
+      the meteo data. Docs: `docs/L0.md`, section "Clock of the IRGA72-ISOFLUX system"; notebook
+      `workflow/00_L0_CHECKS/IRGA72-ISOFLUX/26`.
     - **Time lags (decided 17 Dec 2026, `25`):** Level-1 settings, per period (CO2 = `.metadata`
       column 8, H2O = column 9; `tlag_meth=2` as in the main system's Level-1 runs):
 

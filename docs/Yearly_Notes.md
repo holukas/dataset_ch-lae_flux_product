@@ -598,9 +598,10 @@ re-run.
   the inlet sensor worked, the two temperatures differ by a few tenths of a kelvin. This
   difference changes the mole fractions by less than 0.05 %. The processing code of 2011 also
   recomputed the failure periods from the outlet temperature.
-- **Analyser clock**: the clock of the LI-7200 was not synchronised with the main system. Checks
-  between January and July 2011 found offsets from 80 s slow to 34 min fast, with at least one
-  reset. Align the record to the main system before you compare the two.
+- **Analyser clock**: the clock of the LI-7200 was not synchronised with the main system. Against the
+  main system, it was between 11 min behind and 34 min ahead, with 4 jumps. The final ISOFLUX runs use
+  time-corrected copies of the raw files, on the time base of the main system:
+  [Level-0, clock of the IRGA72-ISOFLUX system](L0.md#isoflux-clock).
 - **Main system in the same period**: on 15 March 2011, a new MOXA was installed, and the sonic
   anemometer still had problems (fieldbook). These problems concern the HS-50 of the main system,
   not the R3-50. The binary files of the main system from 15 March to 3 June 2011 carry a wrong
