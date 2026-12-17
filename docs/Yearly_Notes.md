@@ -4,34 +4,35 @@ This page lists the eddy covariance setup periods and, for each year, the flux v
 software used and notes on specific periods.
 
 - FP2026.1 (2016 to September 2026) takes its fluxes from a Level-1 re-run of the whole `IRGA72`
-  record in September and October 2026, one EddyPro run per setup period. Release details are in
-  [Dataset versions](Dataset_Versions.md).
+  record in September and October 2026. The re-run has one EddyPro run for each setup period.
+  [Dataset versions](Dataset_Versions.md) gives the release details.
 - FP2026.2 (in progress) takes its `IRGA75` fluxes from a Level-1 re-run of the whole `IRGA75`
-  record in October 2026, also one EddyPro run per setup period. Its merged record uses them for
-  2004 to 2015. The runs are listed on [Level-1: EddyPro settings](L1_EddyPro_Settings.md).
+  record in October 2026. This re-run also has one EddyPro run for each setup period. The merged
+  record of FP2026.2 uses these fluxes for 2004 to 2015.
+  [Level-1: EddyPro settings](L1_EddyPro_Settings.md) lists the runs.
 - The year sections list the earlier flux versions and notes on specific periods. The notes cover
   each instrument problem and each period removed by hand, with the evidence and the exact ranges.
   [Level-3.2](L3.2.md#instrument-problems-and-periods-removed-by-hand) lists them in one table.
-- The numbered notes of the setup table, `(1)` to `(24)`, are defined in the
-  [setup table on the Swiss FluxNet site page](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/).
-  They describe corrections, unusable periods and time-lag settings. Read each setup period
-  together with its notes.
-- The flux levels are defined in the
-  [Swiss FluxNet Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/).
-- Periods are given as raw eddy covariance file names, e.g. `2013070615.b02`. The name gives the
-  start time of the file. A file typically holds 6 hours of 20 Hz data.
+- The [setup table on the Swiss FluxNet site page](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/)
+  defines the numbered notes of the setup table, `(1)` to `(24)`. The notes describe corrections,
+  unusable periods and time-lag settings. Read each setup period together with its notes.
+- The [Swiss FluxNet Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/)
+  defines the flux levels.
+- This page gives periods as raw eddy covariance file names, e.g. `2013070615.b02`. The name gives
+  the start time of the file. A file usually holds 6 hours of 20 Hz data.
 
 ## Sonic anemometer
 
 - **Model** (from the GIN fieldbook): a Gill HS-100 (serial 000027) until 19 December 2019, then a
   Gill HS-50 (serial 000063). The electronics unit of the HS-100 stayed in use until
   10 January 2020. The fieldbook has no sonic record before 2016, so it does not confirm the
-  `HS50-B` in the earlier rows of the setup table. Where the fieldbook and the table disagree, the
-  fieldbook is correct.
-- **Height and orientation**: 47 m and 209° in all years. Histograms of wind direction for 2004 to
-  2019 are very similar across years and give an orientation of 209° from north. One of the oldest
-  setup files, `locations.table`, gives orientations between 183° and 209° and is not used. Note 5
-  records a possible change to 206° from `2005_2`, which is not resolved.
+  `HS50-B` in the earlier rows of the setup table. Where the fieldbook and the table do not agree,
+  the fieldbook is correct.
+- **Height and orientation**: 47 m and 209° in all years. The histograms of wind direction for
+  2004 to 2019 are very similar from year to year. They give an orientation of 209° from north.
+  One of the oldest setup files, `locations.table`, gives orientations between 183° and 209°. This
+  page does not use it. Note 5 records a possible change to 206° from `2005_2`. This change is not
+  resolved.
 
 ::: {.callout-tip title="Notebooks: wind direction checks"}
 
@@ -110,18 +111,19 @@ software used and notes on specific periods.
 
 Notes on the table:
 
-- The raw-file ranges of `2025_1` and `2026_1`, and their sonic model, height, orientation and
-  analyser separation, come from the Level-1 EddyPro output: the names of the first and last raw
-  files processed, and the instrument metadata of each run. `2026_1` is processed up to the raw
-  file that starts on 30 September 2026 at 19:00. The `BICO` and `FR` configuration letters have
-  no published legend and are still to be checked for these two periods.
+- For `2025_1` and `2026_1`, the raw-file ranges come from the Level-1 EddyPro output. So do the
+  sonic model, height, orientation and analyser separation. The sources are the names of the first
+  and last raw files processed, and the instrument metadata of each run. The processing of
+  `2026_1` stops at the raw file that starts on 30 September 2026 at 19:00. The `BICO` and `FR`
+  configuration letters have no published legend. They are still to be checked for these two
+  periods.
 - The end of `2022_4` was previously given as `2023123119.L00`. The Level-1 run of `2022_4` ends
-  with the raw file that starts on 31 December 2022 at 19:00, so the table now gives
+  with the raw file that starts on 31 December 2022 at 19:00. The table now gives
   `2022123119.L00`.
-- **(a)** The fieldbook records that a freshly calibrated LI-7200RS head (72H0577) with analyser
-  unit AIU2485 was installed at 47 m on **2 December 2025**, within `2025_1`. Whether this is a
-  setup boundary is still to be checked; the Level-1 run of `2025_1` covers the whole year as one
-  run.
+- **(a)** The fieldbook records the installation of a freshly calibrated LI-7200RS head (72H0577)
+  with analyser unit AIU2485 at 47 m on **2 December 2025**. This date is within `2025_1`. It is
+  still to be checked whether this date is a setup boundary. The Level-1 run of `2025_1` covers
+  the whole year as one run.
 
 ***
 ## 2026
@@ -129,9 +131,9 @@ Notes on the table:
 ### Raised scatter in January 2026 {#raised-scatter-in-january-2026}
 
 - From 15 January to 4 February 2026, the nighttime scatter of `FC` from the LI-7200 (`IRGA72`)
-  was about twice its seasonal level, also after the outlier tests. Winter daytime values exceeded
-  20 µmol m-2 s-1.
-- The signal strength fell from 93 to 87. The scatter ended when the LI-7200 was cleaned on
+  was about twice its seasonal level. The scatter stayed at this level after the outlier tests.
+  Winter daytime values were more than 20 µmol m-2 s-1.
+- The signal strength fell from 93 to 87. The scatter stopped after the cleaning of the LI-7200 on
   4 February.
 - `FC` and `LE` of 15 January to 4 February are removed by hand at Level 3.2.
 
@@ -140,7 +142,7 @@ Notes on the table:
 
 ### Level-1 fluxes for FLUXNET
 
-These fields come partly from an unedited template and are still to be checked; the instruments
+These fields come partly from an unedited template and are still to be checked. The instruments
 and the setup link are corrected. FP2026.1 takes the fluxes of this year from the 2026 Level-1
 re-run.
 
@@ -155,7 +157,7 @@ re-run.
 
 ### Level-1 fluxes for FLUXNET
 
-These fields come partly from an unedited template and are still to be checked; the instruments
+These fields come partly from an unedited template and are still to be checked. The instruments
 and the setup link are corrected. FP2026.1 takes the fluxes of this year from the 2026 Level-1
 re-run.
 
@@ -170,7 +172,7 @@ re-run.
 
 ### Level-1 fluxes for FLUXNET
 
-These fields come partly from an unedited template and are still to be checked; the instruments
+These fields come partly from an unedited template and are still to be checked. The instruments
 and the setup link are corrected. FP2026.1 takes the fluxes of this year from the 2026 Level-1
 re-run.
 
@@ -183,11 +185,11 @@ re-run.
 ### Zero sample flow of the LI-7200 in August 2023 {#zero-sample-flow-of-the-li-7200-in-august-2023}
 
 - From 11 August 10:45 to 14 August 13:15, 2023 (`TIMESTAMP_MIDDLE`), the logged sample flow of the
-  LI-7200 (`IRGA72`) was zero, against about 14 before and after. The flow stopped on the day of a
-  site visit. The fieldbook has no entry on the LI-7200. The signal strength changed from 93 to 100
-  at the same time.
-- `FC` lost most of its daytime uptake. Its mean from 10:00 to 14:00 was −2 to −4 µmol m-2 s-1,
-  against −13 to −25 on the four days before and the three days after. `LE` in the same hours was
+  LI-7200 (`IRGA72`) was zero. Before and after this period, it was about 14. The flow stopped on
+  the day of a site visit. The fieldbook has no entry on the LI-7200. The signal strength changed
+  from 93 to 100 at the same time.
+- `FC` lost most of its daytime uptake. Its mean from 10:00 to 14:00 was −2 to −4 µmol m-2 s-1.
+  On the four days before and the three days after, it was −13 to −25. In the same hours, `LE` was
   3 to 87 W m-2, against 236 to 431. `H`, from the sonic anemometer alone, and the incoming
   shortwave radiation stayed normal. Unlike in [May 2021](#low-sample-flow-of-the-li-7200-in-may-2021),
   the CO2 mixing ratio in the cell stayed normal.
@@ -204,20 +206,20 @@ re-run.
 
 ### Low sample flow of the LI-7200 in December 2022 {#low-sample-flow-of-the-li-7200-in-december-2022}
 
-- From 5 to 20 December 2022 the logged sample flow of the LI-7200 (`IRGA72`) was low and
-  intermittent, mostly 0 to 3 from 8 to 19 December. At this flow, ambient air no longer flushes
-  the measuring cell.
-- The nighttime `NEE` kept after all quality tests is +5 to +16 µmol m-2 s-1 at about -8 °C, far
-  above a plausible winter respiration.
+- From 5 to 20 December 2022, the logged sample flow of the LI-7200 (`IRGA72`) was low and
+  intermittent. From 8 to 19 December, it was mostly 0 to 3. At this flow, ambient air no longer
+  flushes the measuring cell.
+- After all quality tests, the nighttime `NEE` that is kept is +5 to +16 µmol m-2 s-1 at about
+  -8 °C. These values are far above a plausible winter respiration.
 - `FC` and `LE` are removed by hand at Level 3.2 from 2022-12-05 17:15 to 2022-12-20 11:15
   (`TIMESTAMP_MIDDLE`, both ends included). `H` is kept. FP2026.1 still contains these values
   ([Issues](Issues.md#faulty-sample-flow-of-the-li-7200-in-december-2022)).
-- From March to November 2022 the flow channel reads 0.0 while the fluxes are normal, a logging
-  fault of the channel. The logged flow of this period cannot be used to find flow faults.
+- From March to November 2022, the flow channel reads 0.0 while the fluxes are normal. This is a
+  logging fault of the channel. The logged flow of this period cannot be used to find flow faults.
 
 ### Level-1 fluxes for FLUXNET
 
-These fields come partly from an unedited template and are still to be checked; the instruments
+These fields come partly from an unedited template and are still to be checked. The instruments
 and the setup link are corrected. FP2026.1 takes the fluxes of this year from the 2026 Level-1
 re-run.
 
@@ -236,7 +238,7 @@ re-run.
 
 ### Level-1 fluxes for FLUXNET
 
-These fields come partly from an unedited template and are still to be checked; the instruments
+These fields come partly from an unedited template and are still to be checked. The instruments
 and the setup link are corrected. FP2026.1 takes the fluxes of this year from the 2026 Level-1
 re-run.
 
@@ -248,11 +250,11 @@ re-run.
 
 ### Low sample flow of the LI-7200 in May 2021 {#low-sample-flow-of-the-li-7200-in-may-2021}
 
-- From 28 April to 27 May 2021 the sample flow of the LI-7200 (`IRGA72`) fell from its usual 11
+- From 28 April to 27 May 2021, the sample flow of the LI-7200 (`IRGA72`) fell from its usual 11
   to 14 to below 1 (logged flow rate). It was normal again for one day, from 20 May 11:15 to
   21 May 21:15.
 - At this flow, ambient air no longer flushes the measuring cell. The CO2 mixing ratio in the cell
-  rose to over 800 µmol mol-1, and `FC` and `LE` lost their diurnal cycle and stayed near zero.
+  rose to more than 800 µmol mol-1. `FC` and `LE` lost their diurnal cycle and stayed near zero.
   `H`, from the sonic anemometer alone, and the incoming shortwave radiation stayed normal. The
   values passed the automatic tests because a flux near zero lies within every limit.
 - `FC` and `LE` of the two low-flow periods are removed by hand at Level 3.2: 2021-04-28 20:15 to
@@ -267,10 +269,11 @@ re-run.
 ### Gas analyser fault in November 2020 {#gas-analyser-fault-in-november-2020}
 
 - From 8 November to 6 December 2020, the scatter of `FC` from the LI-7200 (`IRGA72`) rose to many
-  times its usual level, with half-hourly values from −190 to +190 µmol m-2 s-1. The flow rate and
-  the sonic anemometer stayed normal. `LE` exceeded the incoming radiation and scattered at night.
-- The signal strength fell from 100 to about 60 on 12 November. It recovered after the LI-7200 was
-  replaced on 10 December.
+  times its usual level. The half-hourly values were from −190 to +190 µmol m-2 s-1. The flow rate
+  and the sonic anemometer stayed normal. `LE` was more than the incoming radiation, and it
+  scattered at night.
+- The signal strength fell from 100 to about 60 on 12 November. It recovered after the replacement
+  of the LI-7200 on 10 December.
 - `FC` and `LE` of 8 to 27 November and 4 to 6 December are removed by hand at Level 3.2. The days
   between them are within the usual scatter. `H` is kept.
 
@@ -286,7 +289,7 @@ re-run.
 | Instruments | HS50, IRGA72 | HS50, IRGA72 | HS50, IRGA72 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6 (Level-1), [BICO](https://gitlab.ethz.ch/holukas/bico) v0.5.0, [FLUXRUN](https://gitlab.ethz.ch/holukas/fluxrun) v0.5.0, [diive](https://github.com/holukas/diive) v0.17.0, [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT 0.9.6](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool/-/releases/v0.9.6), [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6, [diive](https://github.com/holukas/diive) v0.16.0 | [FCT 0.9.6](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool/-/releases/v0.9.6) with [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) v7.0.6 (Level-1), [FQC 2.1.2](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control/-/releases/v2.1.2) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (Level-1) | 13 Aug 2020 (Level-1) | not uploaded (originally meant for the ICOS Winter 2020 Initiative) |
-| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Recalculated to include all fluxes up to 30 Jun 2020, as needed for the ICOS Winter 2020 Initiative. More information: [CH-MULTI / FF-202008](https://www.swissfluxnet.ethz.ch/index.php/documentation/ch-multi-ff-202008/). | Level-1 fluxes up to and including 31 May 2020. Screened meteo data were available only up to and including 27 May 2020 13:30, so the Level-2 fluxes end at that date. The fluxes were intended for the ICOS Winter 2020 dataset but not used; FF-202008, with a longer period, was uploaded instead. More information: CH-LAE / FF-202006. |
+| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Recalculated to include all fluxes up to 30 Jun 2020, as needed for the ICOS Winter 2020 Initiative. More information: [CH-MULTI / FF-202008](https://www.swissfluxnet.ethz.ch/index.php/documentation/ch-multi-ff-202008/). | Level-1 fluxes up to and including 31 May 2020. Screened meteo data were available only up to and including 27 May 2020 13:30, so the Level-2 fluxes end at that date. The fluxes were intended for the ICOS Winter 2020 dataset but were not used. FF-202008, with a longer period, was uploaded instead. More information: CH-LAE / FF-202006. |
 
 ***
 ## 2019
@@ -295,10 +298,9 @@ re-run.
 
 ### Sonic electronics, December 2019 to January 2020 {#sonic-electronics-december-2019-to-january-2020}
 
-- The HS-100 was replaced by the HS-50 on 19 December 2019 (see
-  [Instrumentation](Instrumentation.md)), but the electronics unit of the HS-100 stayed in use
-  until 10 January 2020. The fieldbook therefore rates these data as possibly not entirely
-  accurate.
+- The HS-50 replaced the HS-100 on 19 December 2019 (see [Instrumentation](Instrumentation.md)).
+  But the electronics unit of the HS-100 stayed in use until 10 January 2020. For this reason, the
+  fieldbook rates these data as possibly not entirely accurate.
 - `H` of this period does not differ from the weeks around it and is kept.
 
 ### Deprecated versions
@@ -313,7 +315,7 @@ re-run.
 | Instruments | HS50, IRGA72, IRGA75 | HS50, IRGA75, IRGA72 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6 (Level-1), [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.9.6, [diive](https://github.com/holukas/diive) v0.19.0-alpha, [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT 0.9.6](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool/-/releases/v0.9.6) with EP 7.0.6 (Level-1), [FIME 1.0.0](https://gitlab.ethz.ch/holukas/fime-file-merger/-/releases/v1.0.0) (merging Level-1), [FQC 2.1.1](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control/-/releases/v2.1.1) (Level-2), Amp v0.16.0 |
 | FLUXNET upload | 09 Jun 2021 (merged Level-1 IRGA72 and Level-1.1 IRGA75 fluxes for the full FLUXNET Warm Winter 2020 dataset) | 13 Aug 2020 (Level-1) |
-| Notes | For the period 2019_3, IRGA75 fluxes corrected for self-heating were used. They come from FF-202006 / Level-1_ID2020-06-27T001433 (next column); for this release, the IRGA75 fluxes of that run were corrected for self-heating. Updated during the creation of the PI dataset. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue. Affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). |
+| Notes | For the period 2019_3, IRGA75 fluxes corrected for self-heating were used. They come from FF-202006 / Level-1_ID2020-06-27T001433 (next column). For this release, the IRGA75 fluxes of that run were corrected for self-heating. Updated during the creation of the PI dataset. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue. Affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). |
 
 ***
 ## 2018
@@ -322,9 +324,9 @@ re-run.
 
 - The flow module of the LI-7200 (`IRGA72`) was defective from 19 May to 7 June 2018. This period
   was processed with the sonic anemometer only, so it has `H` but no `FC` and no `LE`.
-- The sample flow had already fallen before the failure:
-  - On 17 May it dropped from about 13.6 to zero between 07:15 and 16:45, then recovered for one
-    night. From 18 May 07:45 it stayed at zero.
+- Before the failure, the sample flow fell:
+  - On 17 May, it fell from about 13.6 to zero between 07:15 and 16:45. It then recovered for one
+    night. From 18 May 07:45, it stayed at zero.
   - `FC` and `LE` were still recorded in these hours and are erratic. They are removed by hand at
     Level 3.2: 2018-05-17 07:15 to 16:45 and 2018-05-18 07:45 to 2018-05-19 11:45
     (`TIMESTAMP_MIDDLE`). The night of 17 to 18 May is kept.
@@ -333,18 +335,18 @@ re-run.
 
 ### Failing LI-7200, December 2018 to January 2019 {#failing-li-7200-december-2018-to-january-2019}
 
-- From December 2018 the LI-7200 (IRGA72-B) was failing: low signal strength, an iced inlet
+- From December 2018, the LI-7200 (IRGA72-B) had these faults: low signal strength, an iced inlet
   filter, error codes and repeated stops of the data acquisition. It was replaced on 11 January
   2019.
 - `FC` and `LE` of 30 December 2018 to 10 January 2019 are removed by hand at Level 3.2.
 - From 20 to 26 December 2018, after work on the LI-7200, the instrument boom was not fixed in
-  position, so the sonic anemometer could move with it. `H` of these days is removed by hand.
+  position. The sonic anemometer could move with the boom. `H` of these days is removed by hand.
 
 ### Wrong calibration gas, December 2017 to March 2019 {#wrong-calibration-gas-december-2017-to-march-2019}
 
 - The CO2 concentrations from 14 December 2017 to 15 March 2019 were calibrated against the wrong
-  reference gas. The correction, a factor of 0.974 on the concentration, was applied when bico
-  converted the raw data, so `FC` is corrected. Nothing is removed.
+  reference gas. The bico conversion of the raw data applied the correction, a factor of 0.974 on
+  the concentration. Thus `FC` is corrected. Nothing is removed.
 
 ### Deprecated versions
 
@@ -357,7 +359,7 @@ re-run.
 | Instruments | HS50, IRGA72 | HS50, IRGA72 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6 (Level-1), [BICO](https://gitlab.ethz.ch/holukas/bico) v0.5.1, [FLUXRUN](https://gitlab.ethz.ch/holukas/fluxrun) v0.5.0, [diive](https://github.com/holukas/diive) v0.19.0-alpha, [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.85, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.2.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (Level-1) | 6 May 2019 (Level-1) |
-| Notes | Fluxes of these periods were removed because of the IRGA72 flow rate (in FP2021 they were removed in the Level-2 fluxes): CO2 flux 19 May to 6 Jun 2018; water fluxes (H2O flux, LE, ET) 13 May to 6 Jun 2018 (in FP2021 only needed for LE). Corrected for the [Wrong Calibration Gas](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/). Updated during the creation of the PI dataset. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Known issues: (1) not corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue, which was unknown at the time; affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). (2) The flow of the LI-7200 was obstructed from 31 May to 7 June 2018, which leads to faulty CO2 and H2O fluxes; a quality check found this in February 2019. Users of this version should flag that period as 2 or set it to missing. |
+| Notes | Fluxes of these periods were removed because of the IRGA72 flow rate (in FP2021 they were removed in the Level-2 fluxes): CO2 flux 19 May to 6 Jun 2018; water fluxes (H2O flux, LE, ET) 13 May to 6 Jun 2018 (in FP2021 only needed for LE). Corrected for the [Wrong Calibration Gas](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/). Updated during the creation of the PI dataset. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Known issues: (1) not corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue, which was unknown at the time; affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). (2) The flow of the LI-7200 was obstructed from 31 May to 7 June 2018. This gives faulty CO2 and H2O fluxes. A quality check found this problem in February 2019. Users of this version should flag that period as 2 or set it to missing. |
 
 ***
 ## 2017
@@ -374,7 +376,7 @@ re-run.
 | Instruments | HS50, IRGA75, IRGA72 | HS50, IRGA72 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6 (Level-1), [BICO](https://gitlab.ethz.ch/holukas/bico) v0.5.1, [FLUXRUN](https://gitlab.ethz.ch/holukas/fluxrun) v0.5.0, [diive](https://github.com/holukas/diive) v0.19.0-alpha, [SCOP](https://gitlab.ethz.ch/holukas/scop) v0.1 (self-heating correction), [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.74, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (merged Level-1 IRGA72 and Level-1.1 IRGA75 fluxes for the full FLUXNET Warm Winter 2020 dataset) | 23 May 2019 (Level-1) |
-| Notes | IRGA72 fluxes are prioritized. The few gaps in the IRGA72 fluxes were filled with IRGA75 fluxes (corrected for self-heating) where these were available. Separate Level-1 fluxes for IRGA72 and IRGA75 are available in HS50-IRGA72-IRGA75_FF-202101, and Level-1.1 fluxes for IRGA75. The short period at the end of the year affected by the [Wrong Calibration Gas](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) is corrected. Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Known issues: not corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue, which was unknown at the time; affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). The issue affects only about the last 2 weeks of December, so a correction might not be worthwhile: its impact on CO2 budgets is virtually zero. Not all details of this upload are available. The file in the database upload indicates that the IRGA72 fluxes were uploaded. Some files are missing in the output folder (the converted raw data csv files and the raw data csv plots). The Level-2 fluxes are missing, but data were uploaded. There was no log file, so the versions of FCT and EddyPro used are unknown (probably FCT 0.74, EP 6.1.0). |
+| Notes | IRGA72 fluxes are prioritized. The few gaps in the IRGA72 fluxes were filled with IRGA75 fluxes (corrected for self-heating) where these were available. Separate Level-1 fluxes for IRGA72 and IRGA75 are available in HS50-IRGA72-IRGA75_FF-202101, and Level-1.1 fluxes for IRGA75. The short period at the end of the year affected by the [Wrong Calibration Gas](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) is corrected. Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | Known issues: not corrected for the [Wrong Calibration Gas 2017](https://www.swissfluxnet.ethz.ch/index.php/documentation/wrong-calibration-gas-2017/) issue, which was unknown at the time; affected periods: [Setup since 2004](https://www.swissfluxnet.ethz.ch/index.php/sites/ch-lae-laegeren/data-ch-lae/ec-raw-binary-format-ch-lae/). The issue affects only about the last 2 weeks of December. Its impact on CO2 budgets is almost zero, so a correction is possibly not worthwhile. Not all details of this upload are available. The file in the database upload indicates that the IRGA72 fluxes were uploaded. Some files are missing in the output folder (the converted raw data csv files and the raw data csv plots). The Level-2 fluxes are missing, but data were uploaded. There was no log file, so the versions of FCT and EddyPro used are unknown (probably FCT 0.74, EP 6.1.0). |
 
 ***
 ## 2016
@@ -383,17 +385,18 @@ re-run.
 
 - The LI-7200 (`IRGA72`) was installed from 11 to 22 January 2016. During the installation, water
   in the filter lowered the fluxes.
-- From 30 January to 26 May 2016 the logged sample flow repeatedly fell from about 13 to about 1.5:
-  six times in February, each for a few hours to two days, and without a break from 1 March. On
-  26 May the fieldbook records the inlet filter as nearly fully blocked and a lot of water in the
-  filter after the cell. After the filter was removed, the flow was normal again from 08:15.
+- From 30 January to 26 May 2016, the logged sample flow repeatedly fell from about 13 to about
+  1.5. It fell six times in February, each time for a few hours to two days. From 1 March, the low
+  flow continued without a break. On 26 May, the fieldbook records that the inlet filter was nearly
+  fully blocked. It also records a lot of water in the filter after the cell. After the removal of
+  the filter, the flow was normal again from 08:15.
 - At this flow, `LE` was close to zero: in February its daytime median was 1.4 W m-2, against 20
   at normal flow. `FC` scattered less, with a nighttime median of 0.1 µmol m-2 s-1, against 1.2 at
-  normal flow. From March the CO2 mixing ratio in the cell rose to up to 500 µmol mol-1. `H`, from
-  the sonic anemometer alone, is not affected.
+  normal flow. From March, the CO2 mixing ratio in the cell rose to up to 500 µmol mol-1. `H`,
+  from the sonic anemometer alone, is not affected.
 - `FC` and `LE` are removed by hand at Level 3.2 in these periods (`TIMESTAMP_MIDDLE`, both ends
-  included). The periods include the records at the edges, while the flow was falling or
-  recovering. `H` is kept.
+  included). The periods include the records at the edges, while the flow fell or recovered. `H`
+  is kept.
   - 11 to 22 January
   - 2016-01-30 22:45 to 2016-02-02 19:45
   - 2016-02-03 14:15 to 16:45
@@ -402,9 +405,9 @@ re-run.
   - 2016-02-20 16:45 to 2016-02-22 14:15
   - 2016-02-29 07:45 to 21:15
   - 1 March to 2016-05-26 07:45
-- `LE` is also removed from 23 January to 29 February 2016, between the low-flow periods. In this
-  period the H2O flux of the LI-7200 does not follow that of the LI-7500, which measured in parallel
-  (slope 0.04, r 0.17), and `LE` is far too low. FP2026.1 still contains these values.
+- `LE` is also removed from 23 January to 29 February 2016, between the low-flow periods. The
+  LI-7500 measured in parallel. In this period, the H2O flux of the LI-7200 does not follow that of
+  the LI-7500 (slope 0.04, r 0.17), and `LE` is far too low. FP2026.1 still contains these values.
 
 ![CH-LAE 2016: low sample flow of the LI-7200 from 30 January to 8 March 2016. From top: CO2 flux, LE and H, incoming shortwave radiation, flow rate, CO2 mixing ratio in the cell. Shaded: the periods removed by hand](images/CH-LAE_2016_IRGA72_low_flow_Feb2016.png)
 
@@ -420,7 +423,7 @@ re-run.
 | Instruments | HS50, IRGA75, IRGA72 | HS50, IRGA75 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 7.0.6 (Level-1), [BICO](https://gitlab.ethz.ch/holukas/bico) v0.5.1, [FLUXRUN](https://gitlab.ethz.ch/holukas/fluxrun) v0.5.0, [diive](https://github.com/holukas/diive) v0.19.0-alpha, [SCOP](https://gitlab.ethz.ch/holukas/scop) v0.1 (self-heating correction), [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.74, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (merged Level-1 IRGA72 and Level-1.1 IRGA75 fluxes for the full FLUXNET Warm Winter 2020 dataset) | 23 May 2019 (Level-1) |
-| Notes | IRGA72 fluxes are not available for the first few months of the year. These gaps, and other IRGA72 gaps through the rest of the year, were filled with IRGA75 fluxes (corrected for self-heating) where these were available. Separate Level-1 fluxes for IRGA72 and IRGA75 are available in HS50-IRGA72-IRGA75_FF-202101, and Level-1.1 fluxes for IRGA75. Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | No self-heating correction was applied to the Level-1 fluxes. Not all details of this upload are available; the file in the database upload indicates that the IRGA75 fluxes were uploaded. |
+| Notes | IRGA72 fluxes are not available for the first few months of the year. These gaps, and other IRGA72 gaps through the rest of the year, were filled with IRGA75 fluxes (corrected for self-heating) where these were available. Separate Level-1 fluxes for IRGA72 and IRGA75 are available in HS50-IRGA72-IRGA75_FF-202101, and Level-1.1 fluxes for IRGA75. Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. Flux levels: [Flux Processing Chain](https://www.swissfluxnet.ethz.ch/index.php/data/ecosystem-fluxes/flux-processing-chain/). | No self-heating correction was applied to the Level-1 fluxes. Not all details of this upload are available. The file in the database upload indicates that the IRGA75 fluxes were uploaded. |
 
 ***
 ## 2015
@@ -437,7 +440,7 @@ re-run.
 | Instruments | HS50, IRGA75 | HS50, IRGA75 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [diive](https://github.com/holukas/diive) v0.19.0-alpha, [SCOP](https://gitlab.ethz.ch/holukas/scop) v0.1 (self-heating correction), [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.74, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (Level-1.1) | 30 Jun 2016 (Level-1, for the FLUXNET2015 dataset) |
-| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. As for other sites, the 2015 fluxes were uploaded for the FLUXNET2015 dataset in 2016, but that dataset generally includes fluxes only up to and including 2014, so they were not included. They were included later, in the update of the dataset during the data collection for the drought study in 2019. |
+| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. As for other sites, the 2015 fluxes were uploaded for the FLUXNET2015 dataset in 2016. But that dataset generally includes fluxes only up to and including 2014, so it did not include them. They were included later, in the update of the dataset during the data collection for the drought study in 2019. |
 
 ***
 ## 2014
@@ -472,24 +475,24 @@ re-run.
 
 - **Affected raw files**: `2013070615.b02` to `2013071214.b00`, inclusive.
 - The start times in the names of these raw files are 7 hours late. The fieldbook entry of
-  12 July 2013 records that the clock of the data acquisition (MOXA) was wrong and was changed at
-  16:44 from 22:43:50 to 15:44. In the Level-1 fluxes of 7 to 11 July, `H` lags the incoming
+  12 July 2013 records that the clock of the data acquisition (MOXA) was wrong. At 16:44, the clock
+  was changed from 22:43:50 to 15:44. In the Level-1 fluxes of 7 to 11 July, `H` lags the incoming
   shortwave radiation by 7 hours.
 - The original raw files still carry the wrong names (checked July 2025). To correct the shift
-  before the flux calculation, rename the files after their conversion to ASCII with bico,
-  subtracting 7 hours: for example, `2013070802.b00` becomes `2013070719.b00`. Repeat this for
-  every new flux calculation of this period.
+  before the flux calculation, rename the files after their conversion to ASCII with bico. Subtract
+  7 hours from the time in each name: for example, `2013070802.b00` becomes `2013070719.b00`.
+  Repeat this for every new flux calculation of this period.
 - **FP2021**: the shift was still present in the IRGA75 Level-1 fluxes and was corrected after the
-  flux calculation. Between 2013-07-06 15:45 and 2013-07-12 23:45 the timestamps were shifted by
+  flux calculation. Between 2013-07-06 15:45 and 2013-07-12 23:45, the timestamps were shifted by
   about 14.5 hours (data at 2013-07-06 15:45 belong to 2013-07-06 08:15). The Level-1 data were
   shifted accordingly, and the transition day, 12 July 2013, was set to missing.
 - **FP2026.2 (`IRGA75`)**: the Level-1 run of 2013 used the files with their original names, so its
   fluxes still carry the 7-hour shift. The input notebook of the flux post-processing chain
   (`30_FLUX_POST-PROCESSING_CHAIN/IRGA75/00`) moves the flux records labelled 2013-07-06 15:15 to
-  2013-07-12 19:45 (`TIMESTAMP_MIDDLE`) back by 7 hours, into the 7 empty hours that the clock
-  skipped. Afterwards, `H` follows the incoming shortwave radiation without lag. The half-hours of
-  12 July 2013 from 13:15 to 19:45 have no flux, because their raw data were overwritten when the
-  clock was reset.
+  2013-07-12 19:45 (`TIMESTAMP_MIDDLE`) back by 7 hours. The records go into the 7 empty hours that
+  the clock skipped. Afterwards, `H` follows the incoming shortwave radiation without lag. The
+  half-hours of 12 July 2013 from 13:15 to 19:45 have no flux. Their raw data were overwritten when
+  the clock was reset.
 
 ![CH-LAE 2013: Shifted timestamp in July 2013, flux version Level-3-4_FLUXNET2015-FN-20190607-beta-3](images/CH-LAE_2013_shifted_timestamp_Level-3-4_FLUXNET2015-FN-20190607-beta-3-min.jpg)
 
@@ -537,67 +540,74 @@ re-run.
 ### LI-7200 measurements, September 2010 to July 2011 {#li-7200-measurements-september-2010-to-july-2011}
 
 - An enclosed-path LI-7200 (head 72H-0126) measured at the tower beside the LI-7500 from
-  **16 September 2010 to 20 July 2011**, run for the ISOFLUX project. It formed a separate
-  eddy-covariance system with its own sonic anemometer, a Gill R3-50, whose wind components and
-  sonic temperature were logged by the LI-7200 interface unit in the same files. Its two setup
-  periods, `2010_1` and `2011_1`, and its notes `(1)` to `(4)` are in a separate table on the
-  Swiss FluxNet site page,
-  [Setup Isoflux 2010-2011](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/#Setup_Isoflux_2010-2011);
-  the [setup table](#setup-ec) of the main system does not list it.
+  **16 September 2010 to 20 July 2011**. The ISOFLUX project operated it. It formed a separate
+  eddy-covariance system with its own sonic anemometer, a Gill R3-50. The LI-7200 interface unit
+  logged the wind components and the sonic temperature of the R3-50 in the same files. A separate
+  table on the Swiss FluxNet site page,
+  [Setup Isoflux 2010-2011](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/#Setup_Isoflux_2010-2011),
+  gives its two setup periods, `2010_1` and `2011_1`, and its notes `(1)` to `(4)`. The
+  [setup table](#setup-ec) of the main system does not list this system.
+
   This instrument is separate from the `IRGA72` record, which starts with the installation of
-  January 2016. The flux versions of 2010 and 2011 use the LI-7500 alone; no fluxes have been
-  computed from this system so far.
+  January 2016. The flux versions of 2010 and 2011 use the LI-7500 alone. Fluxes from this system
+  are not computed yet.
 - **Setup**, from the project notes of 2011: about 7 m horizontally from the LI-7500; 1 m unheated
-  intake tube; flow 15 slpm. The processing code of 2011 uses a measurement height of 49 m; the
+  intake tube; flow 15 slpm. The processing code of 2011 uses a measurement height of 49 m. The
   main system is at 47 m. The R3-50 was aligned only roughly to north. The inner diameter of the
   tube is not documented.
 - **Setup on the site webcam** (images below): the R3-50 stood on a vertical post at the tip of a
   horizontal boom. The LI-7200 sensor head stood upright on the same boom, about 1 m from the
-  sonic post, and the insulated intake tube ran from its top, nearly horizontally, to the sonic
-  post. It ended just below the lower transducer head of the sonic. Estimated from the image,
-  with the 1 m tube as scale, the inlet was about 0.2 m below the centre of the sonic measurement
-  volume and within about 0.1 m of its axis horizontally. The separation is not documented
-  otherwise. The orientation of the boom cannot be read from the images.
+  sonic post. The insulated intake tube ran from the top of the head, nearly horizontally, to the
+  sonic post. It ended just below the lower transducer head of the sonic. An estimate from the
+  image, with the 1 m tube as scale, gives the position of the inlet. The inlet was about 0.2 m
+  below the centre of the sonic measurement volume. Horizontally, it was within about 0.1 m of the
+  axis of this volume. The separation is not documented otherwise. The orientation of the boom
+  cannot be read from the images.
 - **Data**: 20 Hz raw files of 30 min (LI-COR text format), from 16 September 2010 16:10 to
-  20 July 2011 11:58 by the analyser clock. About 99.5 % of the half-hours are complete; the
-  longest gap, 8.7 h, is on 15 February 2011. The files were found in December 2026, after a
-  search of the working data and the site's raw files in November 2026 had found none.
+  20 July 2011 11:58 by the analyser clock. About 99.5 % of the half-hours are complete. The
+  longest gap, 8.7 h, is on 15 February 2011. A search of the working data and the site's raw
+  files in November 2026 found no files. The files were found in December 2026.
 - **Events in the record** (fieldbook, project notes and the data themselves):
   - 23 October 2010, about 21:30, to 16 December 2010: the inlet temperature sensor failed. The
-    cell temperature reads about 4 K high in this period, which biases the mole fractions by
-    about 1.5 % until it is recomputed from the outlet temperature. The same failure recurs from
-    15 July 2011, 12:30, until the removal.
+    cell temperature reads about 4 K high in this period. This error biases the mole fractions by
+    about 1.5 % until the cell temperature is recomputed from the outlet temperature. The same
+    failure recurs from 15 July 2011, 12:30, until the removal.
   - 16 December 2010: reference measurement and calibration of the LI-7500 and the LI-7200 (6 h
     gap); new calibration coefficients of the LI-7200.
   - 3 May 2011: LI-7200 serviced (measurement path cleaned, pre-filter replaced); data
     downloaded.
   - 30 June 2011: data downloaded.
   - 20 July 2011: removed from the tower around noon and calibrated in the laboratory the same
-    afternoon. The webcam shows the sonic and the LI-7200 in place at 09:30 and removed at 16:30. The zero check read -7.6 ppm CO2, and the span coefficients changed by 3 % (CO2)
-    and 14 % (H2O) relative to December 2010. The fieldbook records no removal. E-mails of 23 June
-    and 18 July 2011 planned an LI-7200 for the Davos tower; which unit they refer to is not
-    documented.
+    afternoon. The webcam shows the sonic and the LI-7200 in place at 09:30 and removed at 16:30.
+    The zero check read -7.6 ppm CO2. The span coefficients changed by 3 % (CO2) and 14 % (H2O)
+    relative to December 2010. The fieldbook records no removal. E-mails of 23 June and 18 July
+    2011 planned an LI-7200 for the Davos tower. It is not documented which unit they refer to.
 - **Gas input for the flux calculation** (decided 16 December 2026): the fluxes are computed from
-  the CO2 and H2O molar densities logged by the LI-7200, which EddyPro converts sample by sample to
-  dry mole fractions with the cell pressure and the outlet temperature as cell temperature. The
-  dry mole fractions in the same files are not used: the analyser computed them with its cell
-  temperature, a weighted mean of the inlet and outlet sensors, which reads about 4 K high while
-  the inlet sensor was failed (23 October to 16 December 2010, 16-17 March 2011, 12-13 July 2011
-  and 15-19 July 2011). In these periods the logged mole fractions, and fluxes computed from them,
-  are about 1.5 % high. The molar densities do not depend on the cell temperature. With the
-  outlet temperature used throughout, no period has to be split at the failures; where the inlet
-  sensor worked, the two temperatures differ by a few tenths of a kelvin, which changes the mole
-  fractions by less than 0.05 %. The processing code of 2011 also recomputed the failure periods
-  from the outlet temperature.
+  the CO2 and H2O molar densities that the LI-7200 logged. EddyPro converts them sample by sample
+  to dry mole fractions. For this conversion, it uses the cell pressure, and the outlet
+  temperature as cell temperature.
+
+  The dry mole fractions in the same files are not used. The analyser computed them with its cell
+  temperature, a weighted mean of the inlet and outlet sensors. The inlet sensor was failed from
+  23 October to 16 December 2010, 16-17 March 2011, 12-13 July 2011 and 15-19 July 2011. In these
+  periods, the cell temperature reads about 4 K high. The logged mole fractions, and fluxes
+  computed from them, are then about 1.5 % high. The molar densities do not depend on the cell
+  temperature.
+
+  The outlet temperature is used throughout, so no period has to be split at the failures. Where
+  the inlet sensor worked, the two temperatures differ by a few tenths of a kelvin. This
+  difference changes the mole fractions by less than 0.05 %. The processing code of 2011 also
+  recomputed the failure periods from the outlet temperature.
 - **Analyser clock**: the clock of the LI-7200 was not synchronised with the main system. Checks
   between January and July 2011 found offsets from 80 s slow to 34 min fast, with at least one
-  reset. The record has to be aligned to the main system before the two are compared.
-- **Main system in the same period**: on 15 March 2011 a new MOXA was installed, and the sonic
-  anemometer still had problems (fieldbook). These concern the HS-50 of the main system, not the
-  R3-50: its binary files of 15 March to 3 June 2011 carry an erroneous value in their header and must
-  be processed with the number of records per hour set by hand (fieldbook, 3 June 2011).
+  reset. Align the record to the main system before you compare the two.
+- **Main system in the same period**: on 15 March 2011, a new MOXA was installed, and the sonic
+  anemometer still had problems (fieldbook). These problems concern the HS-50 of the main system,
+  not the R3-50. The binary files of the main system from 15 March to 3 June 2011 carry a wrong
+  value in their header. To process them, set the number of records per hour by hand (fieldbook,
+  3 June 2011).
 
-![CH-LAE 2011: the ISOFLUX system on the site webcam, 14 March 2011, 09:30. At the end of the boom, top right: the Gill R3-50 on its post and, about 1 m from it, the upright LI-7200 sensor head with the insulated intake tube running to the sonic. The date stamp printed in the image is wrong; the date is from the archive file name. Photo: site webcam](images/CH-LAE_2011_isoflux_webcam_2011-03-14.jpg)
+![CH-LAE 2011: the ISOFLUX system on the site webcam, 14 March 2011, 09:30. At the end of the boom, top right: the Gill R3-50 on its post and, about 1 m from it, the upright LI-7200 sensor head with the insulated intake tube running to the sonic. The date stamp printed in the image is wrong. The date is from the archive file name. Photo: site webcam](images/CH-LAE_2011_isoflux_webcam_2011-03-14.jpg)
 
 ![CH-LAE 2011: detail of the image above. Left: the Gill R3-50; right: the LI-7200 sensor head; the intake tube ends next to the sonic post, just below the lower transducer head. Photo: site webcam](images/CH-LAE_2011_isoflux_webcam_2011-03-14_detail.jpg)
 
@@ -620,15 +630,15 @@ re-run.
 
 ### LI-7200 at the tower from September 2010 {#li-7200-at-the-tower-from-september-2010}
 
-- A separate eddy-covariance system with an enclosed-path LI-7200 and a Gill R3-50 sonic
-  measured beside the LI-7500 from 16 September 2010 to 20 July 2011. Its setup is in a separate
+- A separate eddy-covariance system measured beside the LI-7500 from 16 September 2010 to
+  20 July 2011. It had an enclosed-path LI-7200 and a Gill R3-50 sonic. Its setup is in a separate
   table, [Setup Isoflux 2010-2011](https://www.swissfluxnet.ethz.ch/index.php/sites/site-info-ch-lae/ec-raw-binary-format-ch-lae/#Setup_Isoflux_2010-2011).
-  Its installation is not in the fieldbook. The site webcam first shows the sonic and the
-  LI-7200 at 15:30 on 16 September 2010; in the earlier images the camera points elsewhere. The
-  first raw file, a test during the installation, starts at 15:24.
-  The fieldbook entry of 16 December 2010 records a reference
-  measurement and calibration of the LI-7500 and the LI-7200. Setup, data and events are given
-  under [2011](#li-7200-measurements-september-2010-to-july-2011).
+  Its installation is not in the fieldbook.
+- The site webcam first shows the sonic and the LI-7200 at 15:30 on 16 September 2010. In the
+  earlier images, the camera points elsewhere. The first raw file, a test during the installation,
+  starts at 15:24. The fieldbook entry of 16 December 2010 records a reference measurement and
+  calibration of the LI-7500 and the LI-7200. The section
+  [2011](#li-7200-measurements-september-2010-to-july-2011) gives the setup, data and events.
 
 ![CH-LAE 2010: the ISOFLUX system on the site webcam on the day of its installation, 16 September 2010, 15:30. Top right: the Gill R3-50 and the LI-7200 at the end of the boom. Photo: site webcam](images/CH-LAE_2010_isoflux_webcam_2010-09-16.jpg)
 
@@ -678,7 +688,7 @@ re-run.
 | Instruments | HS50, IRGA75 | HS50, IRGA75 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [diive](https://github.com/holukas/diive) v0.19.0-alpha, [SCOP](https://gitlab.ethz.ch/holukas/scop) v0.1 (self-heating correction), [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.74, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (Level-1.1) | 30 Jun 2016 (Level-1) |
-| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. 2008_1 and 2008_4 were calculated in the same run (same raw binary file format); 2008_2 and 2008_3 used the spectral assessment file from 2008_1_4. |
+| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. 2008_1 and 2008_4 were calculated in the same run (same raw binary file format). 2008_2 and 2008_3 used the spectral assessment file from 2008_1_4. |
 
 ***
 ## 2007
@@ -729,7 +739,7 @@ re-run.
 | Instruments | HS50, IRGA75 | HS50, IRGA75 |
 | Scripts | [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [diive](https://github.com/holukas/diive) v0.19.0-alpha, [SCOP](https://gitlab.ethz.ch/holukas/scop) v0.1 (self-heating correction), [ReddyProc](https://cran.r-project.org/web/packages/REddyProc/index.html) 1.2 (post-processing PI dataset) | [FCT](https://gitlab.ethz.ch/holukas/fct-flux-calculation-tool) 0.74, [EddyPro](https://www.licor.com/env/products/eddy_covariance/eddypro) 6.1.0 (Level-1), [FQC](https://gitlab.ethz.ch/holukas/fqc-flux-quality-control) (Level-2) |
 | FLUXNET upload | 09 Jun 2021 (Level-1.1) | 30 Jun 2016 (Level-1) |
-| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. 2005_1 and 2005_4 were calculated in the same run (same raw binary file format); 2005_2 and 2005_3 were calculated in the same run (same raw binary file format) and used the spectral assessment file from 2005_1_4. |
+| Notes | Updated during the creation of the PI dataset. Fluxes from the open-path LI-7500 (IRGA75) are corrected for self-heating. | No self-heating correction was applied to the Level-1 fluxes. 2005_1 and 2005_4 were calculated in the same run (same raw binary file format). 2005_2 and 2005_3 were calculated in the same run (same raw binary file format) and used the spectral assessment file from 2005_1_4. |
 
 ***
 ## 2004
@@ -739,8 +749,8 @@ re-run.
 - **1 to 15 December 2004, `IRGA75` (FP2026.2)**: fog and rime on the open-path analyser and the
   sonic anemometer, at about −2 °C, 97 to 99 % relative humidity and little wind.
   - Nighttime `NEE` was −10 to −20 µmol m-2 s-1, with a positive nighttime sensible heat flux.
-    From 10 December the AGC was 94.
-  - Nighttime `LE` fell to −20 to −50 W m-2, and daytime `LE` turned negative. Nighttime `H` rose
+    From 10 December, the AGC was 94.
+  - Nighttime `LE` fell to −20 to −50 W m-2, and daytime `LE` became negative. Nighttime `H` rose
     to +7 to +24 W m-2. The sonic anemometer is shared, so rime on it affects all three fluxes.
   - The values passed the automatic tests because the error lasted for days. `NEE`, `LE` and `H`
     of these days are removed by hand at Level 3.2.

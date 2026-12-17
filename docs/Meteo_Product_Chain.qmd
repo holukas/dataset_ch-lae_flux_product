@@ -1,13 +1,13 @@
 # Meteo Product Chain
 
-How the thirteen meteo product notebooks
+This page shows how the thirteen meteo product notebooks
 ([`10_METEO/30_PRODUCTS`](notebooks/index.html)) turn screened measurements into the
-finished variables, and which of them depend on each other.
+finished variables. It also shows which notebooks depend on each other.
 
-The numbering is a run order. A notebook reads only products with a lower number, so
-running `01` to `13` and then the merge `99` satisfies every dependency. Five reads change
-an exported value; all others are diagnostic. A diagnostic read changes what a notebook
-concludes, not what it writes.
+The numbering is a run order. A notebook reads only products with a lower number.
+Thus, a run of `01` to `13` and then of the merge `99` satisfies every dependency. Five
+reads change an exported value. All other reads are diagnostic. A diagnostic read changes
+what a notebook concludes, not what it writes.
 
 : The products each notebook reads. {#tbl-meteo-chain-reads}
 
@@ -143,65 +143,65 @@ flowchart LR
 ## Reading the diagram
 
 **Blue products are gap-filled or reference-filled** (`SW_IN`, `TA`, `PPFD_IN`, `RH`,
-`PREC`, `TS`), **green products are not gap-filled** (`PA`, `LW_IN`, `SWC`, `G`, `SW_OUT`,
-`LW_OUT`), and the **orange product is computed** from other products (`VPD`).
+`PREC`, `TS`). **Green products are not gap-filled** (`PA`, `LW_IN`, `SWC`, `G`, `SW_OUT`,
+`LW_OUT`). The **orange product is computed** from other products (`VPD`).
 
 - **Two notebooks do not read the database.** `07` reads two finished product files and
   applies a formula. `10` reads the screened `TS` channels through
   `TS_FF1_SCREENED_30MIN_2004-2025`, which downloads the 34 channels once. `09` reads the
   early half of that download as its evidence for the June 2015 wiring break.
-- **`01` feeds the gap-filling of `02` and `03`.** Its gap-filled `SW_IN_T1_47_1_gfXG` is a
-  driver in both models, so `01` must run first. It is also the diagnostic partner of `06`
-  and `12`, which describe the other channels of the same radiometer.
-- **`02` is read by seven notebooks**, more than any other product. Two of those reads,
-  by `04` and `07`, change a value. Air temperature separates rain from snow in `08`,
+- **The gap-filling of `02` and `03` uses `01`.** Its gap-filled `SW_IN_T1_47_1_gfXG` is a
+  driver in both models, so `01` must run first. `01` is also the diagnostic partner of `06`
+  and `12`. These two products describe the other channels of the same radiometer.
+- **Seven notebooks read `02`**, more than any other product. Two of these reads, by `04`
+  and `07`, change a value. Air temperature separates rain from snow in `08`,
   excludes snowmelt in `09`, and gives the Stefan-Boltzmann reference emission in `06` and
   `13`. Diagnostic reads across January 2016 use the `HOMOGENIZED` column, because the
-  measured one carries the step of that date. `07` reads both columns and computes a `VPD`
+  measured column has the step of that date. `07` reads both columns and computes a `VPD`
   from each.
 - **`08` (`PREC`) reads three reference files, for two purposes.** The Ehrendingen (`OED`)
-  record is daily to September 2014 and 30MIN after; the 30MIN part fills the gaps. The
-  regional ensemble supplies the homogenisation factors. One nearby gauge can show that the
-  tower changed in 2018, but only a dozen of them can show which side of that break is
+  record is daily to September 2014 and 30MIN after. The 30MIN part fills the gaps. The
+  regional ensemble gives the homogenisation factors. One nearby gauge can show that the
+  tower changed in 2018. However, only a dozen gauges can show which side of that break is
   wrong. `09` reads the same ensemble so that its jump detector does not read a gap in the
   tower gauge as a dry spell.
 - **`05` reads the MeteoSwiss pressure as a diagnostic only.** It checks the tower record
   but never writes a value into it. The NABEL hut barometer is also read as a diagnostic
   and is not exported.
 - **Six products have no external reference, and a second channel takes its place.** No
-  weather service measures this plot's soil, and no station near the site measures the
-  radiation this canopy emits and reflects.
+  weather service measures the soil of this plot. No station near the site measures the
+  radiation that this canopy emits and reflects.
 
   | product | checked against |
   |---|---|
   | `09` (`SWC`), `10` (`TS`), `11` (`G`) | the other depths and plates of their own profile |
   | `06` (`LW_IN`) | the Stefan-Boltzmann emission at `02`'s air temperature |
   | `13` (`LW_OUT`) | the same emission, and `06`, the other pyrgeometer of the same instrument |
-  | `12` (`SW_OUT`) | `01`: `SW_OUT / SW_IN` is the surface albedo, and anything that scales both channels of one radiometer cancels in that ratio |
+  | `12` (`SW_OUT`) | `01`: `SW_OUT / SW_IN` is the surface albedo. Any factor that scales both channels of one radiometer cancels in that ratio. |
 
-  These checks catch a whole-record error, such as a wrong file, unit or year, but cannot
+  These checks find a whole-record error, such as a wrong file, unit or year. They cannot
   validate a single measurement.
 
 ## What `99` merges
 
 Notebook `99` joins the value and flag columns of all thirteen products into one
-half-hourly table, `99_METEO_MERGED_2004-2026.09`, and checks the joined index. It holds
-61 columns: 31 data series and 30 flag columns. Its period, and the 2026 months that are
-empty for `08` to `13`, are given under
-[The merged file and FP2026.1](Meteo_Data.md#the-merged-file-and-fp2026.1).
+half-hourly table, `99_METEO_MERGED_2004-2026.09`. It also checks the joined index. The
+table holds 61 columns: 31 data series and 30 flag columns.
+[The merged file and FP2026.1](Meteo_Data.md#the-merged-file-and-fp2026.1) gives its period
+and the 2026 months that are empty for `08` to `13`.
 
-- `TA`, `RH`, `VPD` and `PREC` each contribute two value columns, the measured and the
-  homogenised series, and two flags.
+- `TA`, `RH`, `VPD` and `PREC` each contribute two value columns (the measured and the
+  homogenised series) and two flags.
 - `09` contributes five soil-moisture depths and the homogenised series of four of them.
 - `10` and `11` contribute only their reconciled series: seven soil-temperature depths and
-  the soil heat flux plate mean. The 18 soil-temperature channels and the three plates are
-  one sensor each and remain in their product files.
-- `12` contributes `SW_OUT` with two flags, one naming the instrument and one the
+  the mean of the soil heat flux plates. Each of the 18 soil-temperature channels and the
+  three plates is one sensor. These columns stay in their product files.
+- `12` contributes `SW_OUT` with two flags: one names the instrument and one the
   screening.
 
 Eight of the 31 series are complete over the whole period. For every series that may
-contain `NaN`, the merge records the reason and checks it. The reasons are listed in the
-information file `99_METEO_MERGED_2004-2026.09_INFO.md`, written beside the data.
+contain `NaN`, the merge records the reason and checks it. The information file
+`99_METEO_MERGED_2004-2026.09_INFO.md`, written beside the data, lists the reasons.
 
 The merged file is also the meteo input of the flux processing:
 
@@ -213,4 +213,4 @@ The merged file is also the meteo input of the flux processing:
 
 **Rainfall is summed, not averaged**, unlike the other variables. Each entry in the merge
 registry names its aggregation. A daily mean of 30-minute rainfall (about 0.05 mm) is not an
-interpretable quantity; the daily total is.
+interpretable quantity. The daily total is an interpretable quantity.

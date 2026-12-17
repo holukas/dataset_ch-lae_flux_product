@@ -1,12 +1,12 @@
 # Software
 
-The software used to produce FP2026.1 and FP2026.2 (in progress), by processing step. Versions are
+This page lists the software used to produce FP2026.1 and FP2026.2 (in progress), by processing step. Versions are
 given where the notebooks or the project's lock file record them.
 
 | Step | Software | Version | Use |
 |---|---|---|---|
 | Raw data | [bico](https://github.com/holukas/bico) | to be checked | Conversion of the raw binary eddy covariance files to ASCII. The factor for the wrong calibration gas (0.974 on the CO~2~ concentration, 14 December 2017 to 15 March 2019) is applied in this step. |
-| Level 0 and Level 1 | [EddyPro](https://www.licor.com/products/eddy-covariance/software) (LI-COR), run with [fluxrun](https://github.com/holukas/fluxrun) | EddyPro 7.0.9; fluxrun to be checked | Flux calculation, one run per setup period. Level 0 is a preliminary run; Level 1 is the final run whose FLUXNET output enters the dataset. The EddyPro version is the one recorded in the project file of every Level-1 run. |
+| Level 0 and Level 1 | [EddyPro](https://www.licor.com/products/eddy-covariance/software) (LI-COR), run with [fluxrun](https://github.com/holukas/fluxrun) | EddyPro 7.0.9; fluxrun to be checked | Flux calculation, one run per setup period. Level 0 is a preliminary run. Level 1 is the final run, and its FLUXNET output goes into the dataset. The EddyPro version is the one recorded in the project file of every Level-1 run. |
 | Level 1.1 (FP2026.2 only) | opco | v0.1.0 | Correction of the CO~2~ flux of the open-path LI-7500, trained on the 2016-2017 overlap with the LI-7200. The repository of opco is not public yet. |
 | Merging, post-processing, meteo products, finalize | [diive](https://github.com/holukas/diive) ([documentation](https://diive.readthedocs.io/)) | v0.93.0 | Merging of the Level-1 runs, quality flags, storage term, outlier removal, USTAR filtering, gap-filling (XGBoost and MDS), uncertainty, partitioning (FP2026.2), the meteorological products and the final dataset. |
 | USTAR threshold detection, FP2026.2 | [diive](https://github.com/holukas/diive) | v0.93.0 | ONEFlux moving point method (`UstarThresholdDetection`, `mode='oneflux_mp'`), per analyser, on `NEE` after Level 3.2; see [Level 3.3](L3.3.md). |
@@ -29,7 +29,7 @@ repositories. The latest published release of diive is v0.92.0.
 The notebooks run in Python 3.12 in an environment managed with
 [uv](https://docs.astral.sh/uv/). The project declares three direct dependencies in
 `pyproject.toml`: diive (with its database extra), SciPy and opco. All other packages are
-installed as dependencies of diive. Versions from `uv.lock`, for Windows:
+installed as dependencies of diive. The table gives the versions from `uv.lock`, for Windows:
 
 | Package | Version | Use in this repository |
 |---|---|---|
@@ -51,4 +51,4 @@ The documentation website is built with [Quarto](https://quarto.org/) (quarto-cl
 ## Repository
 
 All notebooks are in the [repository](https://github.com/holukas/dataset_ch-lae_flux_product)
-under `workflow/`, and rendered on this site under [Notebooks](notebooks/index.html).
+under `workflow/`. This site shows them under [Notebooks](notebooks/index.html).

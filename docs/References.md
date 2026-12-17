@@ -7,9 +7,9 @@ nocite: |
 
 # References
 
-The publications and datasets cited on this site. Pages that cite a publication also list it at
-their end. The methods of the EddyPro calculation and of the partitioning are cited by author and
-year on [EddyPro settings](L1_EddyPro_Settings.md) and [Level 4.2](L4.2.md).
+This page lists the publications and datasets cited on this site. Pages that cite a publication
+also list it at their end. [EddyPro settings](L1_EddyPro_Settings.md) and [Level 4.2](L4.2.md) cite
+the methods of the EddyPro calculation and of the partitioning by author and year.
 
 ::: {#refs}
 :::
