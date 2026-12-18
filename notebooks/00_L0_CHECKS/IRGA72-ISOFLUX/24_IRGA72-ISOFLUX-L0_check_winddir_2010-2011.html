@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Wind direction checks L0 fluxes IRGA72-ISOFLUX (2010-2011) – CH-LAE Flux Product</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../favicon.ico" rel="icon">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
+      CH-LAE Flux Product
+      </li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">CH-LAE Flux Product</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start here</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Using the data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../QCF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quality flag (QCF)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Known Issues</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../Dataset_Versions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Versions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Version_FP2026.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FP2026.1 (current)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Current_Processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current processing (not released)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Meteo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../Meteo_Data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_SW_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incoming shortwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_TA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Air temperature at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_PPFD_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Photosynthetic photon flux density at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_RH.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative humidity at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_PA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Air pressure at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_LW_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incoming longwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_VPD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vapour pressure deficit at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_PREC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Precipitation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_SWC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil water content at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_TS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil temperature at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_G.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil heat flux at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_SW_OUT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outgoing shortwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Data_LW_OUT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outgoing longwave radiation at 47 m</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Data_Dashboards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data dashboards</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Flux processing methods</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Raw_Data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raw data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminary flux calculation (L0)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flux calculation (L1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L1_EddyPro_Settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EddyPro settings (L1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../L1.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open-path CO2 flux correction (L1.1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L1.1_Approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Approaches to the correction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../IRGA75_Comparisons.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparisons of the LI-7500 years</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L1.1_Reference_Tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tests against closed-path references</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../FPC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Post-processing chain</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quality flag expansion (L2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L3.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage correction (L3.1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L3.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outlier removal (L3.2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../L3.3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">USTAR filtering (L3.3)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L3.3_Constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Threshold constraints</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L4.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gap-filling (L4.1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../L4.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">NEE partitioning (L4.2)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Site and instruments</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Site_Info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Site information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instrumentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Yearly_Notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Yearly Notes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Background</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Meteo_Product_Chain.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo Product Chain</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../Links.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Links</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../References.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../notebooks/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notebooks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/holukas/dataset_ch-lae_flux_product" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#ℹ-about-this-notebook" id="toc-ℹ-about-this-notebook" class="nav-link active" data-scroll-target="#ℹ-about-this-notebook">ℹ️ About this notebook</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link" data-scroll-target="#settings">⚙️ Settings</a></li>
+  <li><a href="#load-data" id="toc-load-data" class="nav-link" data-scroll-target="#load-data">📂 Load data</a></li>
+  <li><a href="#clock-check" id="toc-clock-check" class="nav-link" data-scroll-target="#clock-check">🕐 Clock check</a>
+  <ul>
+  <li><a href="#table-monthly-wind-speed-correlation-at-each-shift" id="toc-table-monthly-wind-speed-correlation-at-each-shift" class="nav-link" data-scroll-target="#table-monthly-wind-speed-correlation-at-each-shift">📋 Table: Monthly wind-speed correlation at each shift</a></li>
+  <li><a href="#plot-monthly-wind-speed-correlation-at-each-shift" id="toc-plot-monthly-wind-speed-correlation-at-each-shift" class="nav-link" data-scroll-target="#plot-monthly-wind-speed-correlation-at-each-shift">📊 Plot: Monthly wind-speed correlation at each shift</a></li>
+  </ul></li>
+  <li><a href="#wind-direction-offset" id="toc-wind-direction-offset" class="nav-link" data-scroll-target="#wind-direction-offset">🧭 Wind direction offset</a>
+  <ul>
+  <li><a href="#table-paired-wind-direction-difference-by-period" id="toc-table-paired-wind-direction-difference-by-period" class="nav-link" data-scroll-target="#table-paired-wind-direction-difference-by-period">📋 Table: Paired wind-direction difference by period</a></li>
+  <li><a href="#table-paired-wind-direction-difference-by-month" id="toc-table-paired-wind-direction-difference-by-month" class="nav-link" data-scroll-target="#table-paired-wind-direction-difference-by-month">📋 Table: Paired wind-direction difference by month</a></li>
+  <li><a href="#by-wind-sector" id="toc-by-wind-sector" class="nav-link" data-scroll-target="#by-wind-sector">🔎 By wind sector</a>
+  <ul class="collapse">
+  <li><a href="#plot-wind-direction-difference-by-sector-of-the-main-sonic" id="toc-plot-wind-direction-difference-by-sector-of-the-main-sonic" class="nav-link" data-scroll-target="#plot-wind-direction-difference-by-sector-of-the-main-sonic">📊 Plot: Wind-direction difference by sector of the main sonic</a></li>
+  <li><a href="#table-wind-direction-difference-by-sector-of-the-main-sonic" id="toc-table-wind-direction-difference-by-sector-of-the-main-sonic" class="nav-link" data-scroll-target="#table-wind-direction-difference-by-sector-of-the-main-sonic">📋 Table: Wind-direction difference by sector of the main sonic</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#yearly-offsets-with-the-template-method" id="toc-yearly-offsets-with-the-template-method" class="nav-link" data-scroll-target="#yearly-offsets-with-the-template-method">🧭 Yearly offsets with the template method</a>
+  <ul>
+  <li><a href="#table-yearly-wind-direction-offsets-of-the-isoflux-sonic-against-2010" id="toc-table-yearly-wind-direction-offsets-of-the-isoflux-sonic-against-2010" class="nav-link" data-scroll-target="#table-yearly-wind-direction-offsets-of-the-isoflux-sonic-against-2010">📋 Table: Yearly wind-direction offsets of the ISOFLUX sonic against 2010</a></li>
+  </ul></li>
+  <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">✅ Result</a>
+  <ul>
+  <li><a href="#plot-wind-direction-distributions-after-the-offset" id="toc-plot-wind-direction-distributions-after-the-offset" class="nav-link" data-scroll-target="#plot-wind-direction-distributions-after-the-offset">📊 Plot: Wind-direction distributions after the offset</a></li>
+  </ul></li>
+  <li><a href="#end-of-notebook." id="toc-end-of-notebook." class="nav-link" data-scroll-target="#end-of-notebook.">End of notebook.</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/blob/main/notebooks/00_L0_CHECKS/IRGA72-ISOFLUX/24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Wind direction checks L0 fluxes IRGA72-ISOFLUX (2010-2011)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">18 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>notebook version</strong>: <code>1</code> (17 Dec 2026)</p>
+<div class="alert alert-block alert-success">
+<p><strong>✅ Recommendation: north offset of the ISOFLUX Gill R3-50 = 14°</strong></p>
+<p>Set <code>instr_1_north_offset=14</code> in the <code>.metadata</code> of the ISOFLUX Level-1 runs (<code>ISOFLUX_2010_1</code> and <code>ISOFLUX_2011_1</code>). The Level-0 runs used 0°.</p>
+<ul>
+<li><strong>Reference:</strong> the main sonic with its north offset of <strong>209°</strong>, the value used in the <code>IRGA75</code> and <code>IRGA72</code> runs and confirmed by the wind-direction checks of the main system. With 14° the ISOFLUX wind direction matches the main sonic’s.</li>
+<li><strong>Basis:</strong> median of the paired half-hourly difference <code>WD(main) - WD(ISOFLUX)</code> = 13.7° (interquartile range 9.6 to 16.6°, 7,998 half-hours, 16 Sep 2010 to 2 May 2011, both sonics at least 1 m s-1).</li>
+<li><strong>Spread:</strong> the difference depends on the wind sector, from about 7° (north-east) to 17° (west); the mean of the sector medians is 12.5°. The offset is a single rotation, so it cannot remove this.</li>
+<li><strong>Stable in time:</strong> the template method (diive <code>WindDirOffset</code>) finds no change of the orientation between 2010 and 2011 (offset 0° for 2011 against 2010).</li>
+<li><strong>Caveat:</strong> if the main sonic was at 206° (note 5 of the setup table, unresolved), use <strong>11°</strong>.</li>
+<li><strong>Clock:</strong> the ISOFLUX clock was not synchronised with the main system (from 11 min behind to 34 min ahead). This check uses the Level-0 times. The Level-1 runs use time-corrected raw files: notebook <code>26_IRGA72-ISOFLUX-L0_clock_correction_2010-2011</code>.</li>
+</ul>
+<p>Values from the run of 17 Dec 2026. The check at the end of the notebook fails if a rerun gives a different recommendation.</p>
+</div>
+<section id="ℹ-about-this-notebook" class="level2">
+<h2 class="anchored" data-anchor-id="ℹ-about-this-notebook">ℹ️ About this notebook</h2>
+<p>Determines the <strong>orientation of the ISOFLUX Gill R3-50</strong> (the north offset for the Level-1 <code>.metadata</code>) and checks the <strong>ISOFLUX clock</strong>, both against the main system.</p>
+<p>The ISOFLUX R3-50 was “only roughly aligned to north” and its orientation is not documented. The Level-0 runs therefore used a north offset of 0°, so the ISOFLUX wind direction <code>WD</code> is the direction in the sonic’s own frame. The main system’s sonic measured at the same tower at the same time, about 7 m away, with its orientation set to 209°. Its Level-0 record (<code>IRGA75</code>, notebook <code>IRGA75/11</code>) is the reference.</p>
+<p>The main system’s own wind-direction check (<code>IRGA72/04</code>, <code>IRGA75/14</code>) compares the yearly histograms of one sonic against reference years of the same sonic. That method does not apply here: there are two sonics measuring simultaneously. The offset is taken directly from the <strong>paired half-hourly difference</strong> of the two wind directions instead, which needs no assumption about the wind climate.</p>
+<p><strong>Two conditions limit the pairing:</strong></p>
+<ul>
+<li><strong>Clock.</strong> The ISOFLUX times are by the AIU clock. It was found -35 s (13 January 2011), -80 s (15 February), +13 min 02 s (3 May), +12 min 27 s (2 June) and +34 min 15 s (20 July 2011) off the reference time. From May 2011 an ISOFLUX half-hour can therefore pair with the wrong main-system half-hour. The clock is checked first, and the offset is taken from the period before 3 May 2011.</li>
+<li><strong>The reference itself.</strong> The main sonic’s 209° is confirmed from wind-direction histograms across years, but note 5 of the setup table leaves open whether it was 206° from <code>2005_2</code> onward. An error in the reference moves the ISOFLUX offset by the same amount.</li>
+</ul>
+<p>Nothing is exported.</p>
+</section>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">⚙️ Settings</h2>
+<div id="2b2d275e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:17.711595Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:17.710596Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:17.728289Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:17.726278Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The merged Level-0 records. They live in the external (untracked) data folder and are addressed by</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># absolute path, so this notebook does not depend on the working directory.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>_BASE <span class="op">=</span> (<span class="vs">r"&lt;DATA_FOLDER&gt;"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>         <span class="vs">r"</span><span class="dv">\w</span><span class="vs">orkflow</span><span class="ch">\00</span><span class="vs">_L0_CHECKS"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>SOURCEPATH_ISO <span class="op">=</span> _BASE <span class="op">+</span> <span class="vs">r"</span><span class="er">\</span><span class="vs">IRGA72-ISOFLUX</span><span class="ch">\21</span><span class="vs">_OPENLAG_EDDYPRO_FLUXNET_OUTPUT_IRGA72-ISOFLUX_2010-2011</span><span class="dv">.</span><span class="vs">parquet"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>SOURCEPATH_MAIN <span class="op">=</span> _BASE <span class="op">+</span> <span class="vs">r"</span><span class="er">\</span><span class="vs">IRGA75</span><span class="ch">\11</span><span class="vs">_OPENLAG_EDDYPRO_FLUXNET_OUTPUT_IRGA75_2004-2017_2019</span><span class="dv">.</span><span class="vs">parquet"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># North offset used in the ISOFLUX Level-0 runs (.metadata, instr_1_north_offset). Checked below</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># against the value EddyPro wrote into the output.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ISO_NORTH_OFFSET_L0 <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Orientation of the main sonic in the main system's runs (setup table, docs/Yearly_Notes.md).</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>MAIN_NORTH_OFFSET <span class="op">=</span> <span class="fl">209.0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Before this date the AIU clock is documented within 2 minutes of the reference time; on this date</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># it was found 13 minutes ahead.</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>CLOCK_OK_UNTIL <span class="op">=</span> <span class="st">'2011-05-03'</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Wind direction is undefined in calm air. Both sonics must see at least this wind speed (m s-1).</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>WS_MIN <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Shifts tested in the clock check, in half-hours. A positive shift means the ISOFLUX clock is ahead.</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>SHIFTS <span class="op">=</span> [<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Width of the wind sectors in the sector analysis (degrees).</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>SECTOR_WIDTH <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommendation shown at the top of the notebook. Verified against the results in the last section.</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>RECOMMENDED_NORTH_OFFSET <span class="op">=</span> <span class="dv">14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="16132594" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:17.731292Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:17.731292Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:18.367226Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:18.366238Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib.metadata</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Start time is kept so the last cell can report the total runtime of the notebook.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>NOTEBOOK_START <span class="op">=</span> datetime.now()</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Last run: </span><span class="sc">{</span>NOTEBOOK_START<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"diive version: v</span><span class="sc">{</span>importlib<span class="sc">.</span>metadata<span class="sc">.</span>version(<span class="st">'diive'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> diive.core.io.files <span class="im">import</span> load_parquet</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wrap180(a):</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Wrap angles in degrees to the range -180 to +180."""</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (a <span class="op">+</span> <span class="dv">180</span>) <span class="op">%</span> <span class="dv">360</span> <span class="op">-</span> <span class="dv">180</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> circmean(a):</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Circular mean of angles in degrees, in the range -180 to +180."""</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.degrees(np.angle(np.mean(np.exp(<span class="ot">1j</span> <span class="op">*</span> np.radians(a))))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Last run: 2026-12-17 12:28:17
+diive version: v0.93.0</code></pre>
+</div>
+</div>
+</section>
+<section id="load-data" class="level2">
+<h2 class="anchored" data-anchor-id="load-data">📂 Load data</h2>
+<div id="d60aa051" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:18.368231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:18.368231Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.211955Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.211451Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>iso <span class="op">=</span> load_parquet(filepath<span class="op">=</span>SOURCEPATH_ISO)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> load_parquet(filepath<span class="op">=</span>SOURCEPATH_MAIN)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> main.loc[iso.index[<span class="dv">0</span>] <span class="op">-</span> pd.Timedelta(<span class="st">'2h'</span>):iso.index[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> pd.Timedelta(<span class="st">'2h'</span>)]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The north offset EddyPro wrote into the ISOFLUX output must be the one the analysis assumes.</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>_written <span class="op">=</span> iso[<span class="st">'BADM_SA_OFFSET_NORTH'</span>].dropna().unique()</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(_written) <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> _written[<span class="dv">0</span>] <span class="op">==</span> ISO_NORTH_OFFSET_L0, <span class="op">\</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"ISOFLUX north offset in the output is </span><span class="sc">{</span>_written<span class="sc">}</span><span class="ss">, expected </span><span class="sc">{</span>ISO_NORTH_OFFSET_L0<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"ISOFLUX north offset in the Level-0 output: </span><span class="sc">{</span>_written[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">°"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Main sonic north offset in the IRGA75 output: </span><span class="sc">{</span>main[<span class="st">'BADM_SA_OFFSET_NORTH'</span>]<span class="sc">.</span>dropna()<span class="sc">.</span>unique()<span class="sc">}</span><span class="ss">°"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">  <span style="color: #008080; text-decoration-color: #008080">&gt;</span> Loaded .parquet file 
+<data_folder>\workflow\00_L0_CHECKS\IRGA
+72-ISOFLUX\21_OPENLAG_EDDYPRO_FLUXNET_OUTPUT_IRGA72-ISOFLUX_2010-2011.parquet (0.085 seconds).
+</data_folder></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">  <span style="color: #008080; text-decoration-color: #008080">&gt;</span> Loaded .parquet file 
+<data_folder>\workflow\00_L0_CHECKS\IRGA
+75\11_OPENLAG_EDDYPRO_FLUXNET_OUTPUT_IRGA75_2004-2017_2019.parquet (0.400 seconds).
+</data_folder></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ISOFLUX north offset in the Level-0 output: 0.0°
+Main sonic north offset in the IRGA75 output: [209.]°</code></pre>
+</div>
+</div>
+</section>
+<section id="clock-check" class="level2">
+<h2 class="anchored" data-anchor-id="clock-check">🕐 Clock check</h2>
+<p>The ISOFLUX record is moved by whole half-hours against the main record, and for each month the correlation of the half-hourly wind speed of the two sonics is computed. The shift with the highest correlation is the clock offset at half-hour resolution. A clock offset smaller than a half-hour shows as a correlation at a shift of one half-hour that rises towards the value at no shift. Fitting a parabola through the three highest correlations gives a rough estimate in minutes; it is a guide only, and the exact offset can be determined from the 20 Hz raw data.</p>
+<div id="78b9cc16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.213959Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.213959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.274986Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.274986Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> paired(shift_halfhours: <span class="bu">int</span>) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pair the ISOFLUX and main records, with the ISOFLUX index moved back by the given shift."""</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    _iso <span class="op">=</span> iso[[<span class="st">'WD'</span>, <span class="st">'WS'</span>]].copy()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    _iso.index <span class="op">=</span> _iso.index <span class="op">-</span> pd.Timedelta(minutes<span class="op">=</span><span class="dv">30</span> <span class="op">*</span> shift_halfhours)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    _p <span class="op">=</span> _iso.join(main[[<span class="st">'WD'</span>, <span class="st">'WS'</span>]], lsuffix<span class="op">=</span><span class="st">'_ISO'</span>, rsuffix<span class="op">=</span><span class="st">'_MAIN'</span>, how<span class="op">=</span><span class="st">'inner'</span>).dropna()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> _p[(_p[<span class="st">'WS_ISO'</span>] <span class="op">&gt;=</span> WS_MIN) <span class="op">&amp;</span> (_p[<span class="st">'WS_MAIN'</span>] <span class="op">&gt;=</span> WS_MIN)]</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>_corr <span class="op">=</span> {}</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _k <span class="kw">in</span> SHIFTS:</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    _p <span class="op">=</span> paired(_k)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    _corr[_k] <span class="op">=</span> _p.groupby(_p.index.to_period(<span class="st">'M'</span>)).<span class="bu">apply</span>(<span class="kw">lambda</span> g: g[<span class="st">'WS_ISO'</span>].corr(g[<span class="st">'WS_MAIN'</span>]))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>clock <span class="op">=</span> pd.DataFrame(_corr)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>clock.columns <span class="op">=</span> [<span class="ss">f"r at shift </span><span class="sc">{</span>k<span class="sc">:+d}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> SHIFTS]</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>clock[<span class="st">'best shift (half-hours)'</span>] <span class="op">=</span> [SHIFTS[i] <span class="cf">for</span> i <span class="kw">in</span> np.argmax(clock[[<span class="ss">f"r at shift </span><span class="sc">{</span>k<span class="sc">:+d}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> SHIFTS]].values, axis<span class="op">=</span><span class="dv">1</span>)]</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> _parabola_peak(row):</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Position of the peak of a parabola through the best shift and its two neighbours, in minutes."""</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    _r <span class="op">=</span> [row[<span class="ss">f"r at shift </span><span class="sc">{</span>k<span class="sc">:+d}</span><span class="ss">"</span>] <span class="cf">for</span> k <span class="kw">in</span> SHIFTS]</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    _i <span class="op">=</span> <span class="bu">int</span>(np.argmax(_r))</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> _i <span class="op">==</span> <span class="dv">0</span> <span class="kw">or</span> _i <span class="op">==</span> <span class="bu">len</span>(SHIFTS) <span class="op">-</span> <span class="dv">1</span>:</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.nan</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    _y0, _y1, _y2 <span class="op">=</span> _r[_i <span class="op">-</span> <span class="dv">1</span>], _r[_i], _r[_i <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    _den <span class="op">=</span> _y0 <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> _y1 <span class="op">+</span> _y2</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    _frac <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (_y0 <span class="op">-</span> _y2) <span class="op">/</span> _den <span class="cf">if</span> _den <span class="op">!=</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">30</span> <span class="op">*</span> (SHIFTS[_i] <span class="op">+</span> _frac)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>clock[<span class="st">'estimated offset (min)'</span>] <span class="op">=</span> clock.<span class="bu">apply</span>(_parabola_peak, axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>(<span class="dv">0</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>clock.index <span class="op">=</span> clock.index.astype(<span class="bu">str</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="table-monthly-wind-speed-correlation-at-each-shift" class="level3">
+<h3 class="anchored" data-anchor-id="table-monthly-wind-speed-correlation-at-each-shift">📋 Table: Monthly wind-speed correlation at each shift</h3>
+<div id="73f3ea1d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.276996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.276996Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.289342Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.289342Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>display(clock.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">r at shift -2</th>
+<th data-quarto-table-cell-role="th">r at shift -1</th>
+<th data-quarto-table-cell-role="th">r at shift +0</th>
+<th data-quarto-table-cell-role="th">r at shift +1</th>
+<th data-quarto-table-cell-role="th">r at shift +2</th>
+<th data-quarto-table-cell-role="th">best shift (half-hours)</th>
+<th data-quarto-table-cell-role="th">estimated offset (min)</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">TIMESTAMP_MIDDLE</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2010-09</th>
+<td>0.715</td>
+<td>0.840</td>
+<td>0.985</td>
+<td>0.823</td>
+<td>0.714</td>
+<td>0</td>
+<td>-1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2010-10</th>
+<td>0.815</td>
+<td>0.898</td>
+<td>0.985</td>
+<td>0.872</td>
+<td>0.791</td>
+<td>0</td>
+<td>-2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2010-11</th>
+<td>0.851</td>
+<td>0.909</td>
+<td>0.987</td>
+<td>0.921</td>
+<td>0.857</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2010-12</th>
+<td>0.840</td>
+<td>0.911</td>
+<td>0.989</td>
+<td>0.901</td>
+<td>0.831</td>
+<td>0</td>
+<td>-1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-01</th>
+<td>0.865</td>
+<td>0.933</td>
+<td>0.982</td>
+<td>0.897</td>
+<td>0.847</td>
+<td>0</td>
+<td>-4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-02</th>
+<td>0.774</td>
+<td>0.887</td>
+<td>0.958</td>
+<td>0.808</td>
+<td>0.730</td>
+<td>0</td>
+<td>-5.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-03</th>
+<td>0.654</td>
+<td>0.798</td>
+<td>0.940</td>
+<td>0.854</td>
+<td>0.709</td>
+<td>0</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-04</th>
+<td>0.693</td>
+<td>0.800</td>
+<td>0.935</td>
+<td>0.938</td>
+<td>0.808</td>
+<td>1</td>
+<td>16.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-05</th>
+<td>0.674</td>
+<td>0.769</td>
+<td>0.931</td>
+<td>0.928</td>
+<td>0.772</td>
+<td>0</td>
+<td>14.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-06</th>
+<td>0.631</td>
+<td>0.746</td>
+<td>0.906</td>
+<td>0.916</td>
+<td>0.740</td>
+<td>1</td>
+<td>17.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-07</th>
+<td>0.510</td>
+<td>0.631</td>
+<td>0.781</td>
+<td>0.973</td>
+<td>0.821</td>
+<td>1</td>
+<td>32.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="plot-monthly-wind-speed-correlation-at-each-shift" class="level3">
+<h3 class="anchored" data-anchor-id="plot-monthly-wind-speed-correlation-at-each-shift">📊 Plot: Monthly wind-speed correlation at each shift</h3>
+<div id="5cb98e5c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.291850Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.291850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.491016Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.491016Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">72</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _k <span class="kw">in</span> SHIFTS:</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ax.plot(clock.index, clock[<span class="ss">f"r at shift </span><span class="sc">{</span>_k<span class="sc">:+d}</span><span class="ss">"</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="ss">f"shift </span><span class="sc">{</span>_k<span class="sc">:+d}</span><span class="ss"> half-hours"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax.axvline(pd.Period(CLOCK_OK_UNTIL, <span class="st">'M'</span>).strftime(<span class="st">'%Y-%m'</span>), color<span class="op">=</span><span class="st">'grey'</span>, ls<span class="op">=</span><span class="st">'--'</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>           label<span class="op">=</span><span class="ss">f'clock found 13 min ahead (</span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss">)'</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"correlation of half-hourly wind speed (r)"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"ISOFLUX against main sonic: wind-speed correlation by month and time shift"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'lower left'</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-7-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="wind-direction-offset" class="level2">
+<h2 class="anchored" data-anchor-id="wind-direction-offset">🧭 Wind direction offset</h2>
+<p>The difference <code>WD(main) - WD(ISOFLUX)</code> is computed for every half-hour in which both sonics see at least <code>WS_MIN</code>, and wrapped to -180 to +180°. Its median is the angle that has to be added to the ISOFLUX wind direction, which is the north offset for the ISOFLUX Level-1 runs (Level 0 used 0°). The offset is taken from the half-hours before <code>CLOCK_OK_UNTIL</code>, when both clocks agree to within 2 minutes.</p>
+<div id="151d7504" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.493065Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.493065Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.505102Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.505102Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pair <span class="op">=</span> paired(<span class="dv">0</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>pair[<span class="st">'DIFF'</span>] <span class="op">=</span> wrap180(pair[<span class="st">'WD_MAIN'</span>] <span class="op">-</span> pair[<span class="st">'WD_ISO'</span>])</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ref <span class="op">=</span> pair[pair.index <span class="op">&lt;</span> CLOCK_OK_UNTIL]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stats(d: pd.Series) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'n'</span>: <span class="bu">len</span>(d), <span class="st">'median (°)'</span>: <span class="bu">round</span>(d.median(), <span class="dv">1</span>), <span class="st">'circular mean (°)'</span>: <span class="bu">round</span>(circmean(d), <span class="dv">1</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">'P25 (°)'</span>: <span class="bu">round</span>(d.quantile(<span class="fl">0.25</span>), <span class="dv">1</span>), <span class="st">'P75 (°)'</span>: <span class="bu">round</span>(d.quantile(<span class="fl">0.75</span>), <span class="dv">1</span>),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">'P5 (°)'</span>: <span class="bu">round</span>(d.quantile(<span class="fl">0.05</span>), <span class="dv">1</span>), <span class="st">'P95 (°)'</span>: <span class="bu">round</span>(d.quantile(<span class="fl">0.95</span>), <span class="dv">1</span>)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="table-paired-wind-direction-difference-by-period" class="level3">
+<h3 class="anchored" data-anchor-id="table-paired-wind-direction-difference-by-period">📋 Table: Paired wind-direction difference by period</h3>
+<div id="275ad440" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.507477Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.507477Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.529043Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.528498Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>_periods <span class="op">=</span> {<span class="ss">f'before </span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss"> (used)'</span>: ref[<span class="st">'DIFF'</span>],</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f'from </span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss">'</span>: pair.loc[pair.index <span class="op">&gt;=</span> CLOCK_OK_UNTIL, <span class="st">'DIFF'</span>],</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">'whole record'</span>: pair[<span class="st">'DIFF'</span>]}</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame({k: stats(v) <span class="cf">for</span> k, v <span class="kw">in</span> _periods.items()}).T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">median (°)</th>
+<th data-quarto-table-cell-role="th">circular mean (°)</th>
+<th data-quarto-table-cell-role="th">P25 (°)</th>
+<th data-quarto-table-cell-role="th">P75 (°)</th>
+<th data-quarto-table-cell-role="th">P5 (°)</th>
+<th data-quarto-table-cell-role="th">P95 (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">before 2011-05-03 (used)</th>
+<td>7998.0</td>
+<td>13.7</td>
+<td>13.1</td>
+<td>9.6</td>
+<td>16.6</td>
+<td>2.9</td>
+<td>21.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">from 2011-05-03</th>
+<td>2748.0</td>
+<td>13.0</td>
+<td>13.0</td>
+<td>7.5</td>
+<td>18.7</td>
+<td>-8.3</td>
+<td>33.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">whole record</th>
+<td>10746.0</td>
+<td>13.6</td>
+<td>13.1</td>
+<td>9.3</td>
+<td>16.9</td>
+<td>0.3</td>
+<td>24.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="table-paired-wind-direction-difference-by-month" class="level3">
+<h3 class="anchored" data-anchor-id="table-paired-wind-direction-difference-by-month">📋 Table: Paired wind-direction difference by month</h3>
+<div id="f7828364" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.531044Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.531044Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.568932Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.568932Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>_monthly <span class="op">=</span> pd.DataFrame({<span class="bu">str</span>(m): stats(g[<span class="st">'DIFF'</span>]) <span class="cf">for</span> m, g <span class="kw">in</span> pair.groupby(pair.index.to_period(<span class="st">'M'</span>))}).T</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>display(_monthly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">median (°)</th>
+<th data-quarto-table-cell-role="th">circular mean (°)</th>
+<th data-quarto-table-cell-role="th">P25 (°)</th>
+<th data-quarto-table-cell-role="th">P75 (°)</th>
+<th data-quarto-table-cell-role="th">P5 (°)</th>
+<th data-quarto-table-cell-role="th">P95 (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2010-09</th>
+<td>513.0</td>
+<td>14.3</td>
+<td>13.9</td>
+<td>12.1</td>
+<td>16.1</td>
+<td>7.4</td>
+<td>18.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2010-10</th>
+<td>1023.0</td>
+<td>11.4</td>
+<td>11.7</td>
+<td>8.8</td>
+<td>14.8</td>
+<td>5.5</td>
+<td>18.6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2010-11</th>
+<td>1147.0</td>
+<td>14.9</td>
+<td>14.0</td>
+<td>11.8</td>
+<td>16.9</td>
+<td>6.0</td>
+<td>20.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2010-12</th>
+<td>1045.0</td>
+<td>15.7</td>
+<td>14.5</td>
+<td>12.5</td>
+<td>17.4</td>
+<td>5.2</td>
+<td>20.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-01</th>
+<td>1069.0</td>
+<td>14.3</td>
+<td>13.4</td>
+<td>10.0</td>
+<td>16.9</td>
+<td>3.8</td>
+<td>21.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-02</th>
+<td>893.0</td>
+<td>14.0</td>
+<td>13.6</td>
+<td>10.7</td>
+<td>16.8</td>
+<td>3.9</td>
+<td>23.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-03</th>
+<td>1109.0</td>
+<td>12.1</td>
+<td>11.9</td>
+<td>7.6</td>
+<td>16.0</td>
+<td>-0.0</td>
+<td>23.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-04</th>
+<td>1129.0</td>
+<td>11.4</td>
+<td>12.0</td>
+<td>7.2</td>
+<td>16.5</td>
+<td>-2.3</td>
+<td>27.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-05</th>
+<td>1117.0</td>
+<td>11.9</td>
+<td>11.7</td>
+<td>6.8</td>
+<td>17.4</td>
+<td>-7.5</td>
+<td>29.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2011-06</th>
+<td>1024.0</td>
+<td>13.8</td>
+<td>13.4</td>
+<td>8.9</td>
+<td>18.4</td>
+<td>-4.2</td>
+<td>30.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2011-07</th>
+<td>677.0</td>
+<td>14.1</td>
+<td>14.4</td>
+<td>6.6</td>
+<td>22.4</td>
+<td>-15.1</td>
+<td>45.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="by-wind-sector" class="level3">
+<h3 class="anchored" data-anchor-id="by-wind-sector">🔎 By wind sector</h3>
+<p>A constant offset should not depend on where the wind comes from. Flow distortion by the tower, the boom or the other system bends the flow differently from different directions, so the sector medians scatter around the overall offset; a systematic trend across the sectors would mean the two sonics do not differ by a rotation alone.</p>
+<section id="plot-wind-direction-difference-by-sector-of-the-main-sonic" class="level4">
+<h4 class="anchored" data-anchor-id="plot-wind-direction-difference-by-sector-of-the-main-sonic">📊 Plot: Wind-direction difference by sector of the main sonic</h4>
+<div id="65af7a8a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.571937Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.571937Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.840557Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.840557Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>_sector <span class="op">=</span> (ref[<span class="st">'WD_MAIN'</span>] <span class="op">//</span> SECTOR_WIDTH) <span class="op">*</span> SECTOR_WIDTH <span class="op">+</span> SECTOR_WIDTH <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>_bysector <span class="op">=</span> ref.groupby(_sector)[<span class="st">'DIFF'</span>].agg(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    median<span class="op">=</span><span class="st">'median'</span>, p25<span class="op">=</span><span class="kw">lambda</span> x: x.quantile(<span class="fl">0.25</span>), p75<span class="op">=</span><span class="kw">lambda</span> x: x.quantile(<span class="fl">0.75</span>), n<span class="op">=</span><span class="st">'size'</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>fig, (ax, ax2) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">9</span>), dpi<span class="op">=</span><span class="dv">72</span>, sharex<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                              gridspec_kw<span class="op">=</span>{<span class="st">'height_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>]})</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax.fill_between(_bysector.index, _bysector[<span class="st">'p25'</span>], _bysector[<span class="st">'p75'</span>], color<span class="op">=</span><span class="st">'#5f87ae'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                label<span class="op">=</span><span class="st">'P25-P75'</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ax.plot(_bysector.index, _bysector[<span class="st">'median'</span>], marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span><span class="st">'#5f87ae'</span>, label<span class="op">=</span><span class="st">'sector median'</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(ref[<span class="st">'DIFF'</span>].median(), color<span class="op">=</span><span class="st">'#e64a19'</span>, label<span class="op">=</span><span class="ss">f"overall median </span><span class="sc">{</span>ref[<span class="st">'DIFF'</span>]<span class="sc">.</span>median()<span class="sc">:.1f}</span><span class="ss">°"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"WD(main) - WD(ISOFLUX) (°)"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="ss">f"Wind-direction difference by sector, before </span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss">, WS &gt;= </span><span class="sc">{</span>WS_MIN<span class="sc">}</span><span class="ss"> m s-1"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>ax2.bar(_bysector.index, _bysector[<span class="st">'n'</span>], width<span class="op">=</span>SECTOR_WIDTH <span class="op">*</span> <span class="fl">0.8</span>, color<span class="op">=</span><span class="st">'grey'</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">"half-hours"</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"wind direction of the main sonic (°)"</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>ax2.set_xticks(<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">361</span>, <span class="dv">30</span>))</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-11-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="table-wind-direction-difference-by-sector-of-the-main-sonic" class="level4">
+<h4 class="anchored" data-anchor-id="table-wind-direction-difference-by-sector-of-the-main-sonic">📋 Table: Wind-direction difference by sector of the main sonic</h4>
+<div id="fb7a0ed3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.842555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.842555Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:19.860067Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:19.860067Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>display(_bysector.<span class="bu">round</span>(<span class="dv">1</span>).T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">WD_MAIN</th>
+<th data-quarto-table-cell-role="th">5.0</th>
+<th data-quarto-table-cell-role="th">15.0</th>
+<th data-quarto-table-cell-role="th">25.0</th>
+<th data-quarto-table-cell-role="th">35.0</th>
+<th data-quarto-table-cell-role="th">45.0</th>
+<th data-quarto-table-cell-role="th">55.0</th>
+<th data-quarto-table-cell-role="th">65.0</th>
+<th data-quarto-table-cell-role="th">75.0</th>
+<th data-quarto-table-cell-role="th">85.0</th>
+<th data-quarto-table-cell-role="th">95.0</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">265.0</th>
+<th data-quarto-table-cell-role="th">275.0</th>
+<th data-quarto-table-cell-role="th">285.0</th>
+<th data-quarto-table-cell-role="th">295.0</th>
+<th data-quarto-table-cell-role="th">305.0</th>
+<th data-quarto-table-cell-role="th">315.0</th>
+<th data-quarto-table-cell-role="th">325.0</th>
+<th data-quarto-table-cell-role="th">335.0</th>
+<th data-quarto-table-cell-role="th">345.0</th>
+<th data-quarto-table-cell-role="th">355.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">median</th>
+<td>6.3</td>
+<td>6.0</td>
+<td>7.1</td>
+<td>7.8</td>
+<td>9.3</td>
+<td>10.3</td>
+<td>10.6</td>
+<td>10.5</td>
+<td>9.4</td>
+<td>8.8</td>
+<td>...</td>
+<td>15.4</td>
+<td>14.3</td>
+<td>13.9</td>
+<td>12.8</td>
+<td>12.6</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>10.9</td>
+<td>12.0</td>
+<td>8.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">p25</th>
+<td>5.6</td>
+<td>2.7</td>
+<td>3.9</td>
+<td>5.5</td>
+<td>7.9</td>
+<td>8.4</td>
+<td>8.0</td>
+<td>7.3</td>
+<td>7.2</td>
+<td>6.1</td>
+<td>...</td>
+<td>13.8</td>
+<td>12.8</td>
+<td>11.7</td>
+<td>10.0</td>
+<td>11.0</td>
+<td>10.8</td>
+<td>10.2</td>
+<td>5.3</td>
+<td>9.7</td>
+<td>5.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">p75</th>
+<td>10.8</td>
+<td>9.1</td>
+<td>11.4</td>
+<td>9.6</td>
+<td>10.2</td>
+<td>12.1</td>
+<td>12.3</td>
+<td>13.0</td>
+<td>11.7</td>
+<td>11.6</td>
+<td>...</td>
+<td>17.0</td>
+<td>15.8</td>
+<td>16.2</td>
+<td>16.0</td>
+<td>14.2</td>
+<td>13.6</td>
+<td>13.6</td>
+<td>14.6</td>
+<td>14.7</td>
+<td>11.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">n</th>
+<td>20.0</td>
+<td>29.0</td>
+<td>43.0</td>
+<td>104.0</td>
+<td>351.0</td>
+<td>260.0</td>
+<td>258.0</td>
+<td>305.0</td>
+<td>519.0</td>
+<td>374.0</td>
+<td>...</td>
+<td>1148.0</td>
+<td>836.0</td>
+<td>200.0</td>
+<td>59.0</td>
+<td>39.0</td>
+<td>38.0</td>
+<td>17.0</td>
+<td>28.0</td>
+<td>23.0</td>
+<td>22.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>4 rows × 36 columns</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="yearly-offsets-with-the-template-method" class="level2">
+<h2 class="anchored" data-anchor-id="yearly-offsets-with-the-template-method">🧭 Yearly offsets with the template method</h2>
+<p>The same cell as in <code>IRGA72/04_IRGA72-L0_check_winddir_2016-2026.09</code> (diive <code>WindDirOffset</code>), applied to the ISOFLUX wind direction alone, with 2010 as the reference year. It compares the wind-direction histogram of each year with that of the reference year, so it shows whether the R3-50 orientation changed between 2010 and 2011. It cannot give the orientation itself, because the ISOFLUX record has no year with a known orientation; that comes from the paired comparison above. The template’s comments on <code>LASTYEAR</code> and <code>REFYEARS</code> refer to the main system’s record.</p>
+<section id="table-yearly-wind-direction-offsets-of-the-isoflux-sonic-against-2010" class="level3">
+<h3 class="anchored" data-anchor-id="table-yearly-wind-direction-offsets-of-the-isoflux-sonic-against-2010">📋 Table: Yearly wind-direction offsets of the ISOFLUX sonic against 2010</h3>
+<div id="07ce44d9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:19.862546Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:19.862546Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:21.755627Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:21.755627Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> diive.corrections <span class="im">import</span> WindDirOffset</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>col <span class="op">=</span> <span class="st">'WD'</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>wd <span class="op">=</span> iso[col].copy()</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Last year in the analysis. A run can reach a few half-hours into the next January, which would</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># then enter as a year of its own with almost no records. 2026 covers January to September only.</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>LASTYEAR <span class="op">=</span> <span class="dv">2011</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The reference year the yearly offsets are measured against is deliberately left at 2024, the year</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co"># it was when this was last run: moving it would change every year's offset and make the results</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># incomparable with the previous run, rather than adding a year to them.</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>REFYEARS <span class="op">=</span> [<span class="dv">2010</span>]</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare input data</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>wd <span class="op">=</span> wd.loc[wd.index.year <span class="op">&lt;=</span> LASTYEAR]</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>wd <span class="op">=</span> wd.dropna()</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>wds <span class="op">=</span> WindDirOffset(winddir<span class="op">=</span>wd, offset_start<span class="op">=-</span><span class="dv">50</span>, offset_end<span class="op">=</span><span class="dv">50</span>, hist_ref_years<span class="op">=</span>REFYEARS, hist_n_bins<span class="op">=</span><span class="dv">360</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>yearlyoffsets_df <span class="op">=</span> wds.get_yearly_offsets()</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(yearlyoffsets_df)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wd)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="co"># HeatmapDateTime(series=wd).show()</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="co"># s_corrected = wds.get_corrected_wind_directions()</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="co"># print(s_corrected)</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="co"># HeatmapDateTime(series=s_corrected).show()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     YEAR  OFFSET
+0  2010.0     0.0
+1  2011.0     0.0
+TIMESTAMP_MIDDLE
+2010-09-16 17:15:00    255.338
+2010-09-16 17:45:00    261.071
+2010-09-16 18:15:00    266.268
+2010-09-16 18:45:00    268.927
+2010-09-16 19:15:00    280.995
+                        ...   
+2011-07-20 09:45:00    240.642
+2011-07-20 10:15:00    245.252
+2011-07-20 10:45:00    247.601
+2011-07-20 11:15:00    252.585
+2011-07-20 11:45:00    251.630
+Name: WD, Length: 14580, dtype: float64</code></pre>
+</div>
+</div>
+<div id="b4cf4077" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:21.757831Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:21.757831Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:21.763140Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:21.763140Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>yearlyoffsets_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">YEAR</th>
+<th data-quarto-table-cell-role="th">OFFSET</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2010.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2011.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">✅ Result</h2>
+<div id="867dd6c1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:21.765175Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:21.765175Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:21.773234Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:21.772230Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>ISO_NORTH_OFFSET <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(ref[<span class="st">'DIFF'</span>].median()))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Median difference WD(main) - WD(ISOFLUX), before </span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>ref[<span class="st">'DIFF'</span>]<span class="sc">.</span>median()<span class="sc">:.1f}</span><span class="ss">° "</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(n = </span><span class="sc">{</span><span class="bu">len</span>(ref)<span class="sc">:,}</span><span class="ss">, IQR </span><span class="sc">{</span>ref[<span class="st">'DIFF'</span>]<span class="sc">.</span>quantile(<span class="fl">0.25</span>)<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>ref[<span class="st">'DIFF'</span>]<span class="sc">.</span>quantile(<span class="fl">0.75</span>)<span class="sc">:.1f}</span><span class="ss">°)"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># The overall median is dominated by the prevailing westerly and easterly sectors. The mean of the</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># sector medians (sectors with at least SECTOR_MIN_N half-hours) weights every direction equally and</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co"># shows how much the choice of weighting matters.</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>SECTOR_MIN_N <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>_balanced <span class="op">=</span> _bysector.loc[_bysector[<span class="st">'n'</span>] <span class="op">&gt;=</span> SECTOR_MIN_N, <span class="st">'median'</span>]</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean of the sector medians (</span><span class="sc">{</span><span class="bu">len</span>(_balanced)<span class="sc">}</span><span class="ss"> sectors with n &gt;= </span><span class="sc">{</span>SECTOR_MIN_N<span class="sc">}</span><span class="ss">): </span><span class="sc">{</span>_balanced<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">° "</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(range </span><span class="sc">{</span>_balanced<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>_balanced<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">°)"</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"North offset for the ISOFLUX Level-1 runs (instr_1_north_offset): </span><span class="sc">{</span>ISO_NORTH_OFFSET<span class="sc">}</span><span class="ss">°"</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"This is relative to the main sonic at </span><span class="sc">{</span>MAIN_NORTH_OFFSET<span class="sc">:.0f}</span><span class="ss">°; if that is 206° (note 5), "</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"subtract 3°."</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="co"># The recommendation at the top of the notebook must match what this run found.</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> ISO_NORTH_OFFSET <span class="op">==</span> RECOMMENDED_NORTH_OFFSET, <span class="op">\</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"this run gives </span><span class="sc">{</span>ISO_NORTH_OFFSET<span class="sc">}</span><span class="ss">°, the recommendation says </span><span class="sc">{</span>RECOMMENDED_NORTH_OFFSET<span class="sc">}</span><span class="ss">°: update it"</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (yearlyoffsets_df[<span class="st">'OFFSET'</span>] <span class="op">==</span> <span class="dv">0</span>).<span class="bu">all</span>(), <span class="op">\</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"the template method finds an orientation change between the years: update the recommendation"</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Recommendation at the top of the notebook (</span><span class="sc">{</span>RECOMMENDED_NORTH_OFFSET<span class="sc">}</span><span class="ss">°) confirmed."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Median difference WD(main) - WD(ISOFLUX), before 2011-05-03: 13.7° (n = 7,998, IQR 9.6 to 16.6°)
+Mean of the sector medians (27 sectors with n &gt;= 50): 12.5° (range 7.3 to 17.4°)
+North offset for the ISOFLUX Level-1 runs (instr_1_north_offset): 14°
+This is relative to the main sonic at 209°; if that is 206° (note 5), subtract 3°.
+
+Recommendation at the top of the notebook (14°) confirmed.</code></pre>
+</div>
+</div>
+<section id="plot-wind-direction-distributions-after-the-offset" class="level3">
+<h3 class="anchored" data-anchor-id="plot-wind-direction-distributions-after-the-offset">📊 Plot: Wind-direction distributions after the offset</h3>
+<div id="abc2a65a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:21.774265Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:21.774265Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:21.892787Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:21.892787Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>_bins <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">361</span>, <span class="dv">5</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), dpi<span class="op">=</span><span class="dv">72</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>ax.hist(ref[<span class="st">'WD_MAIN'</span>], bins<span class="op">=</span>_bins, histtype<span class="op">=</span><span class="st">'step'</span>, lw<span class="op">=</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">'black'</span>, label<span class="op">=</span><span class="st">'main sonic'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>ax.hist(ref[<span class="st">'WD_ISO'</span>], bins<span class="op">=</span>_bins, histtype<span class="op">=</span><span class="st">'step'</span>, lw<span class="op">=</span><span class="fl">1.5</span>, color<span class="op">=</span><span class="st">'grey'</span>, ls<span class="op">=</span><span class="st">'--'</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'ISOFLUX, Level 0 (north offset </span><span class="sc">{</span>ISO_NORTH_OFFSET_L0<span class="sc">:.0f}</span><span class="ss">°)'</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>ax.hist((ref[<span class="st">'WD_ISO'</span>] <span class="op">+</span> ISO_NORTH_OFFSET) <span class="op">%</span> <span class="dv">360</span>, bins<span class="op">=</span>_bins, histtype<span class="op">=</span><span class="st">'step'</span>, lw<span class="op">=</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">'#e64a19'</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f'ISOFLUX + </span><span class="sc">{</span>ISO_NORTH_OFFSET<span class="sc">}</span><span class="ss">°'</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"wind direction (°)"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"half-hours"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">361</span>, <span class="dv">30</span>))</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="ss">f"Wind direction of paired half-hours, before </span><span class="sc">{</span>CLOCK_OK_UNTIL<span class="sc">}</span><span class="ss">, WS &gt;= </span><span class="sc">{</span>WS_MIN<span class="sc">}</span><span class="ss"> m s-1"</span>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-16-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="end-of-notebook." class="level1">
+<h1>End of notebook.</h1>
+<div id="c7831221" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-17T11:28:21.894796Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-17T11:28:21.894796Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-17T11:28:21.898820Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-17T11:28:21.898820Z&quot;}}" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>NOTEBOOK_END <span class="op">=</span> datetime.now()</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>_h, _rem <span class="op">=</span> <span class="bu">divmod</span>(<span class="bu">int</span>((NOTEBOOK_END <span class="op">-</span> NOTEBOOK_START).total_seconds()), <span class="dv">3600</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>_m, _s <span class="op">=</span> <span class="bu">divmod</span>(_rem, <span class="dv">60</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Started:  </span><span class="sc">{</span>NOTEBOOK_START<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Finished: </span><span class="sc">{</span>NOTEBOOK_END<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Runtime:  </span><span class="sc">{</span>_h<span class="sc">:02d}</span><span class="ss">:</span><span class="sc">{</span>_m<span class="sc">:02d}</span><span class="ss">:</span><span class="sc">{</span>_s<span class="sc">:02d}</span><span class="ss"> (hh:mm:ss)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Started:  2026-12-17 12:28:17
+Finished: 2026-12-17 12:28:21
+Runtime:  00:00:04 (hh:mm:ss)</code></pre>
+</div>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!--
+
+  Moves the page's "Modified" date out of the top title block and into the right
+
+  ("On this page") sidebar, at the very end. Quarto has no built-in option to
+
+  relocate title-block metadata, so we do it client-side: read the
+
+  `date-modified` value Quarto emits, drop the title meta block, and append a
+
+  "Last updated" line at the bottom of the right margin sidebar. Falls back to
+
+  the left sidebar on pages that have no TOC (so the right sidebar is absent).
+
+  Wired in via docs/_quarto.yml -> format.html.include-after-body.
+
+-->
+
+<style>
+
+  .sidebar-last-modified {
+
+    margin: 1rem 0 0.5rem;
+
+    padding-top: 0.6rem;
+
+    /* Theme-agnostic (works under both cosmo light and darkly dark). */
+
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+
+    font-size: 0.8rem;
+
+    color: inherit;
+
+    opacity: 0.75;
+
+    line-height: 1.35;
+
+  }
+
+  .sidebar-last-modified .slm-label {
+
+    display: block;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+    font-size: 0.7rem;
+
+    opacity: 0.85;
+
+  }
+
+</style>
+
+<script>
+
+  window.addEventListener("DOMContentLoaded", function () {
+
+    var meta = document.querySelector(".quarto-title-meta");
+
+    var dateEl = (meta || document).querySelector(".date-modified");
+
+    if (!dateEl) return;
+
+    var dateText = dateEl.textContent.trim();
+
+
+
+    // Remove the date from the top title block (author is already footer-only,
+
+    // so the title meta holds nothing else).
+
+    if (meta) meta.remove();
+
+
+
+    // Prefer the right ("On this page") sidebar; fall back to the left one on
+
+    // pages without a TOC.
+
+    var right = document.getElementById("quarto-margin-sidebar");
+
+    var left = document.getElementById("quarto-sidebar");
+
+    var host = right || left;
+
+    if (!host) return;
+
+
+
+    var box = document.createElement("div");
+
+    box.className = "sidebar-last-modified";
+
+    var label = document.createElement("span");
+
+    label.className = "slm-label";
+
+    label.textContent = "Last updated";
+
+    box.appendChild(label);
+
+    box.appendChild(document.createTextNode(dateText));
+
+
+
+    if (right) {
+
+      host.appendChild(box); // end of the right sidebar, after the TOC
+
+    } else {
+
+      var container = left.querySelector(".sidebar-menu-container") || left;
+
+      container.appendChild(box);
+
+    }
+
+  });
+
+</script>
+
+<!--
+
+  Relocates Quarto's light/dark theme toggle out of the left sidebar title into
+
+  the top of the right ("On this page") sidebar. Quarto has no option to place
+
+  the toggle there, so we move the node client-side on load. On pages without a
+
+  TOC (no right sidebar) the toggle is left where Quarto put it. Styling is in
+
+  styles.css (.margin-theme-toggle, .quarto-color-scheme-toggle). Wired in via
+
+  docs/_quarto.yml -> format.html.include-after-body.
+
+-->
+
+<script>
+
+  window.addEventListener("DOMContentLoaded", function () {
+
+    var tools = document.querySelector(
+
+      "#quarto-sidebar .sidebar-title .sidebar-tools-main"
+
+    );
+
+    var right = document.getElementById("quarto-margin-sidebar");
+
+    if (!tools || !right) return;
+
+    var holder = document.createElement("div");
+
+    // `sidebar-navigation` makes Quarto's own (theme-aware) sun/moon icon rules
+
+    // match the toggle here in the right sidebar -- they're scoped to that class
+
+    // and would otherwise leave an empty icon box. styles.css neutralizes the
+
+    // stray padding that class brings.
+
+    holder.className = "margin-theme-toggle sidebar-navigation";
+
+    holder.appendChild(tools); // move the node (the toggle lives inside)
+
+    right.insertBefore(holder, right.firstChild);
+
+  });
+
+</script>
+
+<!--
+
+  Make every Mermaid diagram pannable and zoomable.
+
+
+
+  Quarto renders a ```{mermaid} cell to an inline <svg>, which its `lightbox: auto`
+
+  setting cannot help with: lightbox works on <img> elements. The flowcharts on
+
+  Meteo_Product_Chain.qmd and FPC.qmd are wide enough that Quarto scales them down
+
+  to the article width, which leaves the node labels small and the diagram hard to
+
+  follow. So each one is wrapped in a viewport it can be moved around inside.
+
+
+
+  Deliberate choices, both about not surprising the reader:
+
+
+
+  - A plain mouse wheel scrolls the page as usual. Zoom needs Ctrl (or Cmd), so a
+
+    reader scrolling past a diagram is never trapped inside it.
+
+  - The viewport can be dragged taller by its bottom edge, because how much height
+
+    a diagram deserves depends on the diagram.
+
+
+
+  No external library and no CDN: the whole behaviour is a few dozen lines, and the
+
+  site would otherwise gain a network dependency for it.
+
+-->
+
+<style>
+
+  .mzoom-wrap {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(128, 128, 128, 0.35);
+
+    border-radius: 4px;
+
+    resize: vertical;
+
+    min-height: 220px;
+
+    height: 460px;
+
+    background: transparent;
+
+    touch-action: none;
+
+  }
+
+  .mzoom-wrap.mzoom-grabbing { cursor: grabbing; }
+
+  .mzoom-wrap:not(.mzoom-grabbing) { cursor: grab; }
+
+  .mzoom-wrap > svg {
+
+    transform-origin: 0 0;
+
+    max-width: none !important;
+
+    max-height: none !important;
+
+    width: auto;
+
+    height: auto;
+
+    display: block;
+
+  }
+
+  .mzoom-bar {
+
+    position: absolute;
+
+    top: 6px;
+
+    right: 6px;
+
+    display: flex;
+
+    gap: 4px;
+
+    z-index: 2;
+
+  }
+
+  .mzoom-bar button {
+
+    font: inherit;
+
+    font-size: 0.85rem;
+
+    line-height: 1;
+
+    padding: 4px 8px;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(128, 128, 128, 0.45);
+
+    border-radius: 3px;
+
+    background: rgba(127, 127, 127, 0.12);
+
+    color: inherit;
+
+  }
+
+  .mzoom-bar button:hover { background: rgba(127, 127, 127, 0.28); }
+
+  .mzoom-hint {
+
+    position: absolute;
+
+    left: 8px;
+
+    bottom: 6px;
+
+    font-size: 0.75rem;
+
+    opacity: 0.6;
+
+    pointer-events: none;
+
+  }
+
+</style>
+
+
+
+<script>
+
+(function () {
+
+  var MIN = 0.15, MAX = 8;
+
+
+
+  function enhance(svg) {
+
+    if (svg.dataset.mzoom) return;
+
+    svg.dataset.mzoom = "1";
+
+
+
+    var wrap = document.createElement("div");
+
+    wrap.className = "mzoom-wrap";
+
+    svg.parentNode.insertBefore(wrap, svg);
+
+    wrap.appendChild(svg);
+
+
+
+    var bar = document.createElement("div");
+
+    bar.className = "mzoom-bar";
+
+    wrap.appendChild(bar);
+
+
+
+    var hint = document.createElement("div");
+
+    hint.className = "mzoom-hint";
+
+    hint.textContent = "drag to pan · ctrl+wheel to zoom";
+
+    wrap.appendChild(hint);
+
+
+
+    var k = 1, tx = 0, ty = 0;
+
+
+
+    function apply() {
+
+      svg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + k + ")";
+
+    }
+
+
+
+    // Fit the whole diagram into the viewport, centred, with a small margin.
+
+    function fit() {
+
+      var box = svg.getBBox ? svg.getBBox() : null;
+
+      var w = box && box.width ? box.width : svg.clientWidth;
+
+      var h = box && box.height ? box.height : svg.clientHeight;
+
+      if (!w || !h) return;
+
+      k = Math.min(wrap.clientWidth / w, wrap.clientHeight / h) * 0.95;
+
+      k = Math.max(MIN, Math.min(MAX, k));
+
+      tx = (wrap.clientWidth - w * k) / 2 - (box ? box.x * k : 0);
+
+      ty = (wrap.clientHeight - h * k) / 2 - (box ? box.y * k : 0);
+
+      apply();
+
+    }
+
+
+
+    // Zoom about a point in viewport coordinates, so the thing under the cursor
+
+    // stays under the cursor.
+
+    function zoomAt(px, py, factor) {
+
+      var next = Math.max(MIN, Math.min(MAX, k * factor));
+
+      tx = px - (px - tx) * (next / k);
+
+      ty = py - (py - ty) * (next / k);
+
+      k = next;
+
+      apply();
+
+    }
+
+
+
+    function button(label, title, fn) {
+
+      var b = document.createElement("button");
+
+      b.type = "button";
+
+      b.textContent = label;
+
+      b.title = title;
+
+      b.addEventListener("click", function (e) { e.preventDefault(); fn(); });
+
+      bar.appendChild(b);
+
+    }
+
+    button("−", "Zoom out", function () {
+
+      zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1 / 1.25);
+
+    });
+
+    button("+", "Zoom in", function () {
+
+      zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1.25);
+
+    });
+
+    button("⤢", "Fit to view", fit);
+
+
+
+    wrap.addEventListener("wheel", function (e) {
+
+      // Plain wheel keeps scrolling the page; only ctrl/cmd zooms.
+
+      if (!e.ctrlKey && !e.metaKey) return;
+
+      e.preventDefault();
+
+      var r = wrap.getBoundingClientRect();
+
+      zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+
+    }, { passive: false });
+
+
+
+    var dragging = false, lastX = 0, lastY = 0;
+
+    wrap.addEventListener("pointerdown", function (e) {
+
+      if (e.target.closest(".mzoom-bar")) return;
+
+      dragging = true;
+
+      lastX = e.clientX;
+
+      lastY = e.clientY;
+
+      wrap.classList.add("mzoom-grabbing");
+
+      wrap.setPointerCapture(e.pointerId);
+
+    });
+
+    wrap.addEventListener("pointermove", function (e) {
+
+      if (!dragging) return;
+
+      tx += e.clientX - lastX;
+
+      ty += e.clientY - lastY;
+
+      lastX = e.clientX;
+
+      lastY = e.clientY;
+
+      apply();
+
+    });
+
+    function endDrag(e) {
+
+      if (!dragging) return;
+
+      dragging = false;
+
+      wrap.classList.remove("mzoom-grabbing");
+
+      try { wrap.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
+
+    }
+
+    wrap.addEventListener("pointerup", endDrag);
+
+    wrap.addEventListener("pointercancel", endDrag);
+
+    wrap.addEventListener("dblclick", fit);
+
+
+
+    // getBBox needs the SVG laid out, so fit on the next frame, and again once
+
+    // fonts have settled since label widths move the bounding box.
+
+    requestAnimationFrame(fit);
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  }
+
+
+
+  function scan() {
+
+    document.querySelectorAll("pre.mermaid > svg, .mermaid > svg").forEach(enhance);
+
+  }
+
+
+
+  // Mermaid renders after our script runs, and Quarto gives no hook for it, so
+
+  // watch for the SVG appearing and stop once every diagram has one.
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    scan();
+
+    var targets = document.querySelectorAll("pre.mermaid, .mermaid");
+
+    if (!targets.length) return;
+
+    var obs = new MutationObserver(function () {
+
+      scan();
+
+      var pending = document.querySelectorAll(
+
+        "pre.mermaid:not(:has(> svg[data-mzoom])), .mermaid:not(:has(> svg[data-mzoom]))");
+
+      if (!pending.length) obs.disconnect();
+
+    });
+
+    targets.forEach(function (t) { obs.observe(t, { childList: true, subtree: true }); });
+
+    // Backstop for browsers without :has() support in querySelectorAll.
+
+    setTimeout(function () { scan(); obs.disconnect(); }, 8000);
+
+  });
+
+})();
+
+</script>
+
+<!--
+
+  The sidebar brand: the site mark beside the name, on one line, with the site code in bold.
+
+
+
+  Quarto's sidebar title is plain text, so this script replaces the title link's text with an
+
+  inline copy of logo.svg and the wordmark. The mark carries its own dark tile, so it reads on
+
+  both the light and the dark theme and needs no theme variable.
+
+
+
+  The inline SVG is a hand-made copy of docs/logo.svg: keep it in sync with logo.svg whenever
+
+  the drawing changes. The favicon (favicon.*) is the same artwork.
+
+-->
+
+<style>
+
+  .site-brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    text-decoration: none;
+
+  }
+
+  .site-brand svg {
+
+    width: 26px;
+
+    height: 26px;
+
+    flex-shrink: 0;
+
+  }
+
+  .site-brand > span { white-space: nowrap; font-size: 0.85em; }
+
+  .site-brand .site-brand-bold { font-weight: 700; }
+
+  .site-brand .site-brand-normal { font-weight: 400; }
+
+</style>
+
+<script>
+
+(function () {
+
+  var link = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (!link) return;
+
+  link.classList.add("site-brand");
+
+  link.setAttribute("aria-label", "CH-LAE Flux Product, home");
+
+  link.innerHTML =
+
+    '<svg viewBox="0 0 256 256" aria-hidden="true">' +
+
+    '<rect width="256" height="256" rx="46" fill="#054766"/>' +
+
+    '<polygon points="85,196 103,196 108,230 80,230" fill="#ffffff"/>' +
+
+    '<g fill="#67c5aa">' +
+
+    '<polygon points="94,26 136,100 52,100"/>' +
+
+    '<polygon points="94,66 150,152 38,152"/>' +
+
+    '<polygon points="94,106 164,202 24,202"/>' +
+
+    '</g>' +
+
+    '<polygon points="168,152 188,152 196,230 160,230" fill="#ffffff"/>' +
+
+    '<g fill="#b2e6d8">' +
+
+    '<circle cx="178" cy="96" r="36"/><circle cx="152" cy="142" r="32"/>' +
+
+    '<circle cx="204" cy="142" r="32"/><circle cx="178" cy="118" r="44"/>' +
+
+    '</g>' +
+
+    '</svg>' +
+
+    '<span><span class="site-brand-bold">CH-LAE</span> <span class="site-brand-normal">flux product</span></span>';
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Lukas Hörtnagl · <a href="https://gl.ethz.ch/">Grassland Sciences group, ETH Zurich</a> · © 2025</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/blob/main/notebooks/00_L0_CHECKS/IRGA72-ISOFLUX/24_IRGA72-ISOFLUX-L0_check_winddir_2010-2011.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

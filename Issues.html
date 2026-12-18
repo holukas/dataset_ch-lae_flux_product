@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>issues – CH-LAE Flux Product</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Dataset_Versions.html" rel="next">
+<link href="./QCF.html" rel="prev">
+<link href="./favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Overview.html">Using the data</a></li><li class="breadcrumb-item"><a href="./Issues.html">Known Issues</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">CH-LAE Flux Product</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start here</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Using the data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./QCF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quality flag (QCF)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Issues.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Known Issues</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Dataset_Versions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataset Versions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Version_FP2026.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FP2026.1 (current)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Current_Processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current processing (not released)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Meteo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Meteo_Data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_SW_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incoming shortwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_TA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Air temperature at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_PPFD_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Photosynthetic photon flux density at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_RH.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative humidity at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_PA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Air pressure at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_LW_IN.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Incoming longwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_VPD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vapour pressure deficit at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_PREC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Precipitation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_SWC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil water content at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_TS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil temperature at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_G.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soil heat flux at the forest floor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_SW_OUT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outgoing shortwave radiation at 47 m</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Data_LW_OUT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outgoing longwave radiation at 47 m</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Data_Dashboards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data dashboards</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Flux processing methods</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Raw_Data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raw data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminary flux calculation (L0)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flux calculation (L1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L1_EddyPro_Settings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EddyPro settings (L1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./L1.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open-path CO2 flux correction (L1.1)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L1.1_Approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Approaches to the correction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IRGA75_Comparisons.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparisons of the LI-7500 years</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L1.1_Reference_Tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tests against closed-path references</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./FPC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Post-processing chain</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quality flag expansion (L2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage correction (L3.1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Outlier removal (L3.2)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./L3.3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">USTAR filtering (L3.3)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.3_Constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Threshold constraints</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L4.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gap-filling (L4.1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L4.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">NEE partitioning (L4.2)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Site and instruments</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Site_Info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Site information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Instrumentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Yearly_Notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Yearly Notes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Background</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Product_Chain.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo Product Chain</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Links.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Links</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./References.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notebooks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/holukas/dataset_ch-lae_flux_product" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#known-issues" id="toc-known-issues" class="nav-link active" data-scroll-target="#known-issues">Known Issues</a>
+  <ul>
+  <li><a href="#no-measured-h-from-10-january-to-20-march-2019" id="toc-no-measured-h-from-10-january-to-20-march-2019" class="nav-link" data-scroll-target="#no-measured-h-from-10-january-to-20-march-2019">No measured <code>H</code> from 10 January to 20 March 2019</a></li>
+  <li><a href="#h-in-2024-is-lower-than-in-the-other-years" id="toc-h-in-2024-is-lower-than-in-the-other-years" class="nav-link" data-scroll-target="#h-in-2024-is-lower-than-in-the-other-years"><code>H</code> in 2024 is lower than in the other years</a></li>
+  <li><a href="#mds-in-spring-2016" id="toc-mds-in-spring-2016" class="nav-link" data-scroll-target="#mds-in-spring-2016">MDS in spring 2016</a></li>
+  <li><a href="#the-li-7500-fluxes-are-not-part-of-fp2026.1" id="toc-the-li-7500-fluxes-are-not-part-of-fp2026.1" class="nav-link" data-scroll-target="#the-li-7500-fluxes-are-not-part-of-fp2026.1">The LI-7500 fluxes are not part of FP2026.1</a></li>
+  <li><a href="#the-storage-term-of-the-li-7500-drifts" id="toc-the-storage-term-of-the-li-7500-drifts" class="nav-link" data-scroll-target="#the-storage-term-of-the-li-7500-drifts">The storage term of the LI-7500 drifts</a></li>
+  <li><a href="#the-li-7500-misses-the-wet-half-hours" id="toc-the-li-7500-misses-the-wet-half-hours" class="nav-link" data-scroll-target="#the-li-7500-misses-the-wet-half-hours">The LI-7500 misses the wet half-hours</a></li>
+  <li><a href="#nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights" id="toc-nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights" class="nav-link" data-scroll-target="#nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights">Nighttime NEE of the LI-7500 is too low on cold and humid nights</a></li>
+  <li><a href="#biases-of-the-li-7500-nee-against-a-climate-baseline" id="toc-biases-of-the-li-7500-nee-against-a-climate-baseline" class="nav-link" data-scroll-target="#biases-of-the-li-7500-nee-against-a-climate-baseline">Biases of the LI-7500 NEE against a climate baseline</a></li>
+  <li><a href="#calibration-of-the-li-7500-in-2004-2010" id="toc-calibration-of-the-li-7500-in-2004-2010" class="nav-link" data-scroll-target="#calibration-of-the-li-7500-in-2004-2010">Calibration of the LI-7500 in 2004-2010</a></li>
+  <li><a href="#le-of-the-two-gas-analysers-differs-in-humid-and-cold-conditions" id="toc-le-of-the-two-gas-analysers-differs-in-humid-and-cold-conditions" class="nav-link" data-scroll-target="#le-of-the-two-gas-analysers-differs-in-humid-and-cold-conditions">LE of the two gas analysers differs in humid and cold conditions</a></li>
+  <li><a href="#faulty-sample-flow-of-the-li-7200-in-december-2022" id="toc-faulty-sample-flow-of-the-li-7200-in-december-2022" class="nav-link" data-scroll-target="#faulty-sample-flow-of-the-li-7200-in-december-2022">Faulty sample flow of the LI-7200 in December 2022</a></li>
+  <li><a href="#night-time-nee-keeps-rising-above-the-ustar-thresholds" id="toc-night-time-nee-keeps-rising-above-the-ustar-thresholds" class="nav-link" data-scroll-target="#night-time-nee-keeps-rising-above-the-ustar-thresholds">Night-time NEE keeps rising above the USTAR thresholds</a></li>
+  <li><a href="#ustar-thresholds-compared-with-fluxnet" id="toc-ustar-thresholds-compared-with-fluxnet" class="nav-link" data-scroll-target="#ustar-thresholds-compared-with-fluxnet">USTAR thresholds compared with FLUXNET</a></li>
+  <li><a href="#time-shift-in-incoming-shortwave-radiation-from-2022" id="toc-time-shift-in-incoming-shortwave-radiation-from-2022" class="nav-link" data-scroll-target="#time-shift-in-incoming-shortwave-radiation-from-2022">Time shift in incoming shortwave radiation from 2022</a>
+  <ul class="collapse">
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
+  <li><a href="#checks-of-the-processing" id="toc-checks-of-the-processing" class="nav-link" data-scroll-target="#checks-of-the-processing">Checks of the processing</a></li>
+  </ul></li>
+  <li><a href="#gpp-and-reco-at-high-daytime-temperatures" id="toc-gpp-and-reco-at-high-daytime-temperatures" class="nav-link" data-scroll-target="#gpp-and-reco-at-high-daytime-temperatures">GPP and RECO at high daytime temperatures</a></li>
+  <li><a href="#uncertainty-of-the-annual-nee-sums" id="toc-uncertainty-of-the-annual-nee-sums" class="nav-link" data-scroll-target="#uncertainty-of-the-annual-nee-sums">Uncertainty of the annual NEE sums</a>
+  <ul class="collapse">
+  <li><a href="#effect-of-the-processing-steps-on-the-li-7500-years" id="toc-effect-of-the-processing-steps-on-the-li-7500-years" class="nav-link" data-scroll-target="#effect-of-the-processing-steps-on-the-li-7500-years">Effect of the processing steps on the LI-7500 years</a></li>
+  <li><a href="#open-points-by-size" id="toc-open-points-by-size" class="nav-link" data-scroll-target="#open-points-by-size">Open points, by size</a></li>
+  </ul></li>
+  <li><a href="#corrected-in-the-current-processing" id="toc-corrected-in-the-current-processing" class="nav-link" data-scroll-target="#corrected-in-the-current-processing">Corrected in the current processing</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/blob/main/Issues.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Overview.html">Using the data</a></li><li class="breadcrumb-item"><a href="./Issues.html">Known Issues</a></li></ol></nav>
+<div class="quarto-title">
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">18 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="known-issues" class="level1">
+<h1>Known Issues</h1>
+<p>This page lists the open points that affect users of FP2026.1 and of the <a href="./Current_Processing.html">current processing</a>, which is not released. A section that concerns only the LI-7500 years says so. The limitations of a single meteorological variable are on the page of that variable under <a href="./Meteo_Data.html">Meteorological data</a>. The release details are under <a href="./Dataset_Versions.html">Dataset versions</a>. The <a href="https://github.com/holukas/dataset_ch-lae_flux_product/issues">Issues</a> of the repository track the planned work.</p>
+<section id="no-measured-h-from-10-january-to-20-march-2019" class="level2">
+<h2 class="anchored" data-anchor-id="no-measured-h-from-10-january-to-20-march-2019">No measured <code>H</code> from 10 January to 20 March 2019</h2>
+<p>There is no measured sensible heat flux from 10 January 2019 15:15 to 20 March 2019 18:45 (<code>TIMESTAMP_MIDDLE</code>). The gap is 3320 half-hours. The gas fluxes <code>FC</code>, <code>NEE</code> and <code>LE</code> have the same gap. The gap-filled series <code>H_L3.1_L3.3_CUT_NONE_QCF_gfXG</code> fills the period with values from the model only. <code>FLAG_H_L3.1_L3.3_CUT_NONE_QCF_gfXG_ISFILLED</code> marks these values.</p>
+<p>The gap has two causes:</p>
+<ul>
+<li>In setup period <code>2019_2</code> (10 to 17 January 2019), both LI-7200 units were defective. This period has no Level-1 run, so its sonic data were not processed.</li>
+<li>In <code>2019_3</code> (17 January to 20 March 2019), the open-path LI-7500 replaced the LI-7200. Its run is processed with the other <code>IRGA75</code> fluxes, but neither release uses it. For this period, the merged record of the current processing uses the gap-filled LI-7200 data.</li>
+</ul>
+<p>The same sonic operated during the full period, so <code>H</code> could be computed for both setup periods. This point is under review. <a href="./L4.1.html">Level-4.1</a> lists the other long gaps.</p>
+</section>
+<section id="h-in-2024-is-lower-than-in-the-other-years" class="level2">
+<h2 class="anchored" data-anchor-id="h-in-2024-is-lower-than-in-the-other-years"><code>H</code> in 2024 is lower than in the other years</h2>
+<div id="tbl-h-2024" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-h-2024-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Annual mean sensible heat flux of 2024 against the other full years.
+</figcaption>
+<div aria-describedby="tbl-h-2024-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Annual mean <code>H</code> (W m<sup>-2</sup>)</th>
+<th>2024</th>
+<th>Other full years, 2016 to 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Level-1, before quality control</td>
+<td>25.8</td>
+<td>33.9 to 51.8</td>
+</tr>
+<tr class="even">
+<td>Gap-filled</td>
+<td>25.1</td>
+<td>32.4 to 45.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The Level-1 <code>H</code> of 2024 is about one third lower than in the other years. The cause is the weather. In 2024, incoming shortwave radiation was 12 % below the other years. The rain sum was the highest of the period (1151 mm), and <code>VPD</code> was the lowest. No instrument fault was found, so the low <code>H</code> of 2024 is not an artefact.</p>
+</section>
+<section id="mds-in-spring-2016" class="level2">
+<h2 class="anchored" data-anchor-id="mds-in-spring-2016">MDS in spring 2016</h2>
+<p>The measurements of the start-up period (1 March to 25 May 2016) were removed, so the gap includes the leaf-out. MDS fills this gap from records far away in time. It gives a much larger uptake than XGBoost:</p>
+<div id="tbl-mds-2016" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mds-2016-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Sum of <code>NEE</code> over April and May 2016 by gap-filling method.
+</figcaption>
+<div aria-describedby="tbl-mds-2016-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>April-May 2016 <code>NEE</code> (<code>CUT_50</code>, gC m<sup>-2</sup>)</th>
+<th>MDS</th>
+<th>XGBoost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Current processing</td>
+<td>-274</td>
+<td>-82</td>
+</tr>
+<tr class="even">
+<td>FP2026.1</td>
+<td>-235</td>
+<td>-113</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In the other years, the April-May sums of both methods are between -16 and -188 gC m<sup>-2</sup>. XGBoost is the gap-filling method of this dataset. MDS is included only for comparison. Use the XGBoost series (<code>_gfXG</code>). See <a href="./L4.1.html">Level-4.1</a>.</p>
+</section>
+<section id="the-li-7500-fluxes-are-not-part-of-fp2026.1" class="level2">
+<h2 class="anchored" data-anchor-id="the-li-7500-fluxes-are-not-part-of-fp2026.1">The LI-7500 fluxes are not part of FP2026.1</h2>
+<p>FP2026.1 contains only fluxes of the enclosed-path LI-7200 (<code>IRGA72</code>), from 11 January 2016. The fluxes of the open-path LI-7500 (<code>IRGA75</code>) for 2004-2015, with the CO<sub>2</sub> flux corrected at <a href="./L1.1.html">Level-1.1</a>, are under investigation and not released. In the merged record of the current processing, <code>FLAG_FLUX_SOURCE</code> gives the analyser of each half-hour. <a href="./Current_Processing.html#what-it-adds">Current processing</a> lists the LI-7500 data that the record leaves out.</p>
+</section>
+<section id="the-storage-term-of-the-li-7500-drifts" class="level2">
+<h2 class="anchored" data-anchor-id="the-storage-term-of-the-li-7500-drifts">The storage term of the LI-7500 drifts</h2>
+<p>This issue concerned <code>NEE</code> and the storage term of 2004-2017 in the first LI-7500 runs of the current processing. The run of 4 November 2026 and all later runs correct it. The storage term of the LI-7200 is not affected. The annual sum of a storage term should be about zero:</p>
+<div id="tbl-storage-drift" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-storage-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Annual sums of the storage term of the two analysers.
+</figcaption>
+<div aria-describedby="tbl-storage-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Storage term (gC m<sup>-2</sup> per year)</th>
+<th>Annual sums</th>
+<th>2016-2017 overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LI-7500, single-point (<code>SC_SINGLE_gfRMED_L3.1</code>), 2004-2017, before the screen</td>
+<td>-25 to -196</td>
+<td>-159</td>
+</tr>
+<tr class="even">
+<td>LI-7500, with the screen (current processing)</td>
+<td>-5 to +39</td>
+<td>+32 (2016), +6 (2017)</td>
+</tr>
+<tr class="odd">
+<td>LI-7200</td>
+<td>-23 to +15</td>
+<td>+0.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The cause is the CO<sub>2</sub> concentration of the LI-7500. When the windows are wet or blocked, when the AGC is above 55, or after rain, the concentration reads 33 to 106 ppm too high. Across its gaps, the concentration rises by 12.4 ppm (median). The rise falls into the gap, so the storage term does not count it. But the return after the gap enters the storage term as a negative flux.</p>
+<p>This effect explains about 130 of the 160 gC m<sup>-2</sup> per year of the drift. The concentration error changes the flux itself by less than 1 %. Thus it does not explain the low fluxes of the LI-7500 in humid conditions that the next sections describe.</p>
+<p>The current chain applies a screen to the concentration readings. <a href="./Current_Processing.html#applied-since-the-run-of-4-november-2026">Current processing</a> lists the conditions of the screen. <a href="./L3.1.html#drift-of-the-li-7500-storage-term">Level 3.1</a> gives the method, the evidence and the tests. Compared with the processing without the screen (<code>CUT_50</code>), the screen gives:</p>
+<ul>
+<li>a storage term of -5 to +39 gC m<sup>-2</sup> per year in 2004-2015, with little sensitivity to the settings;</li>
+<li>an annual <code>NEE</code> higher by about 70 gC m<sup>-2</sup> per year in 2004-2015 and by 118 in 2016-2017;</li>
+<li>a gap to the LI-7200 in the overlap that is smaller by about 120 of about 400 gC m<sup>-2</sup> per year.</li>
+</ul>
+<p>The remaining storage sums of the LI-7500 are small. Their mean is +13 gC m<sup>-2</sup> per year in 2004-2015, against -23 to +15 for the LI-7200.</p>
+</section>
+<section id="the-li-7500-misses-the-wet-half-hours" class="level2">
+<h2 class="anchored" data-anchor-id="the-li-7500-misses-the-wet-half-hours">The LI-7500 misses the wet half-hours</h2>
+<p>This concerns <code>NEE</code> of the LI-7500 in 2004-2015. The correction of <a href="./L1.1.html">Level-1.1</a> works on the half-hours that the LI-7500 measured. Most of the remaining difference to the LI-7200 is in the half-hours that the LI-7500 did not measure.</p>
+<p>The LI-7500 loses many half-hours in wet weather (rain, fog, dew, water on the windows). In these conditions, the LI-7200 still measures. Gap-filling learns only from the conditions that the LI-7500 measured, so it fills these gaps with too much uptake. Open-path analysers are known to lose data in wet weather. However, no published study was found that quantifies the resulting bias against a co-located enclosed-path analyser.</p>
+<p>In the 2016-2017 overlap, the LI-7500 shows more uptake than the LI-7200: 436 gC m<sup>-2</sup> more in 2016 and 370 gC m<sup>-2</sup> more in 2017. About 96 % of this gap is in the half-hours that at least one analyser gap-filled. Thus the gap is mostly a property of the gap-filling, not of the measured flux. <a href="./IRGA75_Comparisons.html#the-2016-2017-overlap">Comparisons of the LI-7500 years</a> gives the full split.</p>
+<p>The humid half-hours show where the gap comes from. At a relative humidity of 99.5 % or more, the LI-7500 measures only 8 to 9 % of the half-hours. The two gap-filling models fill the other half-hours very differently:</p>
+<div id="tbl-humid-filled" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-humid-filled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: <code>NEE</code> that the gap-filling model of each analyser gives for the humid half-hours that the LI-7500 did not measure, 2016-2017.
+</figcaption>
+<div aria-describedby="tbl-humid-filled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Filled <code>NEE</code> at 99.5 % RH or more (µmol m<sup>-2</sup> s<sup>-1</sup>)</th>
+<th>LI-7500</th>
+<th>LI-7200</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Before the storage correction</td>
+<td>0.1 to 0.5</td>
+<td>3.0 to 3.5</td>
+</tr>
+<tr class="even">
+<td>With the storage correction (current processing)</td>
+<td>0.95</td>
+<td>3.33</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The humid half-hours that the LI-7500 does measure read only 0.3 to 1.1 µmol m<sup>-2</sup> s<sup>-1</sup> low (medians, not stable between the two years). Thus the deficit is mostly in the gaps where the LI-7500 measured nothing, mostly in rain. The model of the LI-7500 never sees a flux during rain, but the LI-7200 measures it. <a href="#biases-of-the-li-7500-nee-against-a-climate-baseline">Biases of the LI-7500 NEE against a climate baseline</a> describes the effect on the LI-7500 years 2004-2015.</p>
+</section>
+<section id="nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights" class="level2">
+<h2 class="anchored" data-anchor-id="nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights">Nighttime NEE of the LI-7500 is too low on cold and humid nights</h2>
+<p>This concerns nighttime <code>NEE</code> of the LI-7500 in 2004-2015. The measured nighttime <code>NEE</code> of the LI-7500 falls with humidity and cold. In 2016-2017, below 5 °C and at a relative humidity of 99.5 % or more, its median after all quality tests is +0.9 µmol m<sup>-2</sup> s<sup>-1</sup>. Under these conditions, 39 % of the values are negative, which would mean uptake in the dark. The LI-7200 stays near +2 µmol m<sup>-2</sup> s<sup>-1</sup> (+1.8 to +2.4) in every humidity class, with 10 to 13 % negative values.</p>
+<p>An analysis of November 2026 (scratch analysis; a notebook is to follow) examined the cold nights (November to March, below 2 °C) of the LI-7500. It compared them with a model of the LI-7200 nights of 2016-2025 under the same conditions:</p>
+<ul>
+<li><strong>The bias is in the measured covariance</strong> of vertical wind and CO<sub>2</sub> density. The density (WPL) terms, the storage term, the calibration of the CO<sub>2</sub> and H<sub>2</sub>O readings, the spectral correction and the time lag together account for at most about 0.1 µmol m<sup>-2</sup> s<sup>-1</sup>.</li>
+<li><strong>It has three nearly independent parts:</strong> overcast or foggy nights (cloud cover estimated from incoming longwave radiation and air temperature), calm air, and a wet window (AGC above 50). Clear cold nights are approximately unbiased from 2008. The correction of <a href="./L1.1.html">Level-1.1</a> removes most of the calm-air part, because it depends on wind. The overcast and wet-window parts remain.</li>
+<li><strong>It does not change over time.</strong> Under the same conditions, the bias is the same from 2005/06 to 2016/17. It appears larger before 2016 for two reasons. The winters were colder. Also, the humidity probe was changed in January 2016, so a selection by relative humidity picks different nights before and after the change (<a href="./Meteo_Data_RH.html#known-limitations">RH</a>).</li>
+<li><strong>Its size in the product:</strong> cold-night <code>NEE</code> of 2004-2015 is about 1.2 µmol m<sup>-2</sup> s<sup>-1</sup> too low. This is about 53 gC m<sup>-2</sup> per year towards uptake. About 90 % of this bias is in gap-filled overcast nights. Nights above 2 °C were not analysed.</li>
+</ul>
+<p>Fog or rime on the windows explains only the wet-window part. The cause of the overcast and calm-air parts is not known. A possible cause is heat that enters the optical path and that the sonic anemometer does not register. This cause cannot be tested without the raw data.</p>
+<p>Many of these nights pass the quality tests, and gap-filling learns from them. <a href="./L3.2.html">Level-3.2</a> removes the clearest cases. It removes four fog episodes in 2004, 2013 and 2014 by hand. With a test, it also removes whole nights with a median that is clearly below zero. Nights that read too low without a clearly negative median remain. Calm and cold nights also remain too low after the correction of <a href="./L1.1.html#known-limitations">Level-1.1</a>.</p>
+<p>In the 2016-2017 overlap, both analysers used the same sonic anemometer. The median difference of nighttime <code>NEE</code> (LI-7500 minus LI-7200, in µmol m<sup>-2</sup> s<sup>-1</sup>) is:</p>
+<ul>
+<li>at a relative humidity of 99.5 % or more, about -1.1 below 0 °C and -0.4 at 0-5 °C;</li>
+<li>at 97-99.5 %, -0.6 to -0.9 (below 0 °C and at 5-10 °C);</li>
+<li>below 97 % and below 10 °C, +0.2 to +0.9.</li>
+</ul>
+<p>The automatic gain control (AGC) value of the LI-7500 does not separate these records. One test removed every LI-7500 nighttime record below 5 °C at 99.5 % relative humidity or more, whatever its sign. This removal is not adopted. It removes about 4 % of the nighttime records. But it widens the gap to the LI-7200 in the overlap by 29 to 127 gC m<sup>-2</sup> per year. The cause is that the gap-filling then extrapolates the humid nights even lower.</p>
+<p>What this means for the data:</p>
+<ul>
+<li>Measured and gap-filled nighttime <code>NEE</code> of the LI-7500 years is likely biased towards uptake on cold overcast, foggy and calm nights. The bias is about 53 gC m<sup>-2</sup> per year in 2004-2015. This bias is part of the night deficit under <a href="#biases-of-the-li-7500-nee-against-a-climate-baseline">Biases of the LI-7500 NEE against a climate baseline</a>, not an addition to it. Most of the bias of the annual sums is in the humid gaps, not in the measured nights (see <a href="#the-li-7500-misses-the-wet-half-hours">The LI-7500 misses the wet half-hours</a>).</li>
+<li><code>RECO</code> from the nighttime partitioning is fitted on these nights and is likely too low in winter.</li>
+<li>Do not compare LI-7500 and LI-7200 nights selected by a relative humidity near saturation. The selection differs between the two humidity probes.</li>
+</ul>
+<p>This issue is not resolved yet. These changes are under test: a nighttime term of the Level-1.1 correction driven by cloud cover, a cloud-cover driver for the gap-filling and a screen of wet-window records.</p>
+</section>
+<section id="biases-of-the-li-7500-nee-against-a-climate-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="biases-of-the-li-7500-nee-against-a-climate-baseline">Biases of the LI-7500 NEE against a climate baseline</h2>
+<p>This concerns <code>NEE</code> of the LI-7500 in 2004-2015. The LI-7500 years cannot be checked against a second analyser. Instead, they are compared with a climate baseline. The baseline is a model of daytime and nighttime <code>NEE</code>, trained on the LI-7200 years 2016-2025 with meteorological drivers only. For the weather of another year, the model gives the <code>NEE</code> that the forest of 2016-2025 would have exchanged under that weather.</p>
+<div id="tbl-baseline-bias" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baseline-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Difference of the gap-filled <code>NEE</code> (<code>CUT_50</code>) to the climate baseline, in gC m<sup>-2</sup> per year, computed with the correction of <a href="./L1.1.html">Level 1.1</a> at full size in every year, before the daytime scale of 0.6 before 2008.
+</figcaption>
+<div aria-describedby="tbl-baseline-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Period</th>
+<th>Night</th>
+<th>Day</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LI-7500, 2004-2009</td>
+<td>about -200 to -250</td>
+<td>about +230 (single years +200 to +370 with the storage correction)</td>
+</tr>
+<tr class="even">
+<td>LI-7500, 2010-2015</td>
+<td>about -200 to -250</td>
+<td>about 0</td>
+</tr>
+<tr class="odd">
+<td>LI-7500, 2016-2017 overlap</td>
+<td>about -200 to -250</td>
+<td>-105 (-34 with the storage correction)</td>
+</tr>
+<tr class="even">
+<td>LI-7200 years</td>
+<td>-40 to +30</td>
+<td>-280 to +150</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ul>
+<li><strong>Night: about -200 in every LI-7500 period.</strong> This is the deficit of the humid gaps that <a href="#the-li-7500-misses-the-wet-half-hours">The LI-7500 misses the wet half-hours</a> describes.</li>
+<li><strong>Day: about +230 in 2004-2009.</strong> The uncorrected LI-7500 flux of these years matches the baseline. Thus the correction of <a href="./L1.1.html">Level 1.1</a> at full size over-corrects their daytime flux. A comparison of the raw data with a reference analyser in October 2005 confirms a smaller heating effect: 0.4 to 0.7 of full size (<a href="./L1.1_Approaches.html#investigations-at-ch-lae">Approaches to the correction</a>). Thus the chain scales the daytime heating part by 0.6 before 2008. This scale lowers the annual <code>NEE</code> of 2004-2007 by 164 to 266 gC m<sup>-2</sup> per year (<a href="./L1.1.html#known-limitations">Level 1.1</a>). In 2008-2009, the daytime part is not scaled, because the raw data and the wind test give about full size there.</li>
+</ul>
+<p>In the annual sum, the night deficit and the remaining daytime excess partly offset each other. Thus the annual sums show no clear step at the change of analyser. The mean is +38 gC m<sup>-2</sup> per year in 2004-2015 and -23 in 2016-2025 (<a href="notebooks/90_OVERVIEW/FLUX_NEE.html">overview of the merged NEE record</a>).</p>
+<p>The baseline describes the forest of the LI-7200 years. Thus it cannot show whether the forest itself changed. Against the baseline, a real difference of the forest in 2004-2009 would appear as a bias of the same kind. Checks of the analyser, the raw data and the calibration found no fault of the measured flux. <a href="./IRGA75_Comparisons.html#what-this-means">Comparisons of the LI-7500 years</a> discusses whether the forest changed. It also compares the early years with FLUXNET, <span class="citation" data-cites="etzold_carbon_2011">Etzold et al. (<a href="#ref-etzold_carbon_2011" role="doc-biblioref">2011</a>)</span> and the biometric estimates.</p>
+<p>Tested and not adopted:</p>
+<ul>
+<li><strong>Scaling the daytime correction of 2004-2007 by 0.2.</strong> It brings those days to the baseline, but 2008-2009 stay high. The annual sum then jumps from -393 gC m<sup>-2</sup> in 2007 to +51 in 2008.</li>
+<li><strong>Filling the humid gaps from a LI-7200 model.</strong> It halves the night deficit and reduces the overlap gap to about -100 gC m<sup>-2</sup> per year. But it adds +85 to +120 by day, and its effect in 2004-2015 cannot be checked.</li>
+<li><strong>All corrections together</strong>, with the storage correction, give a record that is homogeneous against the baseline. This result is largely by construction. The baseline comes from the LI-7200 years, and the corrections would also remove a real change of the forest.</li>
+<li><strong>A variant of the Level-1.1 correction with a nighttime heat term from incoming longwave radiation</strong> changes little.</li>
+</ul>
+<p>What this means for the data:</p>
+<ul>
+<li>The annual <code>NEE</code> of all LI-7500 years has a nighttime bias towards uptake of about 200 gC m<sup>-2</sup> per year. The current processing states this bias as an uncertainty and does not correct it.</li>
+<li>The daytime heating part of the correction is scaled by 0.6 before 2008. The range of that scale (0.4 to 1.0) is the stated uncertainty of the annual <code>NEE</code> of 2004-2007. The table of <a href="./L1.1.html#known-limitations">Level 1.1</a> gives it for each year. With the scale, the daytime flux of the growing seasons of 2004-2006 and of 2008-2009 is still about 180 to 220 gC m<sup>-2</sup> per year above the LI-7200 years. No instrumental cause was found, and this difference is not corrected. Differences between years that are smaller than these are not resolved. If a result depends on the absolute sink strength, prefer the LI-7200 years.</li>
+<li>The nighttime partitioning fits <code>RECO</code> on measured <code>NEE</code> only, so the missing wet nights bias <code>RECO</code> and <code>GPP</code> low.</li>
+<li>Shortwave radiation was measured from 14 September 2005, so the daytime partitioning gives no result before that date (<a href="./L4.2.html">Level 4.2</a>). In 2005, most of the meteorological drivers are gap-filled.</li>
+<li>The LI-7500 record starts on 30 March 2004, so <code>NEE</code>, <code>LE</code> and <code>H</code> of January to March 2004 are fully gap-filled. Their <code>SW_IN</code> driver is unreliable in January 2004: it is about 2.7 times the mean January total (see <a href="./Meteo_Data_SW_IN.html">SW_IN</a>).</li>
+</ul>
+</section>
+<section id="calibration-of-the-li-7500-in-2004-2010" class="level2">
+<h2 class="anchored" data-anchor-id="calibration-of-the-li-7500-in-2004-2010">Calibration of the LI-7500 in 2004-2010</h2>
+<p>This concerns <code>NEE</code> and <code>LE</code> of the LI-7500 in 2004-2010. Two sources show two calibration errors of the LI-7500. The sources are the field checks in the fieldbook and a comparison of the mean concentrations with reference records (scratch analysis of November 2026). The processing chain corrects both errors from February 2006 on, before the open-path correction (<a href="notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA75/01_FPPC_IRGA75_OPEN-PATH_CORRECTION_2004-2017_2019.html">01_FPPC_IRGA75_OPEN-PATH_CORRECTION</a>, section “Calibration pre-correction”). The correction changes <code>FC</code>, <code>FH2O</code>, <code>LE</code>, <code>ET</code>, <code>H</code> and the CO<sub>2</sub> density together. The input values are kept in the columns ending in <code>_UNCAL</code>.</p>
+<ul>
+<li><strong>CO<sub>2</sub> read too low</strong> by about 6 ppm in 2004-2005, 21 ppm from 7 February 2006 to 25 September 2007, and 44 ppm from 26 September to 19 December 2007. These dates are the dates of the field calibrations. The covariance is hardly affected. But the density (WPL) terms are too small, and on balance the CO<sub>2</sub> flux shows too much uptake. The chain corrects the error from 7 February 2006 to 16 May 2008. Over the measured half-hours, this raises the <code>FC</code> sum by 31 gC m<sup>-2</sup> in 2006 and 38 gC m<sup>-2</sup> in 2007. The 6 ppm of 2004-2005 have no basis in the fieldbook and are not corrected.</li>
+<li><strong>H<sub>2</sub>O read about 30 % high</strong> from May 2008 to December 2010. The chain divides the H<sub>2</sub>O flux of 16 May 2008 to 16 December 2010 by 1.3024, and corrects the density terms of the CO<sub>2</sub> flux with it. <code>LE</code> of this period decreases by 12 to 16 W m<sup>-2</sup> on average. With the corrected reading, the energy balance closure at summer midday in 2008-2010 falls from 1.10 to 0.93, which is the level of the other years. Before the correction, the CO<sub>2</sub> flux of this period showed too little uptake, by about 0.5 µmol m<sup>-2</sup> s<sup>-1</sup> at summer midday. The correction lowers the <code>FC</code> sum over the measured half-hours by 22 to 31 gC m<sup>-2</sup> per year in 2008-2010.</li>
+</ul>
+<p>The size of the H<sub>2</sub>O error is not certain. From September to December 2010, the corrected H<sub>2</sub>O flux in dry air is still 1.16 times that of the closed-path ISOFLUX LI-7200. After the calibration of 16 December 2010, the ratio is 1.04 (<a href="./L1.1_Reference_Tests.html#h2o-flux">Tests against closed-path references</a>). Either the error was larger at the end of the period, or the autumn of 2010 is different. Three months of data cannot decide this.</p>
+<p><strong>Recommendation.</strong> Keep both corrections. Check the size of the H<sub>2</sub>O gain of 2008-2010 against an independent reference, for example the energy balance by season. The quantum cascade laser of May-June 2008 cannot do this: it measured dried air and has no H<sub>2</sub>O channel (<a href="./Yearly_Notes.html#qcl-2008">Yearly Notes</a>).</p>
+<p>Neither error explains the cold-night or the daytime biases described above.</p>
+</section>
+<section id="le-of-the-two-gas-analysers-differs-in-humid-and-cold-conditions" class="level2">
+<h2 class="anchored" data-anchor-id="le-of-the-two-gas-analysers-differs-in-humid-and-cold-conditions">LE of the two gas analysers differs in humid and cold conditions</h2>
+<p>This concerns <code>LE</code> and <code>ET</code> across the change of gas analyser on 1 January 2016. In 2016-2017, when both analysers ran, the open-path LI-7500 (<code>IRGA75</code>) measured a higher <code>LE</code> than the enclosed-path LI-7200 (<code>IRGA72</code>). On the half-hours that both measured, it was about 9 % higher overall. The difference increases with humidity (<a href="#tbl-le-ratio" class="quarto-xref">Table&nbsp;6</a>) and with cold. The ratio is 2.7 below 0 °C and 1.03 above 20 °C. The gap-filled <code>LE</code> of the parallel period is 20 % higher with the LI-7500.</p>
+<div id="tbl-le-ratio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-le-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Ratio of the <code>LE</code> sums of the two analysers on the half-hours that both measured after all quality tests, and the daytime energy balance closure of each analyser, by relative humidity at 47 m. The closure is (<code>H + LE</code>) / (<code>NETRAD - G</code>) as a ratio of sums. Period: 11 January 2016 to 12 December 2017 (<a href="notebooks/90_OVERVIEW/FLUX_ET.html">overview of <code>ET</code></a>).
+</figcaption>
+<div aria-describedby="tbl-le-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>relative humidity</th>
+<th><code>LE</code> <code>IRGA75</code> / <code>IRGA72</code></th>
+<th>closure <code>IRGA75</code></th>
+<th>closure <code>IRGA72</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>below 60 %</td>
+<td>1.03</td>
+<td>0.93</td>
+<td>0.91</td>
+</tr>
+<tr class="even">
+<td>60-80 %</td>
+<td>1.05</td>
+<td>0.90</td>
+<td>0.88</td>
+</tr>
+<tr class="odd">
+<td>80-90 %</td>
+<td>1.14</td>
+<td>0.85</td>
+<td>0.81</td>
+</tr>
+<tr class="even">
+<td>90-95 %</td>
+<td>1.47</td>
+<td>0.80</td>
+<td>0.69</td>
+</tr>
+<tr class="odd">
+<td>95 % and above</td>
+<td>2.11</td>
+<td>0.72</td>
+<td>0.51</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The likely cause is in the LI-7200, not in the open-path analyser. In the tube and cell of an enclosed-path analyser, water vapour adsorbs on the walls. This adsorption damps the H2O fluctuations, and the damping increases with humidity. The <code>IRGA72</code> runs correct for this effect (Fratini et al.&nbsp;2012). But such corrections are often not sufficient above about 90 % relative humidity. Self-heating of the open-path analyser would bias its flux in the opposite direction.</p>
+<p>The energy balance supports this cause (<a href="#tbl-le-ratio" class="quarto-xref">Table&nbsp;6</a>). In dry air, the closure is about the same for both analysers. When humidity increases, the closure of the LI-7200 falls faster. At 99.5 % relative humidity or more, it is 0.45 for the LI-7200 and 0.69 for the LI-7500. Thus at high humidity, the <code>LE</code> of the LI-7500 is the more complete one.</p>
+<p>What this means for the data:</p>
+<ul>
+<li>The <code>LE</code> and <code>ET</code> of the LI-7200 (FP2026.1, and the current processing from 2016) are likely too low in humid and cold conditions.</li>
+<li>In the merged record of the current processing, the step in <code>LE</code> and <code>ET</code> at 1 January 2016 is instrumental. The mean of the gap-filled <code>ET</code> is about 740 mm per year in 2004-2015 (LI-7500) and about 615 mm in 2016-2025 (LI-7200). The step is about -126 mm per year. Do not read this difference as a change of the ecosystem.</li>
+<li><code>H</code> comes from the same sonic anemometer for both analysers and is homogeneous across 2016. In the overlap, the ratio of the two is 0.99. They agree to within 2 % in 2016 and 2017.</li>
+</ul>
+<p>The <code>LE</code> of the two analysers is not homogenized in the current processing.</p>
+</section>
+<section id="faulty-sample-flow-of-the-li-7200-in-december-2022" class="level2">
+<h2 class="anchored" data-anchor-id="faulty-sample-flow-of-the-li-7200-in-december-2022">Faulty sample flow of the LI-7200 in December 2022</h2>
+<p>From 5 to 20 December 2022, the logged sample flow of the LI-7200 was low and intermittent. From 8 to 19 December, it was mostly 0 to 3 l min<sup>-1</sup>. At this flow, ambient air does not flush the measuring cell, as in the other flow faults of <a href="./L3.2.html">Level 3.2</a>. The nighttime <code>NEE</code> that is kept after all quality tests in this period is +5 to +16 µmol m<sup>-2</sup> s<sup>-1</sup> at about -8 °C. This is far above a plausible winter respiration.</p>
+<p>These values are still in FP2026.1. In FP2026.1, do not use the measured fluxes of the LI-7200 of this period. The current chain removes <code>NEE</code> and <code>LE</code> from 5 December 17:15 to 20 December 11:15 (<code>TIMESTAMP_MIDDLE</code>).</p>
+<p>The logged flow cannot be used to search for more faults in 2022. From March to November 2022, the flow channel reads 0.0 while the fluxes are normal. This is a logging fault of the channel.</p>
+</section>
+<section id="night-time-nee-keeps-rising-above-the-ustar-thresholds" class="level2">
+<h2 class="anchored" data-anchor-id="night-time-nee-keeps-rising-above-the-ustar-thresholds">Night-time NEE keeps rising above the USTAR thresholds</h2>
+<p>At the same air temperature, night-time <code>NEE</code> of both analysers continues to rise with <code>USTAR</code> up to about 0.9 to 1.0 m s<sup>-1</sup>. This is well above the thresholds of both releases (<a href="./L3.3.html">Level 3.3</a>). It does not reach the plateau above the threshold that the USTAR filter assumes. Two explanations are possible, and the tower data cannot separate them. One is that at moderate turbulence, part of the respired CO2 still leaves the site without passing the sensor. The other is that wind draws additional CO2 out of the soil and the litter.</p>
+<p>The respiration of the daytime partitioning (<code>RECO_DT</code>, <a href="./L4.2.html">Level 4.2</a>) is not independent of the threshold. Its temperature sensitivity comes from the night records above the threshold that the chain applies. Thus <code>RECO_DT</code> moves with that threshold. At the current thresholds:</p>
+<ul>
+<li>for both analysers, night <code>NEE</code> divided by <code>RECO_DT</code> of the same half-hour reaches 1 at a <code>USTAR</code> of about 0.7 to 0.9 m s<sup>-1</sup>. From May to October, the ratio continues to rise to about 1.5;</li>
+<li>the nights kept at the median thresholds are 7 % (LI-7200) and 2 % (LI-7500) below <code>RECO_DT</code>;</li>
+<li>the two agree at 0.64 (LI-7200) and 0.46 m s<sup>-1</sup> (LI-7500); for the LI-7200, this is near <code>CUT_84</code>.</li>
+</ul>
+<p>With the thresholds of FP2026.1 in the chain, the kept nights agreed with <code>RECO_DT</code> near <code>CUT_16</code>. Thus the comparison does not constrain the threshold.</p>
+<p>Part of the high night <code>NEE</code> at high <code>USTAR</code> may be CO2 flushed out of the canopy air. When the wind increases after calm hours, CO2 that collected in the canopy passes the sensor. <a href="#tbl-flushing" class="quarto-xref">Table&nbsp;7</a> compares the nights after 3 calm hours (mean <code>USTAR</code> below 0.3 m s<sup>-1</sup>) with those after 3 windy hours (above 0.7 m s<sup>-1</sup>).</p>
+<div id="tbl-flushing" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-flushing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Night <code>NEE</code> as a multiple of <code>RECO_DT</code>, by the turbulence of the previous 3 hours.
+</figcaption>
+<div aria-describedby="tbl-flushing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Analyser</th>
+<th><code>USTAR</code> (m s<sup>-1</sup>)</th>
+<th>After calm hours</th>
+<th>After windy hours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LI-7500</td>
+<td>0.7 to 0.9</td>
+<td>1.4</td>
+<td>1.05</td>
+</tr>
+<tr class="even">
+<td>LI-7500</td>
+<td>above 0.9</td>
+<td>1.5</td>
+<td>1.4</td>
+</tr>
+<tr class="odd">
+<td>LI-7200</td>
+<td>above 0.9</td>
+<td>1.15 to 1.2 (moderately calm hours)</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For the LI-7500, the excess after calm hours appears from a <code>USTAR</code> of 0.7 m s<sup>-1</sup>. For the LI-7200, it appears only above 0.9 m s<sup>-1</sup>, and not for the few records after the calmest hours. From 0.5 to 0.9 m s<sup>-1</sup>, the night <code>NEE</code> of the LI-7200 is further below <code>RECO_DT</code> after calm hours. The calm cases are few (11 to 75 half-hours in the calmest class). After sustained wind, an excess over <code>RECO_DT</code> remains, and flushing does not explain it.</p>
+<p>Right above the threshold, the kept night records after calm hours read low, not high. At the <code>CUT_50</code> of the record of the site, they are 0.92 to 0.96 of <code>RECO_NT</code> (the respiration of the nighttime partitioning). After mixed hours, they are 1.02 to 1.10. No release of stored CO2 shows there.</p>
+<p>The storage term does not capture this release. This is a known limitation. The storage term of <a href="./L3.1.html">Level 3.1</a> comes from the CO2 concentration at one height, 47 m. In the flush cases, CO2 that leaves the canopy air should make the storage term negative. But the storage term is not clearly negative in these cases, and the flushed CO2 enters <code>NEE</code>.</p>
+<p>Thus the measured night-time <code>NEE</code> and the night-time respiration depend on the threshold. A higher threshold keeps only the windier nights, which have a higher <code>NEE</code>. The gap-filled nights and the night-time partitioning follow these nights. The current chain uses the lowest defensible thresholds (the moving point method). From the measured nights alone, the night-time respiration at the current median thresholds is 26 % (LI-7200) and 20 % (LI-7500) higher than at the threshold of FP2026.1. The <code>USTAR</code> uncertainty of <a href="./L4.1.html">Level 4.1</a>, from the <code>CUT_16</code> and <code>CUT_84</code> series, covers only part of this dependence.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Notebook">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Notebook
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="notebooks/30_FLUX_POST-PROCESSING_CHAIN/USTAR_THRESHOLD_DETECTION_2004-2026.09.html">USTAR threshold detection</a>, sections 4, 6, 9, 10 and 11</p>
+</div>
+</div>
+</section>
+<section id="ustar-thresholds-compared-with-fluxnet" class="level2">
+<h2 class="anchored" data-anchor-id="ustar-thresholds-compared-with-fluxnet">USTAR thresholds compared with FLUXNET</h2>
+<p>FLUXNET detects USTAR thresholds for each year with the method of <span class="citation" data-cites="pastorello_fluxnet2015_2020"><span class="nocase">Pastorello et al.</span> (<a href="#ref-pastorello_fluxnet2015_2020" role="doc-biblioref">2020</a>)</span>. For CH-LAE, the thresholds that FLUXNET detects change markedly after 2015 (<a href="#fig-ustar-fluxnet1" class="quarto-xref">Figure&nbsp;1</a>). The cause is not known. The change occurs at the same time as a change of gas analyser.</p>
+<p>Until 11 January 2016, the fluxes come only from the open-path LI-7500. Two other analysers measured beside it for limited periods: a quantum cascade laser in 2005 and 2008 (<a href="./Yearly_Notes.html#qcl-2005">Yearly Notes, 2005</a>, <a href="./Yearly_Notes.html#qcl-2008">2008</a>), and an LI-7200 from September 2010 to July 2011 (<a href="./Yearly_Notes.html#li-7200-measurements-september-2010-to-july-2011">Yearly Notes</a>). They are not part of the flux record. From 11 January 2016 to 12 December 2017, the two analysers ran in parallel. From 14 December 2017, the fluxes come only from the enclosed-path LI-7200, except from 17 January to 20 March 2019, when the LI-7500 replaced it.</p>
+<p>Thus before 2016, the threshold detection used LI-7500 <code>NEE</code>, corrected for self-heating in a similar way to <span class="citation" data-cites="kittler_high-quality_2017">Kittler et al. (<a href="#ref-kittler_high-quality_2017" role="doc-biblioref">2017</a>)</span>.</p>
+<p>This dataset does not use the FLUXNET thresholds. It filters <code>NEE</code> at three constant thresholds for each analyser (<a href="./L3.3.html">Level 3.3</a>). FLUXNET (ONEFlux v1.3) pools the moving point and the change point methods. The current thresholds come from the moving point method only (<a href="#tbl-ustar-fluxnet" class="quarto-xref">Table&nbsp;8</a>).</p>
+<div id="tbl-ustar-fluxnet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ustar-fluxnet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: USTAR thresholds of this dataset and of FLUXNET. The current thresholds are those applied in the processing of 10 November 2026.
+</figcaption>
+<div aria-describedby="tbl-ustar-fluxnet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thresholds for half-hourly <code>NEE</code></th>
+<th>m s<sup>-1</sup></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FP2026.1, LI-7200 (<code>CUT_50</code>)</td>
+<td>0.304</td>
+</tr>
+<tr class="even">
+<td>Current processing, LI-7200 (<code>CUT_50</code>)</td>
+<td>0.526</td>
+</tr>
+<tr class="odd">
+<td>Current processing, LI-7500 (<code>CUT_50</code>)</td>
+<td>0.435</td>
+</tr>
+<tr class="even">
+<td>FLUXNET, constant threshold (<code>CUT_REF</code>)</td>
+<td>0.43</td>
+</tr>
+<tr class="odd">
+<td>FLUXNET, per year (<code>VUT_REF</code>)</td>
+<td>0.23 to 0.35 until 2015, 0.46 to 0.60 from 2016</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The two current sets differ because of the years that each record covers, not because of the instruments. On the records that both analysers measured in 2016-2017, the method gives the same <code>CUT_50</code> (0.311 and 0.301 m s<sup>-1</sup>). One set from the merged record of the site is computed but not adopted (<a href="./Current_Processing.html#applied-since-the-run-of-4-november-2026">Current processing</a>).</p>
+<p>The thresholds explain the differences in the annual sums from 2016. Before 2016, they explain only part of the differences:</p>
+<ul>
+<li><p><strong>2016-2024, LI-7200.</strong> At the current thresholds, the two products agree on average. Over 2018-2024, the mean of this product is -32 gC m<sup>-2</sup> per year. FLUXNET gives +3 (<code>VUT_REF</code>) and -48 (<code>CUT_REF</code>). The night sums are 844 and 830 gC m<sup>-2</sup>. Single years still differ by up to about 200 gC m<sup>-2</sup>. On the half-hours that both measured, the two agree.</p>
+<p>FLUXNET keeps 10 to 19 % of the nights as measured. This product keeps 15 to 25 % (28 to 43 % with the thresholds of FP2026.1). With the thresholds of FP2026.1, this product showed more net uptake than FLUXNET. The higher thresholds keep fewer and windier nights, with higher <code>NEE</code>, and remove most of this difference.</p></li>
+<li><p><strong>2005-2015, LI-7500.</strong> FLUXNET shows more net uptake: -437 gC m<sup>-2</sup> per year in 2007-2015 against -138 here, and -141 against +116 in 2005-2006. The difference is at night. The night sums are about 680 gC m<sup>-2</sup> here and 350 in FLUXNET. By day, the two agree. The difference comes from the different corrections of the open-path flux and from the low winter nights of FLUXNET. The threshold of this product is above the FLUXNET thresholds of these years, and this adds to the difference (see <a href="./IRGA75_Comparisons.html#comparison-with-fluxnet">Comparisons of the LI-7500 years</a>).</p></li>
+</ul>
+<p>The same dependence shows within FLUXNET. Where the yearly thresholds of <code>VUT_REF</code> are below the constant one (to 2015), <code>VUT_REF</code> gives more uptake than <code>CUT_REF</code>. Where they are above it (from 2016), it gives less uptake.</p>
+<div id="fig-ustar-fluxnet1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ustar-fluxnet1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/USTAR_thresholds_from_FLUXNET_NEE_VUT_2004-2023.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: USTAR thresholds detected by FLUXNET, based on data 2004-2023, from the file FLX_CH-Lae_FLUXNET2015_AUXNEE_2004-2023_1-3.csv."><img src="images/USTAR_thresholds_from_FLUXNET_NEE_VUT_2004-2023.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ustar-fluxnet1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: USTAR thresholds detected by FLUXNET, based on data 2004-2023, from the file <code>FLX_CH-Lae_FLUXNET2015_AUXNEE_2004-2023_1-3.csv</code>.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Notebook">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Notebook
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="notebooks/30_FLUX_POST-PROCESSING_CHAIN/USTAR_THRESHOLD_DETECTION_2004-2026.09.html">USTAR threshold detection</a>, section 7; <a href="notebooks/90_OVERVIEW/Sonic_Anemometer.html">Sonic anemometer data</a></p>
+</div>
+</div>
+</section>
+<section id="time-shift-in-incoming-shortwave-radiation-from-2022" class="level2">
+<h2 class="anchored" data-anchor-id="time-shift-in-incoming-shortwave-radiation-from-2022">Time shift in incoming shortwave radiation from 2022</h2>
+<p>From 2022 onwards, the daily cycle of incoming shortwave radiation at 47 m (<code>SW_IN_T1_47_1</code>) lags behind potential radiation by a few minutes (<a href="#fig-phaseshiftfft-16-25" class="quarto-xref">Figure&nbsp;2</a>). The shift is already in the raw data, and no error was found in the processing. Its cause is not known. The product page is <a href="./Meteo_Data_SW_IN.html">Incoming shortwave radiation at 47 m</a>.</p>
+<section id="method" class="level3">
+<h3 class="anchored" data-anchor-id="method">Method</h3>
+<p>The shift was detected from the phase of the 24-hour component (FFT) of measured and potential radiation on clear days. On these days, the measured radiation reached at least 70 % of the potential. The 2016-2024 record has a median offset of +1.93 min. From 2022, the daily shifts are larger.</p>
+</section>
+<section id="checks-of-the-processing" class="level3">
+<h3 class="anchored" data-anchor-id="checks-of-the-processing">Checks of the processing</h3>
+<p>Each processing step was checked at the half-hour of 1 August 2022, 09:00 to 09:30 (<a href="#tbl-swin-checks" class="quarto-xref">Table&nbsp;9</a>). The value does not change through resampling, the change to the middle timestamp, gap-filling or the merge with the flux data. Thus none of these steps causes a shift. Air temperature at 09:15, averaged by hand from the 1-minute raw files, also matches.</p>
+<div id="tbl-swin-checks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-swin-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Value of the half-hour of 1 August 2022, 09:00 to 09:30, at each processing stage.
+</figcaption>
+<div aria-describedby="tbl-swin-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th><code>SW_IN</code> (W m<sup>-2</sup>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1-minute raw values from 09:01 to 09:30, averaged by hand</td>
+<td>654.8015067</td>
+</tr>
+<tr class="even">
+<td>Meteo screening, which reads the database and resamples to 30 minutes</td>
+<td>654.801507</td>
+</tr>
+<tr class="odd">
+<td>With the correction of negative nighttime values (an offset of about -10 W m<sup>-2</sup>), in the screening output and in the screened data downloaded from the database</td>
+<td>665.219439</td>
+</tr>
+<tr class="even">
+<td>Offset correction run again on the merged record of all <code>SW_IN</code> sources</td>
+<td>664.929319</td>
+</tr>
+<tr class="odd">
+<td>At 09:15 after conversion to <code>TIMESTAMP_MIDDLE</code> for gap-filling, after gap-filling, and after the merge with the flux data</td>
+<td>664.929319</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The FFT analysis was also repeated on data from different stages. The results are identical for the 1-minute raw file of August 2022 and for the 1-minute data downloaded from the database. The median shift is 6.39 min at 30-minute resolution and 5.90 min at 1-minute resolution. The results for July 2021 are also identical, at both resolutions.</p>
+<div id="fig-phaseshiftfft-16-25" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phaseshiftfft-16-25-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/CH-LAE_2016-2024_phase_shift_fft_SWINvsSWINPOT.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Time shift in incoming shortwave radiation, 2016-2024, from the phase of the 24-hour FFT component of measured against potential radiation, 30-minute data. Top: daily shifts with a 15-day rolling median, showing a lag from 2022. Middle: distribution of all shifts, median +1.93 min. Bottom: monthly distributions."><img src="images/CH-LAE_2016-2024_phase_shift_fft_SWINvsSWINPOT.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phaseshiftfft-16-25-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Time shift in incoming shortwave radiation, 2016-2024, from the phase of the 24-hour FFT component of measured against potential radiation, 30-minute data. Top: daily shifts with a 15-day rolling median, showing a lag from 2022. Middle: distribution of all shifts, median +1.93 min. Bottom: monthly distributions.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="gpp-and-reco-at-high-daytime-temperatures" class="level2">
+<h2 class="anchored" data-anchor-id="gpp-and-reco-at-high-daytime-temperatures">GPP and RECO at high daytime temperatures</h2>
+<p>This concerns <code>GPP</code> and <code>RECO</code> of <a href="./L4.2.html">Level 4.2</a> in the current processing, from both partitioning methods and both analysers. The numbers below are from the LI-7200, June to September 2016-2026.</p>
+<p><code>RECO</code> is not measured. Both methods model it from air temperature at 47 m with a Lloyd-Taylor curve. The temperature response of this curve comes from the nights. The night-time method fits the whole curve on night-time <code>NEE</code> and applies it to the daytime temperatures. <code>GPP</code> is then <code>RECO</code> minus <code>NEE</code>. The daytime method fits the level of respiration on daytime data, but keeps the temperature response from the nights.</p>
+<p>Days are warmer than nights, so in warm hours the model is applied beyond the temperatures that it was fitted on:</p>
+<div id="tbl-reco-extrapolation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reco-extrapolation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: Share of the daytime half-hours warmer than the nights that the respiration model is fitted on, and the mean measured night-time <code>NEE</code>, per class of air temperature.
+</figcaption>
+<div aria-describedby="tbl-reco-extrapolation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Air temperature</th>
+<th>Daytime half-hours warmer than every fitted night within ±7 days</th>
+<th>Measured night-time <code>NEE</code> (µmol m<sup>-2</sup> s<sup>-1</sup>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12-16 °C</td>
+<td>1 %</td>
+<td>6.65</td>
+</tr>
+<tr class="even">
+<td>16-20 °C</td>
+<td>6 %</td>
+<td>6.90</td>
+</tr>
+<tr class="odd">
+<td>20-24 °C</td>
+<td>25 %</td>
+<td>5.99</td>
+</tr>
+<tr class="even">
+<td>24-28 °C</td>
+<td>52 %</td>
+<td>5.24</td>
+</tr>
+<tr class="odd">
+<td>28 °C and above</td>
+<td>92 %</td>
+<td>4.27 (20 half-hours)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ul>
+<li><strong>The modelled response to temperature is weak.</strong> Between 10 and 20 °C, the fitted temperature sensitivity corresponds to a Q10 of 1.2 to 1.6 (night-time method) and 1.3 to 1.8 (daytime method).</li>
+<li><strong>The measured nights do not rise with temperature above 20 °C.</strong> Measured night-time <code>NEE</code> is highest at 16-20 °C and lower in warmer nights. Most of the warmer nights are in July and August. In these months, the night-time method also fits a lower base level of respiration.</li>
+<li><strong>The model has no other driver.</strong> At a fixed air temperature, modelled <code>RECO</code> is nearly constant through the day. Soil temperature (which lags behind air temperature), light (which lowers leaf respiration) and soil water enter only through the slowly changing base level. These limits suggest that in the warmest hours, modelled daytime <code>RECO</code> (and with it <code>GPP</code>) is too high, not too low. The size of this error is not known.</li>
+</ul>
+<div id="fig-reco-by-ta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reco-by-ta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/NEP_IRGA72_diurnal_by_TA.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Mean NEP and its partitioning into GPP and RECO per hour of the day, June to September 2016-2026, by air temperature. In the warmest hours, net uptake falls. Both methods assign the drop to GPP, and modelled RECO stays nearly flat. Drawn by the notebook NEP_DIURNAL_BY_TA_IRGA72."><img src="images/NEP_IRGA72_diurnal_by_TA.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reco-by-ta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Mean NEP and its partitioning into GPP and RECO per hour of the day, June to September 2016-2026, by air temperature. In the warmest hours, net uptake falls. Both methods assign the drop to <code>GPP</code>, and modelled <code>RECO</code> stays nearly flat. Drawn by the notebook <a href="notebooks/95_DOCS_FIGURES/NEP_DIURNAL_BY_TA_IRGA72.html"><code>NEP_DIURNAL_BY_TA_IRGA72</code></a>.
+</figcaption>
+</figure>
+</div>
+<p>What this means for the data:</p>
+<ul>
+<li>For responses to heat, use <code>NEE</code> (or <code>NEP</code>). It is measured, or gap-filled from measured half-hours.</li>
+<li><code>GPP</code> and <code>RECO</code> above about 24 °C are model results outside the fitted range. A difference of <code>RECO</code> between temperature classes is a property of the model, not a measured response.</li>
+</ul>
+</section>
+<section id="uncertainty-of-the-annual-nee-sums" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty-of-the-annual-nee-sums">Uncertainty of the annual NEE sums</h2>
+<p>This concerns the annual and multi-year <code>NEE</code> sums of the current processing. There, the mean of the gap-filled <code>NEE</code> (<code>CUT_50</code>) is +38 gC m<sup>-2</sup> per year in 2004-2015 (LI-7500) and -23 gC m<sup>-2</sup> per year in 2016-2025 (LI-7200). The sum over 2004-2025 is about +230 gC m<sup>-2</sup>. The record is close to neutral. The sign of the budget is not resolved, because each of the open points below is as large as the annual sums or larger.</p>
+<section id="effect-of-the-processing-steps-on-the-li-7500-years" class="level3">
+<h3 class="anchored" data-anchor-id="effect-of-the-processing-steps-on-the-li-7500-years">Effect of the processing steps on the LI-7500 years</h3>
+<div id="tbl-nee-steps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nee-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11: Effect of each step on the annual <code>NEE</code> of the LI-7500, in gC m<sup>-2</sup> per year, <code>CUT_50</code>. Positive values move <code>NEE</code> towards a source. Additive corrections: the mean change per half-hour on the measured records, day and night separately, times the number of day and night half-hours of the year. Storage: the annual sum. Filters: the gap-filled value minus the removed value, summed over the removed records. The steps overlap and do not add up to <code>NEE</code>. Scratch analysis of November 2026; a notebook is to follow.
+</figcaption>
+<div aria-describedby="tbl-nee-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Mean, 2004-2015</th>
+<th>Range of the years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Density (WPL) correction, <a href="./L1_EddyPro_Settings.html">Level 1</a></td>
+<td>+1315</td>
+<td>+1030 to +1742</td>
+</tr>
+<tr class="even">
+<td>Heating term of <a href="./L1.1.html">Level 1.1</a>, day</td>
+<td>+575</td>
+<td>+307 to +762</td>
+</tr>
+<tr class="odd">
+<td>Quality flags of <a href="./L2.html">Level 2</a>, including the AGC test</td>
+<td>+188</td>
+<td>+34 to +409</td>
+</tr>
+<tr class="even">
+<td><code>USTAR</code> filter at <code>CUT_50</code>, <a href="./L3.3.html">Level 3.3</a></td>
+<td>+143</td>
+<td>+69 to +235</td>
+</tr>
+<tr class="odd">
+<td>Wet-night fill instead of XGBoost alone, <a href="./L4.1.html">Level 4.1</a></td>
+<td>+92</td>
+<td>+35 to +160</td>
+</tr>
+<tr class="even">
+<td>Heating term of Level 1.1, night</td>
+<td>+65</td>
+<td>+23 to +126</td>
+</tr>
+<tr class="odd">
+<td>Storage term, <a href="./L3.1.html">Level 3.1</a></td>
+<td>+13</td>
+<td>-5 to +39</td>
+</tr>
+<tr class="even">
+<td><code>NEGNIGHT</code> and <code>NEGNIGHTS</code>, <a href="./L3.2.html">Level 3.2</a></td>
+<td>+10</td>
+<td>+1 to +35</td>
+</tr>
+<tr class="odd">
+<td>Periods removed by hand (2004, 2013, 2014)</td>
+<td>+9</td>
+<td>-12 to +87</td>
+</tr>
+<tr class="even">
+<td><code>HAMPEL_2</code></td>
+<td>-23</td>
+<td>-48 to +1</td>
+</tr>
+<tr class="odd">
+<td>WPL thermal term of Level 1.1</td>
+<td>-43</td>
+<td>-228 to +71</td>
+</tr>
+<tr class="even">
+<td>High-frequency spectral correction</td>
+<td>-68</td>
+<td>-79 to -53</td>
+</tr>
+<tr class="odd">
+<td>Absolute limits (<code>ABSLIM</code>)</td>
+<td>-141</td>
+<td>-445 to +38</td>
+</tr>
+<tr class="even">
+<td><strong>Annual <code>NEE</code></strong></td>
+<td><strong>+38</strong></td>
+<td><strong>-41 to +271</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>An open-path analyser requires the density correction, and its size here is usual. Of the corrections with an uncertain size, the daytime heating term is the largest.</p>
+</section>
+<section id="open-points-by-size" class="level3">
+<h3 class="anchored" data-anchor-id="open-points-by-size">Open points, by size</h3>
+<ul>
+<li><p><strong>The <code>USTAR</code> threshold.</strong> Night <code>NEE</code> continues to rise above the thresholds (<a href="#night-time-nee-keeps-rising-above-the-ustar-thresholds">see above</a>), so the threshold sets the night total. <code>CUT_16</code> to <code>CUT_84</code> span about 160 gC m<sup>-2</sup> per year for the LI-7500 and about 80 for the LI-7200. Summed over 2004-2025, they span -1370 to +1330 gC m<sup>-2</sup>, against +230 at <code>CUT_50</code>. The tower data cannot resolve this point, because the storage term comes from one height and advection is not measured.</p></li>
+<li><p><strong>The daytime flux of 2004-2009.</strong> The daytime heating part is scaled by 0.6 before 2008, with 0.4 to 1.0 as the stated range (<a href="./L1.1.html#known-limitations">Level 1.1</a>). The mean daytime bias of the half-hourly flux against the reference analysers points to different scales in the two campaigns. The scale is about 0 in October 2005 (85 half-hours) and about 1.3 in 2008 (176 half-hours), each with a standard error of about 0.15. Against the LI-7200 in 2016-2017, where it is in sample, the scale is 0.95. The October 2005 value is below the stated range.</p>
+<p><code>NEE</code> changes approximately linearly with the scale. Thus a scale of 0 would lower the annual <code>NEE</code> of 2004-2007 by about 320 to 410 gC m<sup>-2</sup> per year. A scale that decreases with incoming shortwave radiation was tested, and the data do not support it. It biases the LI-7500 by -2 to -3.5 µmol m<sup>-2</sup> s<sup>-1</sup> above 300 W m<sup>-2</sup> in 2008 and in 2016-2017. Outside data are necessary to find whether the forest took up less CO2 in these years (<a href="./IRGA75_Comparisons.html#what-this-means">Comparisons of the LI-7500 years</a>).</p></li>
+<li><p><strong>The nights of the LI-7500.</strong> Over the full period from 11 January 2016 to 12 December 2017, the sum of the nighttime <code>NEE</code> of the LI-7500 is 290 gC m<sup>-2</sup> below that of the LI-7200. Two causes are identified. First, the temperature model of the wet-night fill is fitted on dry nights. It also falls 1.3 to 2.4 µmol m<sup>-2</sup> s<sup>-1</sup> below the measured LI-7200 nights with a wet LI-7500 window (AGC of 56.25 or more). Second, the LI-7500 threshold admits nights at a <code>USTAR</code> of 0.435 to 0.526 m s<sup>-1</sup> that are about 1.2 µmol m<sup>-2</sup> s<sup>-1</sup> below that model.</p>
+<p>The LI-7200 thresholds, applied to the LI-7500, raise the annual <code>NEE</code> of 2004-2015 by about 55 gC m<sup>-2</sup> per year. A seasonal factor for wet-window nights, fitted on the overlap, raises it by about 125. Neither change is adopted yet. See also <a href="#nighttime-nee-of-the-li-7500-is-too-low-on-cold-and-humid-nights">Nighttime NEE of the LI-7500 is too low on cold and humid nights</a>.</p></li>
+<li><p><strong>Calibration of 2004-2010.</strong> This error is not corrected. Its effect is +11 to +55 gC m<sup>-2</sup> per year in 2004-2007 and -27 to -38 in 2008-2010 (<a href="#calibration-of-the-li-7500-in-2004-2010">see above</a>). The density correction uses the air temperature of the LI-7500 thermistor, which reads about 2 K high at night. Thus <code>FC</code> is about 1 % low in magnitude. This also applies to the LI-7200 runs up to <code>2018_1</code> (<a href="./L1_EddyPro_Settings.html#settings-that-differ-between-the-gas-analysers">EddyPro settings</a>).</p></li>
+<li><p><strong>The LI-7200 years.</strong> The period from 10 January to 20 March 2019 is gap-filled (<a href="#no-measured-h-from-10-january-to-20-march-2019">see above</a>). 2017 is the largest annual source of the LI-7200 years (+211 gC m<sup>-2</sup>). This year was not examined further.</p></li>
+<li><p><strong>A combined uncertainty per year is not yet given.</strong> <a href="./L4.1.html">Level 4.1</a> gives the random and the <code>USTAR</code> uncertainty. The uncertainties of the Level-1.1 correction, of the daytime scale and of the night treatment are not combined with them yet.</p></li>
+</ul>
+<p>What this means for the data:</p>
+<ul>
+<li>The current processing cannot show whether the forest was a net sink or a net source over 2004-2025. Interannual differences within the record of one analyser are better constrained than the absolute sums.</li>
+<li>Independent data would narrow the two largest points. These data are biometric and inventory data (<span class="citation" data-cites="etzold_carbon_2011">Etzold et al. (<a href="#ref-etzold_carbon_2011" role="doc-biblioref">2011</a>)</span>), a CO2 profile at the tower, and the LI-7200 data of December 2010 to June 2011. These LI-7200 data were not found (see <a href="./Yearly_Notes.html">Yearly Notes</a>).</li>
+</ul>
+</section>
+</section>
+<section id="corrected-in-the-current-processing" class="level2">
+<h2 class="anchored" data-anchor-id="corrected-in-the-current-processing">Corrected in the current processing</h2>
+<p>The current processing corrects two problems of earlier processing versions of the LI-7500 record:</p>
+<ul>
+<li><strong>Clock shift of July 2013.</strong> The names of the raw files of 6 to 12 July 2013 are 7 hours late. Before post-processing, the flux records of this week are moved back by 7 hours. On 12 July 2013, the period from 13:15 to 19:45 has no flux. See <a href="./Yearly_Notes.html#shifted-timestamps-in-july-2013">Yearly Notes, 2013</a>.</li>
+<li><strong><code>VPD</code> as a driver of the Level-1.1 correction.</strong> The correction is now fitted without <code>VPD</code>, because the humidity probes before and after 2016 differ near saturation. With <code>VPD</code>, the cold nights of 2004-2015 were corrected too little. See <a href="./L1.1.html">Level-1.1</a>.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-etzold_carbon_2011" class="csl-entry" role="listitem">
+Etzold, Sophia, Nadine K. Ruehr, Roman Zweifel, et al. 2011. <span>“The Carbon Balance of Two Contrasting Mountain Forest Ecosystems in <span>Switzerland</span>: Similar Annual Trends, but Seasonal Differences.”</span> <em>Ecosystems</em> 14 (8): 1289–309. <a href="https://doi.org/10.1007/s10021-011-9481-3">https://doi.org/10.1007/s10021-011-9481-3</a>.
+</div>
+<div id="ref-kittler_high-quality_2017" class="csl-entry" role="listitem">
+Kittler, Fanny, Werner Eugster, Thomas Foken, Martin Heimann, Olaf Kolle, and Mathias Göckede. 2017. <span>“High-Quality Eddy-Covariance <span>CO2</span> Budgets Under Cold Climate Conditions.”</span> <em>Journal of Geophysical Research: Biogeosciences</em> 122 (8): 2064–84. <a href="https://doi.org/10.1002/2017JG003830">https://doi.org/10.1002/2017JG003830</a>.
+</div>
+<div id="ref-pastorello_fluxnet2015_2020" class="csl-entry" role="listitem">
+<span class="nocase">Pastorello, Gilberto, Carlo Trotta, Eleonora Canfora, et al.</span> 2020. <span>“The <span>FLUXNET2015</span> Dataset and the <span>ONEFlux</span> Processing Pipeline for Eddy Covariance Data.”</span> <em>Scientific Data</em> 7: 225. <a href="https://doi.org/10.1038/s41597-020-0534-3">https://doi.org/10.1038/s41597-020-0534-3</a>.
+</div>
+</div>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!--
+
+  Moves the page's "Modified" date out of the top title block and into the right
+
+  ("On this page") sidebar, at the very end. Quarto has no built-in option to
+
+  relocate title-block metadata, so we do it client-side: read the
+
+  `date-modified` value Quarto emits, drop the title meta block, and append a
+
+  "Last updated" line at the bottom of the right margin sidebar. Falls back to
+
+  the left sidebar on pages that have no TOC (so the right sidebar is absent).
+
+  Wired in via docs/_quarto.yml -> format.html.include-after-body.
+
+-->
+
+<style>
+
+  .sidebar-last-modified {
+
+    margin: 1rem 0 0.5rem;
+
+    padding-top: 0.6rem;
+
+    /* Theme-agnostic (works under both cosmo light and darkly dark). */
+
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+
+    font-size: 0.8rem;
+
+    color: inherit;
+
+    opacity: 0.75;
+
+    line-height: 1.35;
+
+  }
+
+  .sidebar-last-modified .slm-label {
+
+    display: block;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+    font-size: 0.7rem;
+
+    opacity: 0.85;
+
+  }
+
+</style>
+
+<script>
+
+  window.addEventListener("DOMContentLoaded", function () {
+
+    var meta = document.querySelector(".quarto-title-meta");
+
+    var dateEl = (meta || document).querySelector(".date-modified");
+
+    if (!dateEl) return;
+
+    var dateText = dateEl.textContent.trim();
+
+
+
+    // Remove the date from the top title block (author is already footer-only,
+
+    // so the title meta holds nothing else).
+
+    if (meta) meta.remove();
+
+
+
+    // Prefer the right ("On this page") sidebar; fall back to the left one on
+
+    // pages without a TOC.
+
+    var right = document.getElementById("quarto-margin-sidebar");
+
+    var left = document.getElementById("quarto-sidebar");
+
+    var host = right || left;
+
+    if (!host) return;
+
+
+
+    var box = document.createElement("div");
+
+    box.className = "sidebar-last-modified";
+
+    var label = document.createElement("span");
+
+    label.className = "slm-label";
+
+    label.textContent = "Last updated";
+
+    box.appendChild(label);
+
+    box.appendChild(document.createTextNode(dateText));
+
+
+
+    if (right) {
+
+      host.appendChild(box); // end of the right sidebar, after the TOC
+
+    } else {
+
+      var container = left.querySelector(".sidebar-menu-container") || left;
+
+      container.appendChild(box);
+
+    }
+
+  });
+
+</script>
+
+<!--
+
+  Relocates Quarto's light/dark theme toggle out of the left sidebar title into
+
+  the top of the right ("On this page") sidebar. Quarto has no option to place
+
+  the toggle there, so we move the node client-side on load. On pages without a
+
+  TOC (no right sidebar) the toggle is left where Quarto put it. Styling is in
+
+  styles.css (.margin-theme-toggle, .quarto-color-scheme-toggle). Wired in via
+
+  docs/_quarto.yml -> format.html.include-after-body.
+
+-->
+
+<script>
+
+  window.addEventListener("DOMContentLoaded", function () {
+
+    var tools = document.querySelector(
+
+      "#quarto-sidebar .sidebar-title .sidebar-tools-main"
+
+    );
+
+    var right = document.getElementById("quarto-margin-sidebar");
+
+    if (!tools || !right) return;
+
+    var holder = document.createElement("div");
+
+    // `sidebar-navigation` makes Quarto's own (theme-aware) sun/moon icon rules
+
+    // match the toggle here in the right sidebar -- they're scoped to that class
+
+    // and would otherwise leave an empty icon box. styles.css neutralizes the
+
+    // stray padding that class brings.
+
+    holder.className = "margin-theme-toggle sidebar-navigation";
+
+    holder.appendChild(tools); // move the node (the toggle lives inside)
+
+    right.insertBefore(holder, right.firstChild);
+
+  });
+
+</script>
+
+<!--
+
+  Make every Mermaid diagram pannable and zoomable.
+
+
+
+  Quarto renders a ```{mermaid} cell to an inline <svg>, which its `lightbox: auto`
+
+  setting cannot help with: lightbox works on <img> elements. The flowcharts on
+
+  Meteo_Product_Chain.qmd and FPC.qmd are wide enough that Quarto scales them down
+
+  to the article width, which leaves the node labels small and the diagram hard to
+
+  follow. So each one is wrapped in a viewport it can be moved around inside.
+
+
+
+  Deliberate choices, both about not surprising the reader:
+
+
+
+  - A plain mouse wheel scrolls the page as usual. Zoom needs Ctrl (or Cmd), so a
+
+    reader scrolling past a diagram is never trapped inside it.
+
+  - The viewport can be dragged taller by its bottom edge, because how much height
+
+    a diagram deserves depends on the diagram.
+
+
+
+  No external library and no CDN: the whole behaviour is a few dozen lines, and the
+
+  site would otherwise gain a network dependency for it.
+
+-->
+
+<style>
+
+  .mzoom-wrap {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(128, 128, 128, 0.35);
+
+    border-radius: 4px;
+
+    resize: vertical;
+
+    min-height: 220px;
+
+    height: 460px;
+
+    background: transparent;
+
+    touch-action: none;
+
+  }
+
+  .mzoom-wrap.mzoom-grabbing { cursor: grabbing; }
+
+  .mzoom-wrap:not(.mzoom-grabbing) { cursor: grab; }
+
+  .mzoom-wrap > svg {
+
+    transform-origin: 0 0;
+
+    max-width: none !important;
+
+    max-height: none !important;
+
+    width: auto;
+
+    height: auto;
+
+    display: block;
+
+  }
+
+  .mzoom-bar {
+
+    position: absolute;
+
+    top: 6px;
+
+    right: 6px;
+
+    display: flex;
+
+    gap: 4px;
+
+    z-index: 2;
+
+  }
+
+  .mzoom-bar button {
+
+    font: inherit;
+
+    font-size: 0.85rem;
+
+    line-height: 1;
+
+    padding: 4px 8px;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(128, 128, 128, 0.45);
+
+    border-radius: 3px;
+
+    background: rgba(127, 127, 127, 0.12);
+
+    color: inherit;
+
+  }
+
+  .mzoom-bar button:hover { background: rgba(127, 127, 127, 0.28); }
+
+  .mzoom-hint {
+
+    position: absolute;
+
+    left: 8px;
+
+    bottom: 6px;
+
+    font-size: 0.75rem;
+
+    opacity: 0.6;
+
+    pointer-events: none;
+
+  }
+
+</style>
+
+
+
+<script>
+
+(function () {
+
+  var MIN = 0.15, MAX = 8;
+
+
+
+  function enhance(svg) {
+
+    if (svg.dataset.mzoom) return;
+
+    svg.dataset.mzoom = "1";
+
+
+
+    var wrap = document.createElement("div");
+
+    wrap.className = "mzoom-wrap";
+
+    svg.parentNode.insertBefore(wrap, svg);
+
+    wrap.appendChild(svg);
+
+
+
+    var bar = document.createElement("div");
+
+    bar.className = "mzoom-bar";
+
+    wrap.appendChild(bar);
+
+
+
+    var hint = document.createElement("div");
+
+    hint.className = "mzoom-hint";
+
+    hint.textContent = "drag to pan · ctrl+wheel to zoom";
+
+    wrap.appendChild(hint);
+
+
+
+    var k = 1, tx = 0, ty = 0;
+
+
+
+    function apply() {
+
+      svg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + k + ")";
+
+    }
+
+
+
+    // Fit the whole diagram into the viewport, centred, with a small margin.
+
+    function fit() {
+
+      var box = svg.getBBox ? svg.getBBox() : null;
+
+      var w = box && box.width ? box.width : svg.clientWidth;
+
+      var h = box && box.height ? box.height : svg.clientHeight;
+
+      if (!w || !h) return;
+
+      k = Math.min(wrap.clientWidth / w, wrap.clientHeight / h) * 0.95;
+
+      k = Math.max(MIN, Math.min(MAX, k));
+
+      tx = (wrap.clientWidth - w * k) / 2 - (box ? box.x * k : 0);
+
+      ty = (wrap.clientHeight - h * k) / 2 - (box ? box.y * k : 0);
+
+      apply();
+
+    }
+
+
+
+    // Zoom about a point in viewport coordinates, so the thing under the cursor
+
+    // stays under the cursor.
+
+    function zoomAt(px, py, factor) {
+
+      var next = Math.max(MIN, Math.min(MAX, k * factor));
+
+      tx = px - (px - tx) * (next / k);
+
+      ty = py - (py - ty) * (next / k);
+
+      k = next;
+
+      apply();
+
+    }
+
+
+
+    function button(label, title, fn) {
+
+      var b = document.createElement("button");
+
+      b.type = "button";
+
+      b.textContent = label;
+
+      b.title = title;
+
+      b.addEventListener("click", function (e) { e.preventDefault(); fn(); });
+
+      bar.appendChild(b);
+
+    }
+
+    button("−", "Zoom out", function () {
+
+      zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1 / 1.25);
+
+    });
+
+    button("+", "Zoom in", function () {
+
+      zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1.25);
+
+    });
+
+    button("⤢", "Fit to view", fit);
+
+
+
+    wrap.addEventListener("wheel", function (e) {
+
+      // Plain wheel keeps scrolling the page; only ctrl/cmd zooms.
+
+      if (!e.ctrlKey && !e.metaKey) return;
+
+      e.preventDefault();
+
+      var r = wrap.getBoundingClientRect();
+
+      zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+
+    }, { passive: false });
+
+
+
+    var dragging = false, lastX = 0, lastY = 0;
+
+    wrap.addEventListener("pointerdown", function (e) {
+
+      if (e.target.closest(".mzoom-bar")) return;
+
+      dragging = true;
+
+      lastX = e.clientX;
+
+      lastY = e.clientY;
+
+      wrap.classList.add("mzoom-grabbing");
+
+      wrap.setPointerCapture(e.pointerId);
+
+    });
+
+    wrap.addEventListener("pointermove", function (e) {
+
+      if (!dragging) return;
+
+      tx += e.clientX - lastX;
+
+      ty += e.clientY - lastY;
+
+      lastX = e.clientX;
+
+      lastY = e.clientY;
+
+      apply();
+
+    });
+
+    function endDrag(e) {
+
+      if (!dragging) return;
+
+      dragging = false;
+
+      wrap.classList.remove("mzoom-grabbing");
+
+      try { wrap.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
+
+    }
+
+    wrap.addEventListener("pointerup", endDrag);
+
+    wrap.addEventListener("pointercancel", endDrag);
+
+    wrap.addEventListener("dblclick", fit);
+
+
+
+    // getBBox needs the SVG laid out, so fit on the next frame, and again once
+
+    // fonts have settled since label widths move the bounding box.
+
+    requestAnimationFrame(fit);
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  }
+
+
+
+  function scan() {
+
+    document.querySelectorAll("pre.mermaid > svg, .mermaid > svg").forEach(enhance);
+
+  }
+
+
+
+  // Mermaid renders after our script runs, and Quarto gives no hook for it, so
+
+  // watch for the SVG appearing and stop once every diagram has one.
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    scan();
+
+    var targets = document.querySelectorAll("pre.mermaid, .mermaid");
+
+    if (!targets.length) return;
+
+    var obs = new MutationObserver(function () {
+
+      scan();
+
+      var pending = document.querySelectorAll(
+
+        "pre.mermaid:not(:has(> svg[data-mzoom])), .mermaid:not(:has(> svg[data-mzoom]))");
+
+      if (!pending.length) obs.disconnect();
+
+    });
+
+    targets.forEach(function (t) { obs.observe(t, { childList: true, subtree: true }); });
+
+    // Backstop for browsers without :has() support in querySelectorAll.
+
+    setTimeout(function () { scan(); obs.disconnect(); }, 8000);
+
+  });
+
+})();
+
+</script>
+
+<!--
+
+  The sidebar brand: the site mark beside the name, on one line, with the site code in bold.
+
+
+
+  Quarto's sidebar title is plain text, so this script replaces the title link's text with an
+
+  inline copy of logo.svg and the wordmark. The mark carries its own dark tile, so it reads on
+
+  both the light and the dark theme and needs no theme variable.
+
+
+
+  The inline SVG is a hand-made copy of docs/logo.svg: keep it in sync with logo.svg whenever
+
+  the drawing changes. The favicon (favicon.*) is the same artwork.
+
+-->
+
+<style>
+
+  .site-brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    text-decoration: none;
+
+  }
+
+  .site-brand svg {
+
+    width: 26px;
+
+    height: 26px;
+
+    flex-shrink: 0;
+
+  }
+
+  .site-brand > span { white-space: nowrap; font-size: 0.85em; }
+
+  .site-brand .site-brand-bold { font-weight: 700; }
+
+  .site-brand .site-brand-normal { font-weight: 400; }
+
+</style>
+
+<script>
+
+(function () {
+
+  var link = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (!link) return;
+
+  link.classList.add("site-brand");
+
+  link.setAttribute("aria-label", "CH-LAE Flux Product, home");
+
+  link.innerHTML =
+
+    '<svg viewBox="0 0 256 256" aria-hidden="true">' +
+
+    '<rect width="256" height="256" rx="46" fill="#054766"/>' +
+
+    '<polygon points="85,196 103,196 108,230 80,230" fill="#ffffff"/>' +
+
+    '<g fill="#67c5aa">' +
+
+    '<polygon points="94,26 136,100 52,100"/>' +
+
+    '<polygon points="94,66 150,152 38,152"/>' +
+
+    '<polygon points="94,106 164,202 24,202"/>' +
+
+    '</g>' +
+
+    '<polygon points="168,152 188,152 196,230 160,230" fill="#ffffff"/>' +
+
+    '<g fill="#b2e6d8">' +
+
+    '<circle cx="178" cy="96" r="36"/><circle cx="152" cy="142" r="32"/>' +
+
+    '<circle cx="204" cy="142" r="32"/><circle cx="178" cy="118" r="44"/>' +
+
+    '</g>' +
+
+    '</svg>' +
+
+    '<span><span class="site-brand-bold">CH-LAE</span> <span class="site-brand-normal">flux product</span></span>';
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./QCF.html" class="pagination-link" aria-label="Quality flag (QCF)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Quality flag (QCF)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Dataset_Versions.html" class="pagination-link" aria-label="Dataset Versions">
+        <span class="nav-page-text">Dataset Versions</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Lukas Hörtnagl · <a href="https://gl.ethz.ch/">Grassland Sciences group, ETH Zurich</a> · © 2025</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/blob/main/Issues.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/dataset_ch-lae_flux_product/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
