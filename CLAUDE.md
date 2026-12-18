@@ -114,6 +114,11 @@ The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
   The last notebook of a stage or instrument folder is numbered `99` and writes the
   file the next stage reads. `IRGA75` fluxes without the self-heating correction carry
   `noSHC` in their names. `80_FINALIZE/` collects everything into one file.
+- **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026) holds everything on the open-path
+  correction: one comparison notebook per period with a closed-path reference beside the LI-7500
+  (`01` ISOFLUX 2010-2011, `02` LI-7200 2016-2017), built from the same code so only the settings
+  differ. It has no instrument subfolders. opco itself still runs in `30_.../IRGA75/01` and moves
+  here once the correction method is decided (`PLAN.md` item 26).
 
 ## Writing register
 

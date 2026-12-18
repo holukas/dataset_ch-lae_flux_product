@@ -1451,6 +1451,14 @@ In order. Each item is blocked by the one above it, except that the flux items
       segments, with 4 jumps at site visits. The originals in `10_RAW/` are not changed. Method,
       offsets and the 4 intervals left out: `SETUP.md`, section 5, in the ISOFLUX folder; scripts
       `24` to `28` there.
+    - **Level 1 and comparison (18 Dec 2026):** Level-1 merge `20_L1_FLUXES/IRGA72-ISOFLUX/99`.
+      Comparison with `IRGA75` in the new stage `25_L1.1_OPEN-PATH_CORRECTION/` (`01` ISOFLUX
+      2010-2011, `02` LI-7200 2016-2017, same code). opco fits its training period 2016-2017 but
+      over-corrects 2010-2011 (fitted scale k 0.74 against 0.98).
+    - **To decide:** correct the LI-7500 raw data (path temperature from the 20 Hz data, testable in
+      2010-2011 with the 20 Hz data of both systems) or the 30-min fluxes (opco with a scale or other
+      drivers). Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests there, let
+      `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
     - **Main-system clock (found 17 Dec 2026, open):** the manual clock readings of the ISOFLUX
       visits disagree with the offset against the main system by about +6 to +8 min (Jan/Feb 2011)
       and about -2 min (May/Jun 2011). If the reference was correct time, the main-system EC clock
