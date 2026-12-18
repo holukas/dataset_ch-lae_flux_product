@@ -13,8 +13,8 @@ soil**.
 The series runs to 30 September 2026. Its part of the
 [merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html) also
 runs to that date. [FP2026.1](Dataset_Versions.html) is already released. It contains the series
-only to 31 December 2025 and is `NaN` from 1 January 2026. FP2026.2 contains it to 30 September
-2026. The releases and the merged product contain the reconciled column `G_FF1_0.05_HOMOGENIZED`
+only to 31 December 2025 and is `NaN` from 1 January 2026. The current processing, which is not released, contains it to
+30 September 2026. The releases and the merged product contain the reconciled column `G_FF1_0.05_HOMOGENIZED`
 and its `NPLATES` flag, not the three plate columns.
 
 The [interactive dashboard](dashboards/METEO_G_dashboard.html) gives a summary of the reconciled

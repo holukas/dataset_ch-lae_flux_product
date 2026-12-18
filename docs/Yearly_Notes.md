@@ -6,9 +6,9 @@ software used and notes on specific periods.
 - FP2026.1 (2016 to September 2026) takes its fluxes from a Level-1 re-run of the whole `IRGA72`
   record in September and October 2026. The re-run has one EddyPro run for each setup period.
   [Dataset versions](Dataset_Versions.md) gives the release details.
-- FP2026.2 (in progress) takes its `IRGA75` fluxes from a Level-1 re-run of the whole `IRGA75`
-  record in October 2026. This re-run also has one EddyPro run for each setup period. The merged
-  record of FP2026.2 uses these fluxes for 2004 to 2015.
+- The [current processing](Current_Processing.md) (not released) takes its `IRGA75` fluxes from a
+  Level-1 re-run of the whole `IRGA75` record in October 2026. This re-run also has one EddyPro run
+  for each setup period. Its merged record uses these fluxes for 2004 to 2015.
   [Level-1: EddyPro settings](L1_EddyPro_Settings.md) lists the runs.
 - The year sections list the earlier flux versions and notes on specific periods. The notes cover
   each instrument problem and each period removed by hand, with the evidence and the exact ranges.
@@ -449,7 +449,7 @@ re-run.
 
 ### Periods removed by hand {#removed-by-hand-2014}
 
-- **9 to 12 November and 24 November to 7 December 2014, `IRGA75` (FP2026.2)**: fog and rime as in
+- **9 to 12 November and 24 November to 7 December 2014, `IRGA75` (current processing)**: fog and rime as in
   [December 2004](#removed-by-hand-2004), at 99 % relative humidity. Nighttime `NEE` reached
   −17 µmol m-2 s-1, `LE` was erratic, and AGC values reached 94. `NEE`, `LE` and `H` of these days
   are removed by hand at Level 3.2.
@@ -486,7 +486,7 @@ re-run.
   flux calculation. Between 2013-07-06 15:45 and 2013-07-12 23:45, the timestamps were shifted by
   about 14.5 hours (data at 2013-07-06 15:45 belong to 2013-07-06 08:15). The Level-1 data were
   shifted accordingly, and the transition day, 12 July 2013, was set to missing.
-- **FP2026.2 (`IRGA75`)**: the Level-1 run of 2013 used the files with their original names, so its
+- **Current processing (`IRGA75`)**: the Level-1 run of 2013 used the files with their original names, so its
   fluxes still carry the 7-hour shift. The input notebook of the flux post-processing chain
   (`30_FLUX_POST-PROCESSING_CHAIN/IRGA75/00`) moves the flux records labelled 2013-07-06 15:15 to
   2013-07-12 19:45 (`TIMESTAMP_MIDDLE`) back by 7 hours. The records go into the 7 empty hours that
@@ -498,7 +498,7 @@ re-run.
 
 ### Periods removed by hand {#removed-by-hand-2013}
 
-- **16 to 23 November 2013, `IRGA75` (FP2026.2)**: fog and rime as in
+- **16 to 23 November 2013, `IRGA75` (current processing)**: fog and rime as in
   [December 2004](#removed-by-hand-2004), at 99 % relative humidity. Nighttime `NEE` reached
   −17 µmol m-2 s-1, `LE` was erratic, and AGC values reached 94. `NEE`, `LE` and `H` of these days
   are removed by hand at Level 3.2.
@@ -818,7 +818,7 @@ re-run.
 
 ### Periods removed by hand {#removed-by-hand-2004}
 
-- **1 to 15 December 2004, `IRGA75` (FP2026.2)**: fog and rime on the open-path analyser and the
+- **1 to 15 December 2004, `IRGA75` (current processing)**: fog and rime on the open-path analyser and the
   sonic anemometer, at about −2 °C, 97 to 99 % relative humidity and little wind.
   - Nighttime `NEE` was −10 to −20 µmol m-2 s-1, with a positive nighttime sensible heat flux.
     From 10 December, the AGC was 94.

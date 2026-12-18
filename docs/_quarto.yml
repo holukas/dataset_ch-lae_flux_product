@@ -66,20 +66,15 @@ website:
           - text: "Quality flag (QCF)"
             href: QCF.md
           - Issues.md
-          # One page per release under the versions page, plus one table of
-          # their differences. The comparisons of the LI-7500 years evaluate
-          # FP2026.2, so they sit under that release rather than under a
-          # processing level.
+          # The released version, then the current state of the processing,
+          # which is not a release. Its page also lists the differences to the
+          # release.
           - section: Dataset_Versions.md
             contents:
-              - Version_Differences.md
               - text: "FP2026.1 (current)"
                 href: Version_FP2026.1.md
-              - section: "FP2026.2 (in progress)"
-                href: Version_FP2026.2.md
-                contents:
-                  - text: "Comparisons of the LI-7500 years"
-                    href: IRGA75_Comparisons.md
+              - text: "Current processing (not released)"
+                href: Current_Processing.md
       - section: "Meteo"
         contents:
           # The per-variable detail pages are nested under Meteo_Data.md rather
@@ -123,6 +118,10 @@ website:
             contents:
               - text: "Approaches to the correction"
                 href: L1.1_Approaches.md
+              - text: "Comparisons of the LI-7500 years"
+                href: IRGA75_Comparisons.md
+              - text: "Tests against closed-path references"
+                href: L1.1_Reference_Tests.md
           # A `section:` with an `href:`: FPC.qmd stays a link, under a label of
           # its own, and holds the post-processing levels.
           - section: "Post-processing chain"

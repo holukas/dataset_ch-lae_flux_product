@@ -5,8 +5,8 @@ runs belong to Level-1 version `FF-202610`:
 
 - **`IRGA72`**, the enclosed-path LI-7200: 18 runs, 2016 to September 2026. These are the fluxes of
   FP2026.1.
-- **`IRGA75`**, the open-path LI-7500: 19 runs, 2004 to 2017 and 2019. These fluxes are in progress
-  for FP2026.2. They are not part of FP2026.1.
+- **`IRGA75`**, the open-path LI-7500: 19 runs, 2004 to 2017 and 2019. These fluxes are under
+  investigation. They are not part of FP2026.1.
 
 The settings below come from the EddyPro project file (`.eddypro`) and the metadata file
 (`.metadata`) of each run. They were checked against the EddyPro output. The dataset includes both
@@ -105,7 +105,7 @@ humidity converted at `TA_EP`. It is not a reading of the analyser.
 | `2019_4` | `Level-1_FR-20261019-193534` | `2025` | `Level-1_FR-20260902-173353` |
 | `2020` | `Level-1_FR-20261019-193404` | `2026_1` | `Level-1_1_FR-20261023-141128` |
 
-## LI-7500 runs (`IRGA75`, in progress for FP2026.2)
+## LI-7500 runs (`IRGA75`, not released)
 
 : Time-lag settings of the `IRGA75` runs, in seconds. {#tbl-ep-runs-75}
 

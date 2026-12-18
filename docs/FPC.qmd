@@ -5,12 +5,12 @@ The fluxes are processed along the
 EddyPro calculates the fluxes (Levels 0 and 1). The Python library
 [diive](https://github.com/holukas/diive) runs the post-processing (Levels 2 to 4).
 
-::: {.callout-note title="FP2026.1 and FP2026.2"}
+::: {.callout-note title="FP2026.1 and the current processing"}
 FP2026.1 contains the fluxes of the enclosed-path LI-7200 (`IRGA72`), 2016 to September 2026, up
 to Level 4.1. The fluxes of the open-path LI-7500 (`IRGA75`, 2004 to 2017 and 2019) pass through
 the additional correction of Level 1.1 (self-heating and a switching error of the analyser). They
-are in progress for FP2026.2. They are not part of FP2026.1. FP2026.2 joins the two chains into one
-record: the LI-7500 from 2004 to 2015 and the LI-7200 from 2016. `FLAG_FLUX_SOURCE` (75 or 72)
+are under investigation and not released. They are not part of FP2026.1. The
+[current processing](Current_Processing.md) joins the two chains into one record: the LI-7500 from 2004 to 2015 and the LI-7200 from 2016. `FLAG_FLUX_SOURCE` (75 or 72)
 gives the analyser of each half-hour.
 :::
 
@@ -25,7 +25,7 @@ flowchart TB
     EP["EddyPro, run with fluxrun"]
     L0F["L0: preliminary fluxes"]
     L1F["L1: final fluxes"]
-    L11F["L1.1: open-path correction (IRGA75 only, FP2026.2)"]
+    L11F["L1.1: open-path correction (IRGA75 only, not released)"]
 
     subgraph diive_chain["diive post-processing chain"]
         L2QCF["L2: quality flags"]
@@ -67,14 +67,14 @@ flowchart TB
 | [Raw data](Raw_Data.md) | 20 Hz raw data, converted from binary to ASCII | not included |
 | [Level 0](L0.md) | Preliminary flux calculation, to check the setup and choose the lag windows | not included |
 | [Level 1](L1.md) | Final flux calculation with EddyPro, one run per setup period | yes |
-| [Level 1.1](L1.1.md) | Correction of the open-path `IRGA75` CO2 flux (self-heating, switching error) | no, FP2026.2 |
+| [Level 1.1](L1.1.md) | Correction of the open-path `IRGA75` CO2 flux (self-heating, switching error) | no, current processing only |
 | [Level 2](L2.md) | Quality flags from the EddyPro output | yes |
 | [Level 3.1](L3.1.md) | Storage term added to `FC`, giving `NEE` | yes |
 | [Level 3.2](L3.2.md) | Outlier flags | yes |
 | [Level 3.3](L3.3.md) | USTAR flags at three constant thresholds (`NEE` only) | yes |
 | [QCF](QCF.md) | Overall quality flag, combining the flags of all levels | yes |
 | [Level 4.1](L4.1.md) | Gap-filling with XGBoost; MDS for comparison | yes |
-| [Level 4.2](L4.2.md) | Partitioning of `NEE` into `GPP` and `RECO` | no, FP2026.2 |
+| [Level 4.2](L4.2.md) | Partitioning of `NEE` into `GPP` and `RECO` | no, current processing only |
 
 : The processing steps and whether their output is part of FP2026.1. {#tbl-fpc-steps}
 
@@ -95,7 +95,7 @@ filter, as in Pastorello et al. (2020). `H` uses only the quality flags of the s
 
 ## Notebooks of the IRGA75 chain and the merged record
 
-These notebooks produce the flux record of FP2026.2, which is in progress.
+These notebooks produce the merged flux record of the current processing, which is not released.
 
 | Notebook | Content |
 |---|---|

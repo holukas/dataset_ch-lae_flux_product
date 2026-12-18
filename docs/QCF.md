@@ -22,7 +22,7 @@ Most tests set only hard flags. Two tests set soft flags: the SSITC test (flag 1
 the spectral correction factor test (`SCF` from 2 to below 4). The missing-value test rejects a
 missing flux, so a missing flux always has `QCF` 2.
 
-The chain keeps the records with `QCF` 0 and 1, by day and by night. FP2026.2 applies this rule to
+The chain keeps the records with `QCF` 0 and 1, by day and by night. The current chain applies this rule to
 both gas analysers. For the open-path LI-7500 (`IRGA75`), the notebook is
 [`05_FPPC_IRGA75_NEE_OPCO`](notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA75/05_FPPC_IRGA75_NEE_OPCO_2004-2017.html).
 

@@ -29,9 +29,9 @@ Two gas analysers operated at this level. The fluxes are processed for each
 analyser, not for each year.
 
 - The fluxes in FP2026.1 come from the LI-7200 (`IRGA72`) only.
-- The LI-7500 (`IRGA75`) fluxes are in progress for FP2026.2. The merged record of
-  FP2026.2 takes the fluxes of 2004 to 2015 from the LI-7500 and the fluxes from
-  1 January 2016 from the LI-7200. The column `FLAG_FLUX_SOURCE` gives the
+- The LI-7500 (`IRGA75`) fluxes are under investigation and not released. The merged
+  record of the [current processing](Current_Processing.md) takes the fluxes of 2004 to 2015
+  from the LI-7500 and the fluxes from 1 January 2016 from the LI-7200. The column `FLAG_FLUX_SOURCE` gives the
   analyser of each half-hour (`75` or `72`).
 - The merged record does not use the LI-7500 fluxes of the parallel years and of
   the 2019 stand-in period.

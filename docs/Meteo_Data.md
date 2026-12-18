@@ -64,8 +64,8 @@ series. Use the column list in that file. This page does not repeat it.
 **FP2026.1 carries all 61 meteo columns** of the merged file, cut to the FP2026.1 period
 (1 January 2016 to 30 September 2026). FP2026.1 was built before `08` to `13` were extended.
 For this reason, `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` are empty in FP2026.1 from
-January to September 2026. FP2026.2 is in progress. It covers 2004 to September 2026, with
-all thirteen products complete. See [Dataset versions](Dataset_Versions.html).
+January to September 2026. The [current processing](Current_Processing.md), which is not
+released, covers 2004 to September 2026, with all thirteen products complete.
 
 ## Calendar explorer
 

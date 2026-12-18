@@ -33,10 +33,8 @@ book:
         - QCF.md
         - Issues.md
         - Dataset_Versions.md
-        - Version_Differences.md
         - Version_FP2026.1.md
-        - Version_FP2026.2.md
-        - IRGA75_Comparisons.md
+        - Current_Processing.md
         # A part of its own in the sidebar; one chapter does not make a part.
         - Data_Dashboards.md
     - part: "Meteo"
@@ -63,6 +61,8 @@ book:
         - L1_EddyPro_Settings.md
         - L1.1.md
         - L1.1_Approaches.md
+        - IRGA75_Comparisons.md
+        - L1.1_Reference_Tests.md
         - FPC.qmd
         - L2.md
         - L3.1.md

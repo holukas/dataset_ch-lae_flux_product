@@ -2,8 +2,8 @@
 
 ::: {.callout-note title="FP2026.1 released on 27 October 2026"}
 The first release, **FP2026.1**, covers January 2016 to September 2026. It is available on
-request. The second release, FP2026.2, adds the fluxes from 2004. It is in progress. See
-[Dataset Versions](Dataset_Versions.md).
+request. The fluxes of the open-path LI-7500 for 2004-2015 are under investigation and are not
+released. See [Current processing](Current_Processing.md).
 :::
 
 produced by [Lukas Hörtnagl](https://gl.ethz.ch/people/person-detail.lukas.html)
@@ -17,7 +17,6 @@ The dataset holds the meteorological data of the site and the ecosystem fluxes o
 | version | content | status |
 |---|---|---|
 | **CH-LAE FP2026.1 (2016-2026.09)**, current | 1 January 2016 to 30 September 2026. Gap-filled fluxes of `NEE`, `LE`, `ET` and `H` from the enclosed-path LI-7200, the uncertainty of `NEE`, and all meteorological data of the site. | released 27 October 2026; available on request from the Grassland Sciences group, ETH Zurich |
-| **CH-LAE FP2026.2 (2004-2026.09)**, next | Adds the fluxes of the open-path LI-7500 for 2004-2015, which extend the flux record back to 2004. Contains FP2026.1 in full and supersedes it. | in progress |
 
 [Dataset Versions](Dataset_Versions.md) gives the contents of each release and what is not yet included.
 

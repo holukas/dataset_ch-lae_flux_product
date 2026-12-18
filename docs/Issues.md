@@ -1,7 +1,7 @@
 # Known Issues
 
-This page lists the open points that affect users of FP2026.1 and of FP2026.2. FP2026.2 is in
-progress. A section that concerns only the LI-7500 years of FP2026.2 says so. The limitations of a
+This page lists the open points that affect users of FP2026.1 and of the [current processing](Current_Processing.md), which is
+not released. A section that concerns only the LI-7500 years says so. The limitations of a
 single meteorological variable are on the page of that variable under
 [Meteorological data](Meteo_Data.md). The release details are under
 [Dataset versions](Dataset_Versions.md). The
@@ -21,7 +21,7 @@ The gap has two causes:
   has no Level-1 run, so its sonic data were not processed.
 - In `2019_3` (17 January to 20 March 2019), the open-path LI-7500 replaced the LI-7200. Its run is
   processed with the other `IRGA75` fluxes, but neither release uses it. For this period, the
-  merged record of FP2026.2 uses the gap-filled LI-7200 data.
+  merged record of the current processing uses the gap-filled LI-7200 data.
 
 The same sonic operated during the full period, so `H` could be computed for both setup periods.
 This point is under review. [Level-4.1](L4.1.md) lists the other long gaps.
@@ -60,22 +60,22 @@ series (`_gfXG`). See [Level-4.1](L4.1.md).
 ## The LI-7500 fluxes are not part of FP2026.1
 
 FP2026.1 contains only fluxes of the enclosed-path LI-7200 (`IRGA72`), from 11 January 2016.
-FP2026.2 is in progress. It adds the fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015,
-with the CO~2~ flux corrected at [Level-1.1](L1.1.md). FP2026.2 will contain all of FP2026.1 and
-will replace it. In the merged record of FP2026.2, `FLAG_FLUX_SOURCE` gives the analyser of each
-half-hour. [FP2026.2](Version_FP2026.2.md#what-it-adds) lists the LI-7500 data that the record
+The fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015, with the CO~2~ flux corrected at
+[Level-1.1](L1.1.md), are under investigation and not released. In the merged record of the
+current processing, `FLAG_FLUX_SOURCE` gives the analyser of each half-hour.
+[Current processing](Current_Processing.md#what-it-adds) lists the LI-7500 data that the record
 leaves out.
 
 ## The storage term of the LI-7500 drifts
 
-This issue concerned `NEE` and the storage term of 2004-2017 in the first LI-7500 runs of
-FP2026.2. The run of 4 November 2026 and all later runs correct it. The storage term of the
+This issue concerned `NEE` and the storage term of 2004-2017 in the first LI-7500 runs of the
+current processing. The run of 4 November 2026 and all later runs correct it. The storage term of the
 LI-7200 is not affected. The annual sum of a storage term should be about zero:
 
 | Storage term (gC m^-2^ per year) | Annual sums | 2016-2017 overlap |
 |---|---|---|
 | LI-7500, single-point (`SC_SINGLE_gfRMED_L3.1`), 2004-2017, before the screen | -25 to -196 | -159 |
-| LI-7500, with the screen (FP2026.2) | -5 to +39 | +32 (2016), +6 (2017) |
+| LI-7500, with the screen (current processing) | -5 to +39 | +32 (2016), +6 (2017) |
 | LI-7200 | -23 to +15 | +0.7 |
 
 : Annual sums of the storage term of the two analysers. {#tbl-storage-drift}
@@ -89,8 +89,8 @@ This effect explains about 130 of the 160 gC m^-2^ per year of the drift. The co
 changes the flux itself by less than 1 %. Thus it does not explain the low fluxes of the LI-7500
 in humid conditions that the next sections describe.
 
-FP2026.2 applies a screen to the concentration readings.
-[FP2026.2](Version_FP2026.2.md#applied-since-the-run-of-4-november-2026) lists the conditions of
+The current chain applies a screen to the concentration readings.
+[Current processing](Current_Processing.md#applied-since-the-run-of-4-november-2026) lists the conditions of
 the screen. [Level 3.1](L3.1.md#drift-of-the-li-7500-storage-term) gives the method, the evidence
 and the tests. Compared with the processing without the screen (`CUT_50`), the screen gives:
 
@@ -104,7 +104,7 @@ The remaining storage sums of the LI-7500 are small. Their mean is +13 gC m^-2^ 
 
 ## The LI-7500 misses the wet half-hours
 
-This concerns `NEE` of 2004-2015 in FP2026.2. The correction of [Level-1.1](L1.1.md) works on the
+This concerns `NEE` of the LI-7500 in 2004-2015. The correction of [Level-1.1](L1.1.md) works on the
 half-hours that the LI-7500 measured. Most of the remaining difference to the LI-7200 is in the
 half-hours that the LI-7500 did not measure.
 
@@ -127,7 +127,7 @@ half-hours very differently:
 | Filled `NEE` at 99.5 % RH or more (µmol m^-2^ s^-1^) | LI-7500 | LI-7200 |
 |---|---|---|
 | Before the storage correction | 0.1 to 0.5 | 3.0 to 3.5 |
-| With the storage correction (FP2026.2) | 0.95 | 3.33 |
+| With the storage correction (current processing) | 0.95 | 3.33 |
 
 : `NEE` that the gap-filling model of each analyser gives for the humid half-hours that the LI-7500
 did not measure, 2016-2017. {#tbl-humid-filled}
@@ -141,7 +141,7 @@ describes the effect on the LI-7500 years 2004-2015.
 
 ## Nighttime NEE of the LI-7500 is too low on cold and humid nights
 
-This concerns nighttime `NEE` of 2004-2015 in FP2026.2. The measured nighttime `NEE` of the
+This concerns nighttime `NEE` of the LI-7500 in 2004-2015. The measured nighttime `NEE` of the
 LI-7500 falls with humidity and cold. In 2016-2017, below 5 °C and at a relative humidity of 99.5 %
 or more, its median after all quality tests is +0.9 µmol m^-2^ s^-1^. Under these conditions,
 39 % of the values are negative, which would mean uptake in the dark. The LI-7200 stays near
@@ -207,7 +207,7 @@ wet-window records.
 
 ## Biases of the LI-7500 NEE against a climate baseline
 
-This concerns `NEE` of 2004-2015 in FP2026.2. The LI-7500 years cannot be checked against a second
+This concerns `NEE` of the LI-7500 in 2004-2015. The LI-7500 years cannot be checked against a second
 analyser. Instead, they are compared with a climate baseline. The baseline is a model of daytime
 and nighttime `NEE`, trained on the LI-7200 years 2016-2025 with meteorological drivers only. For
 the weather of another year, the model gives the `NEE` that the forest of 2016-2025 would have
@@ -222,7 +222,7 @@ exchanged under that weather.
 
 : Difference of the gap-filled `NEE` (`CUT_50`) to the climate baseline, in gC m^-2^ per year,
 computed with the correction of [Level 1.1](L1.1.md) at full size in every year, before the daytime
-scale of FP2026.2. {#tbl-baseline-bias}
+scale of 0.6 before 2008. {#tbl-baseline-bias}
 
 - **Night: about -200 in every LI-7500 period.** This is the deficit of the humid gaps that
   [The LI-7500 misses the wet half-hours](#the-li-7500-misses-the-wet-half-hours) describes.
@@ -230,7 +230,7 @@ scale of FP2026.2. {#tbl-baseline-bias}
   baseline. Thus the correction of [Level 1.1](L1.1.md) at full size over-corrects their daytime
   flux. A comparison of the raw data with a reference analyser in October 2005 confirms a smaller
   heating effect: 0.4 to 0.7 of full size
-  ([Approaches to the correction](L1.1_Approaches.md#investigations-at-ch-lae)). Thus FP2026.2
+  ([Approaches to the correction](L1.1_Approaches.md#investigations-at-ch-lae)). Thus the chain
   scales the daytime heating part by 0.6 before 2008. This scale lowers the annual `NEE` of
   2004-2007 by 164 to 266 gC m^-2^ per year ([Level 1.1](L1.1.md#known-limitations)). In 2008-2009,
   the daytime part is not scaled, because the raw data and the wind test give about full size there.
@@ -263,7 +263,7 @@ Tested and not adopted:
 What this means for the data:
 
 - The annual `NEE` of all LI-7500 years has a nighttime bias towards uptake of about
-  200 gC m^-2^ per year. FP2026.2 states this bias as an uncertainty and does not correct it.
+  200 gC m^-2^ per year. The current processing states this bias as an uncertainty and does not correct it.
 - The daytime heating part of the correction is scaled by 0.6 before 2008. The range of that
   scale (0.4 to 1.0) is the stated uncertainty of the annual `NEE` of 2004-2007. The table of
   [Level 1.1](L1.1.md#known-limitations) gives it for each year. With the scale, the daytime flux of
@@ -282,22 +282,40 @@ What this means for the data:
 
 ## Calibration of the LI-7500 in 2004-2010
 
-This concerns `NEE` and `LE` of 2004-2010 in FP2026.2. Two sources show two calibration errors of
-the LI-7500 that FP2026.2 does not correct. The sources are the field checks in the fieldbook and a
-comparison of the mean concentrations with reference records (scratch analysis of November 2026; a
-notebook is to follow):
+This concerns `NEE` and `LE` of the LI-7500 in 2004-2010. Two sources show two calibration errors
+of the LI-7500. The sources are the field checks in the fieldbook and a comparison of the mean
+concentrations with reference records (scratch analysis of November 2026). The processing chain
+corrects both errors from February 2006 on, before the open-path correction
+([01_FPPC_IRGA75_OPEN-PATH_CORRECTION](notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA75/01_FPPC_IRGA75_OPEN-PATH_CORRECTION_2004-2017_2019.html),
+section "Calibration pre-correction"). The correction changes `FC`, `FH2O`, `LE`, `ET`, `H` and the
+CO~2~ density together. The input values are kept in the columns ending in `_UNCAL`.
 
 - **CO~2~ read too low** by about 6 ppm in 2004-2005, 21 ppm from 7 February 2006 to 25 September
   2007, and 44 ppm from 26 September to 19 December 2007. These dates are the dates of the field
   calibrations. The covariance is hardly affected. But the density (WPL) terms are too small, and
-  on balance the CO~2~ flux shows too much uptake. A correction of this error would raise the
-  annual `NEE` by about 11 to 55 gC m^-2^ per year in 2004-2007.
-- **H~2~O read about 30 % high** from May 2008 to December 2010. `LE` of this period is likely too
-  high by a similar fraction. With the corrected reading, the energy balance closure at summer
-  midday in 2008-2010 falls from 1.10 to 0.93, which is the level of the other years. Because of
-  the density correction, the CO~2~ flux of this period shows too little uptake, by about
-  0.5 µmol m^-2^ s^-1^ at summer midday. A correction of this error would lower the annual `NEE` by
-  about 27 to 38 gC m^-2^ per year in 2008-2010.
+  on balance the CO~2~ flux shows too much uptake. The chain corrects the error from 7 February 2006
+  to 16 May 2008. Over the measured half-hours, this raises the `FC` sum by 31 gC m^-2^ in 2006
+  and 38 gC m^-2^ in 2007. The 6 ppm of 2004-2005 have no basis in the fieldbook and are not
+  corrected.
+- **H~2~O read about 30 % high** from May 2008 to December 2010. The chain divides the H~2~O flux
+  of 16 May 2008 to 16 December 2010 by 1.3024, and corrects the density terms of the CO~2~ flux
+  with it. `LE` of this period decreases by 12 to 16 W m^-2^ on average. With the corrected
+  reading, the energy balance closure at summer midday in 2008-2010 falls from 1.10 to 0.93, which
+  is the level of the other years. Before the correction, the CO~2~ flux of this period showed too
+  little uptake, by about 0.5 µmol m^-2^ s^-1^ at summer midday. The correction lowers the `FC`
+  sum over the measured half-hours by 22 to 31 gC m^-2^ per year in 2008-2010.
+
+The size of the H~2~O error is not certain. From September to December 2010, the corrected H~2~O
+flux in dry air is still 1.16 times that of the closed-path ISOFLUX LI-7200. After the calibration
+of 16 December 2010, the ratio is 1.04
+([Tests against closed-path references](L1.1_Reference_Tests.md#h2o-flux)). Either the error was
+larger at the end of the period, or the autumn of 2010 is different. Three months of data cannot
+decide this.
+
+**Recommendation.** Keep both corrections. Check the size of the H~2~O gain of 2008-2010 against an
+independent reference, for example the energy balance by season. The quantum cascade laser of
+May-June 2008 cannot do this: it measured dried air and has no H~2~O channel
+([Yearly Notes](Yearly_Notes.md#qcl-2008)).
 
 Neither error explains the cold-night or the daytime biases described above.
 
@@ -336,16 +354,16 @@ humidity, the `LE` of the LI-7500 is the more complete one.
 
 What this means for the data:
 
-- The `LE` and `ET` of the LI-7200 (FP2026.1, and FP2026.2 from 2016) are likely too low in humid
+- The `LE` and `ET` of the LI-7200 (FP2026.1, and the current processing from 2016) are likely too low in humid
   and cold conditions.
-- In the merged record of FP2026.2, the step in `LE` and `ET` at 1 January 2016 is instrumental.
+- In the merged record of the current processing, the step in `LE` and `ET` at 1 January 2016 is instrumental.
   The mean of the gap-filled `ET` is about 740 mm per year in 2004-2015 (LI-7500) and about 615 mm
   in 2016-2025 (LI-7200). The step is about -126 mm per year. Do not read this difference as a
   change of the ecosystem.
 - `H` comes from the same sonic anemometer for both analysers and is homogeneous across 2016. In
   the overlap, the ratio of the two is 0.99. They agree to within 2 % in 2016 and 2017.
 
-The `LE` of the two analysers is not homogenized in FP2026.2.
+The `LE` of the two analysers is not homogenized in the current processing.
 
 ## Faulty sample flow of the LI-7200 in December 2022
 
@@ -356,7 +374,7 @@ kept after all quality tests in this period is +5 to +16 µmol m^-2^ s^-1^ at ab
 far above a plausible winter respiration.
 
 These values are still in FP2026.1. In FP2026.1, do not use the measured fluxes of the LI-7200 of
-this period. FP2026.2 removes `NEE` and `LE` from 5 December 17:15 to 20 December 11:15
+this period. The current chain removes `NEE` and `LE` from 5 December 17:15 to 20 December 11:15
 (`TIMESTAMP_MIDDLE`).
 
 The logged flow cannot be used to search for more faults in 2022. From March to November 2022, the
@@ -373,7 +391,7 @@ other is that wind draws additional CO2 out of the soil and the litter.
 
 The respiration of the daytime partitioning (`RECO_DT`, [Level 4.2](L4.2.md)) is not independent of
 the threshold. Its temperature sensitivity comes from the night records above the threshold that
-the chain applies. Thus `RECO_DT` moves with that threshold. At the thresholds of FP2026.2:
+the chain applies. Thus `RECO_DT` moves with that threshold. At the current thresholds:
 
 - for both analysers, night `NEE` divided by `RECO_DT` of the same half-hour reaches 1 at a `USTAR`
   of about 0.7 to 0.9 m s^-1^. From May to October, the ratio continues to rise to about 1.5;
@@ -415,9 +433,9 @@ clearly negative in these cases, and the flushed CO2 enters `NEE`.
 
 Thus the measured night-time `NEE` and the night-time respiration depend on the threshold. A higher
 threshold keeps only the windier nights, which have a higher `NEE`. The gap-filled nights and the
-night-time partitioning follow these nights. FP2026.2 uses the lowest defensible thresholds (the
-moving point method). From the measured nights alone, the night-time respiration at the median
-thresholds of FP2026.2 is 26 % (LI-7200) and 20 % (LI-7500) higher than at the threshold of
+night-time partitioning follow these nights. The current chain uses the lowest defensible thresholds (the
+moving point method). From the measured nights alone, the night-time respiration at the current
+median thresholds is 26 % (LI-7200) and 20 % (LI-7500) higher than at the threshold of
 FP2026.1. The `USTAR` uncertainty of [Level 4.1](L4.1.md), from the `CUT_16` and `CUT_84` series,
 covers only part of this dependence.
 
@@ -448,29 +466,29 @@ similar way to @kittler_high-quality_2017.
 
 This dataset does not use the FLUXNET thresholds. It filters `NEE` at three constant thresholds for
 each analyser ([Level 3.3](L3.3.md)). FLUXNET (ONEFlux v1.3) pools the moving point and the change
-point methods. The thresholds of FP2026.2 come from the moving point method only
+point methods. The current thresholds come from the moving point method only
 (@tbl-ustar-fluxnet).
 
 | Thresholds for half-hourly `NEE` | m s^-1^ |
 |---|---|
 | FP2026.1, LI-7200 (`CUT_50`) | 0.304 |
-| FP2026.2, LI-7200 (`CUT_50`) | 0.526 |
-| FP2026.2, LI-7500 (`CUT_50`) | 0.435 |
+| Current processing, LI-7200 (`CUT_50`) | 0.526 |
+| Current processing, LI-7500 (`CUT_50`) | 0.435 |
 | FLUXNET, constant threshold (`CUT_REF`) | 0.43 |
 | FLUXNET, per year (`VUT_REF`) | 0.23 to 0.35 until 2015, 0.46 to 0.60 from 2016 |
 
-: USTAR thresholds of this dataset and of FLUXNET. The FP2026.2 thresholds are those applied in the
+: USTAR thresholds of this dataset and of FLUXNET. The current thresholds are those applied in the
 processing of 10 November 2026. {#tbl-ustar-fluxnet}
 
-The two FP2026.2 sets differ because of the years that each record covers, not because of the
+The two current sets differ because of the years that each record covers, not because of the
 instruments. On the records that both analysers measured in 2016-2017, the method gives the same
 `CUT_50` (0.311 and 0.301 m s^-1^). One set from the merged record of the site is computed but not
-adopted ([FP2026.2](Version_FP2026.2.md#applied-since-the-run-of-4-november-2026)).
+adopted ([Current processing](Current_Processing.md#applied-since-the-run-of-4-november-2026)).
 
 The thresholds explain the differences in the annual sums from 2016. Before 2016, they explain only
 part of the differences:
 
-- **2016-2024, LI-7200.** At the thresholds of FP2026.2, the two products agree on average. Over
+- **2016-2024, LI-7200.** At the current thresholds, the two products agree on average. Over
   2018-2024, the mean of this product is -32 gC m^-2^ per year. FLUXNET gives +3 (`VUT_REF`) and
   -48 (`CUT_REF`). The night sums are 844 and 830 gC m^-2^. Single years still differ by up to
   about 200 gC m^-2^. On the half-hours that both measured, the two agree.
@@ -540,7 +558,7 @@ for July 2021 are also identical, at both resolutions.
 
 ## GPP and RECO at high daytime temperatures
 
-This concerns `GPP` and `RECO` of [Level 4.2](L4.2.md) in FP2026.2, from both partitioning methods
+This concerns `GPP` and `RECO` of [Level 4.2](L4.2.md) in the current processing, from both partitioning methods
 and both analysers. The numbers below are from the LI-7200, June to September 2016-2026.
 
 `RECO` is not measured. Both methods model it from air temperature at 47 m with a Lloyd-Taylor
@@ -589,7 +607,7 @@ What this means for the data:
 
 ## Uncertainty of the annual NEE sums
 
-This concerns the annual and multi-year `NEE` sums of FP2026.2. In the current processing, the mean
+This concerns the annual and multi-year `NEE` sums of the current processing. There, the mean
 of the gap-filled `NEE` (`CUT_50`) is +38 gC m^-2^ per year in 2004-2015 (LI-7500) and
 -23 gC m^-2^ per year in 2016-2025 (LI-7200). The sum over 2004-2025 is about +230 gC m^-2^. The
 record is close to neutral. The sign of the budget is not resolved, because each of the open points
@@ -678,9 +696,9 @@ What this means for the data:
   data (@etzold_carbon_2011), a CO2 profile at the tower, and the LI-7200 data of December 2010 to
   June 2011. These LI-7200 data were not found (see [Yearly Notes](Yearly_Notes.md)).
 
-## Corrected for FP2026.2
+## Corrected in the current processing
 
-FP2026.2 corrects two problems of earlier processing versions of the LI-7500 record:
+The current processing corrects two problems of earlier processing versions of the LI-7500 record:
 
 - **Clock shift of July 2013.** The names of the raw files of 6 to 12 July 2013 are 7 hours late.
   Before post-processing, the flux records of this week are moved back by 7 hours. On 12 July 2013,

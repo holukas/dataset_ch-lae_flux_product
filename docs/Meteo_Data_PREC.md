@@ -10,7 +10,8 @@ tipping-bucket grid of the gauge. Divide by 0.5 h for a rate.
 The product is part of the
 [merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html).
 [FP2026.1](Version_FP2026.1.html) contains it only to 31 December 2025 and is empty in 2026.
-[FP2026.2](Version_FP2026.2.html) contains it to 30 September 2026. The era factors, the
+The [current processing](Current_Processing.md), which is not released, contains it to
+30 September 2026. The era factors, the
 homogenisation factors and the fill factors are fitted on complete years only (2004-2025). The
 values of 2004-2025 are therefore the same as in the version that ends in 2025.
 

@@ -12,7 +12,8 @@ fluxes were calculated from.
     calculated from this analyser.
   - `IRGA75`, the open-path LI-7500, from 30 March 2004 to 12 December 2017, and from 17 January
     to 20 March 2019 as a stand-in for the defective LI-7200. Its fluxes are not part of FP2026.1.
-    In FP2026.2, which is in progress, they form the flux record of 2004 to 2015.
+    In the [current processing](Current_Processing.md), which is not released, they form the flux
+    record of 2004 to 2015.
 
   Both analysers measured in parallel from 11 January 2016 to 12 December 2017. [Instrumentation](Instrumentation.md)
   lists the models, serial numbers and exchanges of all instruments.

@@ -1,13 +1,14 @@
 # Comparisons of the LI-7500 years
 
-::: {.callout-note title="For FP2026.2, in progress"}
-The LI-7500 fluxes of 2004-2015 are in progress for FP2026.2. They are not part of FP2026.1. The
+::: {.callout-note title="Not released"}
+The LI-7500 fluxes of 2004-2015 are under investigation and not released
+([current processing](Current_Processing.md)). They are not part of FP2026.1. The
 numbers on this page come from the run of 10 November 2026 of
 [05_FPPC_IRGA75_NEE_OPCO_2004-2017](notebooks/30_FLUX_POST-PROCESSING_CHAIN/IRGA75/05_FPPC_IRGA75_NEE_OPCO_2004-2017.html)
 (`CUT_50`, XGBoost gap-filling with a Lloyd-Taylor model for the wet nights, `_gfXGWN`). This run
 uses:
 
-- the u* threshold of FP2026.2, 0.435 m s-1 for the LI-7500 ([Level 3.3](L3.3.md)); FP2026.1 used
+- the current u* threshold, 0.435 m s-1 for the LI-7500 ([Level 3.3](L3.3.md)); FP2026.1 used
   0.304 m s-1;
 - the 31-day Hampel filter `HAMPEL_3` and the current tests of negative nighttime values
   ([Level 3.2](L3.2.md));
@@ -53,7 +54,7 @@ In short:
 - **The early years show little net uptake.** 2005-2009 average +102 gC m-2 per year, a small net
   release. The biometric net ecosystem production of 2006-2009 is +307 to +514. Against the
   LI-7200 years, the shortfall is in the daytime uptake. The analyser measured correctly. The
-  correction was probably too large by day before 2008: FP2026.2 scales its daytime heating part
+  correction was probably too large by day before 2008: the chain scales its daytime heating part
   by 0.6 in those years, with 0.4 to 1.0 as the stated uncertainty
   ([Level 1.1](L1.1.md#known-limitations)). With the scale, the daytime flux of the growing seasons
   of 2004-2006 and 2008-2009 is still about 180 to 220 gC m-2 per year above the LI-7200 years. A
@@ -64,7 +65,7 @@ In short:
   gives about 200 gC m-2 per year in every LI-7500 period. The deficit is mostly in the humid
   half-hours that the LI-7500 does not measure.
 
-FP2026.2 scales the daytime correction before 2008. It corrects neither the remaining daytime gap
+The chain scales the daytime correction before 2008. It corrects neither the remaining daytime gap
 nor the night bias, and it states both as uncertainties of the LI-7500 years (see
 [Issues](Issues.md#biases-of-the-li-7500-nee-against-a-climate-baseline)). The annual sums of
 2004-2009 are the least certain of the record. Where a result depends on the absolute sink
@@ -168,7 +169,7 @@ comparison in the notebook. The rows add up to the total of +426. {#tbl-fluxnet-
   at night 4.91 against 4.94 µmol m-2 s-1. The FLUXNET u* thresholds of these years
   (0.46-0.50 m s-1) are close to the 0.526 m s-1 (`CUT_50`) of this product for the LI-7200. With
   the 0.304 m s-1 of FP2026.1, FLUXNET was 148 gC m-2 per year less negative, mostly at night; with
-  the threshold of FP2026.2, the night difference is small.
+  the current threshold, the night difference is small.
 
 The larger sink of FLUXNET in 2004-2015 therefore comes from lower nighttime `NEE`, not from more
 uptake. By day, the two products differ by +31 gC m-2 per year on average, and by +22 in summer.
@@ -253,7 +254,7 @@ standard error of about 0.5 per year. The winter test of the same years gives 0.
 the training winters. A comparison of the raw data with a reference analyser in October 2005 gives
 0.4 to 0.7 ([Approaches to the correction](L1.1_Approaches.md#investigations-at-ch-lae)).
 
-FP2026.2 therefore scales the daytime heating part by 0.6 before 2008. This scale makes the
+The chain therefore scales the daytime heating part by 0.6 before 2008. This scale makes the
 May-September `NEE` of 2005-2007 92 to 103 gC m-2 more negative than at full size. The value of
 the wind test would add about another 100. The range 0.4 to 1.0 is the stated uncertainty of the
 annual `NEE` of 2004-2007 ([Level 1.1](L1.1.md#known-limitations)).
@@ -266,7 +267,7 @@ the correction at full size, before the scale. On that basis, the corrected LI-7
 years matches it. From 2010, the uncorrected flux is 2 to 3 µmol m-2 s-1 below the baseline.
 
 The baseline places the step at 2010. The wind test and the raw data place it at the
-recalibration of December 2007, and FP2026.2 follows them. The baseline describes the forest of
+recalibration of December 2007, and the chain follows them. The baseline describes the forest of
 2016-2025, so it would also count a real change of the forest as a bias. A daytime scale of 0.2
 for 2004-2007 would bring those days to the baseline. This scale was tested and is not adopted
 (see the same section of Issues). With the scale of 0.6, the daytime flux of the growing seasons of
@@ -358,7 +359,7 @@ full size, the nights of every LI-7500 period are about 200 to 250 gC m-2 per ye
 Against the LI-7200 years, the deficit of the early years is in the daytime uptake. Against
 @etzold_carbon_2011, about half of it is lower `GPP` and half is higher `RECO`. A fault of the
 analyser is ruled out. Before 2008, part of the daytime deficit came from a correction that was too
-large. The raw data of October 2005 give 0.4 to 0.7 of the size learned in 2016-2017. FP2026.2
+large. The raw data of October 2005 give 0.4 to 0.7 of the size learned in 2016-2017. The chain
 scales the daytime heating part by 0.6 before 2008, with 0.4 to 1.0 as the stated uncertainty.
 
 The remaining daytime gap of about 180 to 220 gC m-2 per year in the growing seasons of 2004-2006

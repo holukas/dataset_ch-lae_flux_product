@@ -37,7 +37,7 @@ an `NEE` of -235 gC m^-2^. XGBoost gives -113 gC m^-2^.
    ranges.
 3. [Level 1](L1.md): final flux calculation with EddyPro, one run per setup period.
    [Level 1.1](L1.1.md), the correction of the open-path CO~2~ flux, applies only to the LI-7500
-   fluxes of FP2026.2.
+   fluxes, which are not released.
 4. The [post-processing chain](FPC.qmd):
    [Level 2](L2.md) quality flags,
    [Level 3.1](L3.1.md) storage term (`NEE` only),
@@ -46,8 +46,8 @@ an `NEE` of -235 gC m^-2^. XGBoost gives -113 gC m^-2^.
    [Level 4.1](L4.1.md) gap-filling.
    [Level 4.2](L4.2.md), the partitioning of `NEE`, is not part of FP2026.1.
 
-FP2026.1 uses the earlier, stricter test of negative nighttime `NEE` values. FP2026.2 uses the
-tests that are in use since 30 October 2026 ([Level 3.2](L3.2.md)).
+FP2026.1 uses the earlier, stricter test of negative nighttime `NEE` values. The current chain uses
+the tests that are in use since 30 October 2026 ([Level 3.2](L3.2.md)).
 
 The dataset file is cut from a collection of all fluxes and meteorological data from 2004. See
 [`10_FLUXES_and_METEO_2004-2026.09`](notebooks/80_FINALIZE/10_FLUXES_and_METEO_2004-2026.09.html)
@@ -55,17 +55,17 @@ and [`20_CH-LAE_FP2026.1_2016-2026.09`](notebooks/80_FINALIZE/20_CH-LAE_FP2026.1
 
 ## Not yet included
 
-- The fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015. They are in progress for
-  FP2026.2. FP2026.2 will extend the flux record back to 2004 and supersede FP2026.1.
-  - The merged record of FP2026.2 takes the LI-7500 until 2015 and the LI-7200 from 1 January
+- The fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015. They are under investigation
+  ([current processing](Current_Processing.md)). They would extend the flux record back to 2004.
+  - The merged record of the current processing takes the LI-7500 until 2015 and the LI-7200 from 1 January
     2016.
   - The correction of [Level 1.1](L1.1.md) uses the LI-7500 data of the parallel period
     2016-2017 for training and for checks. These data are not in the merged record.
   - [Comparisons of the LI-7500 years](IRGA75_Comparisons.md) compares the LI-7500 years with
     earlier estimates.
 - `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` for January to September 2026. In FP2026.1
-  these columns end on 31 December 2025. FP2026.2 carries them to 30 September 2026.
-- The partitioning of `NEE` into `GPP` and `RECO`, which is run for FP2026.2.
+  these columns end on 31 December 2025. The current processing carries them to 30 September 2026.
+- The partitioning of `NEE` into `GPP` and `RECO`, which the current chain runs.
 - A correction of `LE` and `H` for the energy balance closure.
 
 ## Known limitations
@@ -76,11 +76,11 @@ and [`20_CH-LAE_FP2026.1_2016-2026.09`](notebooks/80_FINALIZE/20_CH-LAE_FP2026.1
   less radiation, more rain and a lower `VPD`. No instrument fault was found.
 - `LE` and `ET` of the LI-7200 may be too low in humid and cold conditions.
 
-[Issues](Issues.md) lists all known issues, including those of the LI-7500 years of FP2026.2.
+[Issues](Issues.md) lists all known issues, including those of the LI-7500 years, which are not released.
 For the LI-7500 years:
 
 - The storage term drifts, because wet or blocked windows make the analyser read too high a CO~2~
-  concentration. For FP2026.2, the chain screens these readings before it calculates the storage term.
+  concentration. The chain screens these readings before it calculates the storage term.
 - The nighttime `NEE` of the LI-7500 years is about 200 gC m^-2^ per year below the values
   expected from the LI-7200 years. The dataset states this difference as an uncertainty and does
   not correct it. By day, the correction of the LI-7500 flux is scaled by 0.6 before 2008, with

@@ -10,7 +10,9 @@ holds January to September only.
 The series and its part of the
 [merged meteo product](notebooks/10_METEO/30_PRODUCTS/99_METEO_MERGED_2004-2026.09.html) end on
 30 September 2026. The released version [FP2026.1](Dataset_Versions.html) contains the series only
-to 31 December 2025 and is `NaN` from 1 January 2026. FP2026.2 contains it to 30 September 2026.
+to 31 December 2025 and is `NaN` from 1 January 2026. The
+[current processing](Current_Processing.md), which is not released, contains it to
+30 September 2026.
 
 The [interactive dashboard](dashboards/METEO_SW_OUT_dashboard.html) summarises coverage,
 provenance, seasonality, distributions, extremes and trends. Its instrument card shows which part

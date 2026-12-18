@@ -7,7 +7,8 @@ description. This page covers the columns that most users need.
 
 ## Fluxes
 
-The fluxes come from the enclosed-path LI-7200 (`IRGA72`). In FP2026.2, in progress:
+The fluxes come from the enclosed-path LI-7200 (`IRGA72`). In the
+[current processing](Current_Processing.md), which is not released:
 
 - The same columns hold the fluxes of the open-path LI-7500 (`IRGA75`) for 2004-2015.
 - `FLAG_FLUX_SOURCE` gives the analyser of each half-hour (`75` or `72`).
@@ -95,4 +96,5 @@ Column suffixes:
 - `_gfXG`, `_GAPFILLED`: gap-filled.
 
 In FP2026.1, `PREC`, `SWC`, `TS`, `G`, `SW_OUT` and `LW_OUT` end on 31 December 2025 and are
-empty in 2026. In FP2026.2 they run to 30 September 2026, like the other meteo columns.
+empty in 2026. In the current processing they run to 30 September 2026, like the other meteo
+columns.
