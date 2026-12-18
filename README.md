@@ -116,10 +116,11 @@ and the notebook pages work. The check to run before deploying.
 ```
 
 The single deploy entry point: stages the notebooks, renders the site, clears
-the staging, renders the PDF of the documentation, builds the dashboards, and publishes `docs/_build/html` to the
+the staging, builds the dashboards, and publishes `docs/_build/html` to the
 `gh-pages` branch with `ghp-import`. `-Preview` builds and serves,
 `-NoPublish` builds only, `-NoDashboards` skips the dashboard and calendar
-steps. It touches only `gh-pages`, never the source branch or working tree.
+steps. `-Pdf` also renders the PDF of the documentation; it is off by default
+since 18 Dec 2026 (see step 4 of `deploy.ps1`). It touches only `gh-pages`, never the source branch or working tree.
 
 Under the wrappers the manual sequence is, in this order:
 

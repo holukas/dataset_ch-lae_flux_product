@@ -2,8 +2,8 @@
 #
 # Deploy the CH-LAE flux-product docs site to GitHub Pages.
 #
-# Builds the Quarto website, the notebook HTML, the PDF of the documentation,
-# the meteo dashboards and the calendar explorer, then
+# Builds the Quarto website, the notebook HTML, the meteo dashboards and the
+# calendar explorer (and, with -Pdf, the PDF of the documentation), then
 # publishes the output tree (docs/_build/html) to the gh-pages branch with
 # ghp-import. ghp-import commits and (with -p) force-pushes gh-pages — it does
 # NOT touch your source branch or working tree.
@@ -13,7 +13,7 @@
 #   ./deploy.ps1                 # build + publish to gh-pages
 #   ./deploy.ps1 -NoPublish      # build only, no serve, no push
 #   ./deploy.ps1 -NoDashboards   # skip the dashboards and the explorer (see step 5)
-#   ./deploy.ps1 -NoPdf          # skip the PDF of the documentation (see step 4)
+#   ./deploy.ps1 -Pdf            # also build the PDF of the documentation (see step 4)
 #   ./deploy.ps1 -Remote origin -Branch gh-pages
 #
 # Requires: uv (the env provides quarto-cli and ghp-import) and a configured
@@ -26,7 +26,7 @@ param(
     [switch]$Preview,
     [switch]$NoPublish,
     [switch]$NoDashboards,
-    [switch]$NoPdf,
+    [switch]$Pdf,
     [int]$Port = 8000,
     [string]$Remote = 'origin',
     [string]$Branch = 'gh-pages'
@@ -59,8 +59,14 @@ Invoke-Step 'Clearing notebook staging (docs/notebooks/)' { uv run python build_
 #    and copy it into the site root, where the PDF icon in the sidebar links to
 #    it. The profile renders into its own folder, docs/_build/pdf, so it leaves
 #    the website output alone; the copy comes after the website render for the
-#    same reason as the dashboards in step 5. -NoPdf skips it (the icon's link
-#    then 404s).
+#    same reason as the dashboards in step 5.
+#
+#    Off by default since 18 Dec 2026: the render fails on the Mermaid diagrams,
+#    because the headless Edge that Quarto falls back to ends on its own before
+#    Quarto closes it (probably since the Windows updates of 17 Dec 2026). The
+#    sidebar has no PDF link while it is off. To turn it on again: install
+#    Quarto's own browser (`uv run quarto install chrome-headless-shell`), run
+#    with -Pdf, and put the PDF icon back under `tools:` in docs/_quarto.yml.
 #
 #    Quarto 1.9 on Windows cannot render a book from inside .venv: it writes the
 #    path of a template it ships into a Markdown attribute, where the `\.` of
@@ -70,7 +76,7 @@ Invoke-Step 'Clearing notebook staging (docs/notebooks/)' { uv run python build_
 #
 #    The render leaves the images of the Mermaid diagrams in docs/*_files/
 #    (gitignored); they are deleted afterwards.
-if (-not $NoPdf) {
+if ($Pdf) {
     $shareLink = Join-Path $env:TEMP 'quarto-share'
     $shareTarget = (Resolve-Path '.venv/Lib/site-packages/quarto_cli/share').Path
     if ((Test-Path $shareLink) -and ((Get-Item $shareLink).Target -ne $shareTarget)) {
@@ -90,7 +96,7 @@ if (-not $NoPdf) {
     }
     Copy-Item -Path docs/_build/pdf/CH-LAE_flux_product_docs.pdf -Destination docs/_build/html/ -Force
 } else {
-    Write-Host '==> Skipping the PDF (-NoPdf); the PDF link in the sidebar will 404' -ForegroundColor Yellow
+    Write-Host '==> Skipping the PDF (off by default; -Pdf builds it)' -ForegroundColor Yellow
 }
 
 # 5. Build the meteo dashboards straight into the rendered output tree.
