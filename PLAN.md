@@ -1086,16 +1086,35 @@ In order. Each item is blocked by the one above it, except that the flux items
     - Merge `docs/References.md` into `docs/Links.md`.
     - A summary box at the top of each meteo page: the column to use and the known
       limitations, as `docs/Meteo_Data_TA.md` already has.
-17. **Check opco against the QCL periods of 2005 and 2008** (later session; noted
-    31 Oct 2026). The EC setup table in `docs/Yearly_Notes.md` lists a second gas
-    analyser, a quantum cascade laser, beside the LI-7500: `QCL-L2` and `QCL-L` in
-    `2005_2` and `2005_3` (30 Sep to 12 Nov 2005), `QCL-ISO` in `2008_2` and `2008_3`
-    (16 May to 30 Jun 2008). If it measured CO2, it is a closed-path flux without
-    self-heating in the early years themselves, and a direct test of the size of opco in
-    autumn 2005 and early summer 2008. First: read notes (1) to (6) of the setup table
-    (Swiss FluxNet site page) and the raw files of these periods to see what the QCL
-    measured; then compute its CO2 flux and compare with the LI-7500, corrected and
-    uncorrected.
+17. **Check opco against the QCL periods of 2005 and 2008** (noted 31 Oct 2026; research done
+    18 Dec 2026, `research/reports/qcl_2005_2008/REPORT.md` in the data folder). Two different
+    closed-path Aerodyne QCLAS. **2008 (`QCL-ISO`) is the useful reference:** dried air, CO2 calibrated
+    every hour, 10 Hz, valid 16 May to 17 Jun 2008 (published fluxes from 22 May). **2005 (`QCL-L`) is
+    weak:** CO2 on the 13CO2 line, not calibrated, probably wet, valid 12 Oct to 4 Nov 2005. `2005_2` and
+    `2008_3` hold no QCL data. Setup, coverage and the papers: `docs/Yearly_Notes.md` (2005, 2008).
+    Open conflict: the published regression (Sturm et al. 2012, QCLAS = 1.023 x LI-7500 + 1.11, LI-7500
+    with WPL only) gives an uncorrected daytime bias of about -0.7 umol m-2 s-1; `raw_hf_2026-11-09`
+    gives about -3.7 for the same weeks. Next steps, in this order:
+    1. Convert `2008_2+3` again with the fixed bico data blocks (18 Dec 2026, not committed in bico)
+       into a new folder. Columns are then `[QCL-ISO]`, CO2 in ppm.
+    2. Mask the hourly QCL calibration (about 5 min per hour) in copies:
+       `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008.py SRC DST --log <data folder>/workflow/00_L0_CHECKS/QCL-ISO`.
+       Check the log: in the regular period only the hourly calibrations should be masked.
+    3. Run fluxrun on the masked copies with the project
+       `F:\CURRENT\LAE_FP\2008_2+3\2-FLUXRUN\CH-LAE_2008_2+3_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO.eddypro`
+       (CO2 column 22 in ppm, H2O from the LI-7500, lag 3-10 s, Fratini in-situ, `max_lack=25`,
+       16 May 18:00 to 17 Jun 12:00). Check the tube, separation and time-constant estimates in the
+       metadata in the GUI first.
+    4. Check the run against the published regression on flag-2 half-hours from 22 May. Explain the
+       conflict with `raw_hf_2026-11-09` before any test of opco.
+    5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
+       `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
+       daytime half-hours.
+    6. Optional: 2005 as a sensitivity check (`QCL-L`: dilution term with the QCL H2O, gain swept
+       0.9-1.1, 12 Oct to 4 Nov 2005). The 2005 calibration shows as missing values, no mask.
+    7. Afterwards: update the column names in `docs/Yearly_Notes.md` and in `swissfluxnet-metadata`
+       (`ec_raw_files.yaml` remarks) to the new conversion; write the results into
+       `docs/L1.1_Reference_Tests.md` (`#qcl-references`).
 18. **USTAR thresholds of the current processing** (decided 1 Nov 2026). The thresholds of FP2026.1 came from
     REddyProc with `UstarClasses = 30` instead of 20, which lowers them; with the defaults the
     same data give 0.3-0.6 m s-1 per year. Decided: thresholds as low as defensible, from the
@@ -1237,7 +1256,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       baseline comes from the LI-7200 years and a real change of the forest would be removed too.
     - Recommended for the current processing: state both biases as uncertainties. If the corrected series is
       wanted, publish it as a sensitivity column. The QCL data needed to test the early years
-      (item 17) are not available.
+      exist (item 17): 2008 is usable, 2005 weak.
     - Analyses: `F_concentration/report.md`.
 22. **Audit of the open-path corrections and tests of three fixes** (2 Nov 2026, scratch, **not
     decided**). Full record: `research/reports/open_path_audit_2026-11-02/REPORT.md` in the data
