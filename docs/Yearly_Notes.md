@@ -698,9 +698,18 @@ re-run.
   - The fieldbook gives the installation of the system and of an additional air intake on
     14 May 2008. For this work, the EC boom was pulled in. The removal was on 17 June 2008.
 - **Data in the raw files**: the QCL is an extra data block of the sonicread files (`QCL-ISO`). The
-  converted files label its columns `[QCL-L2]`. The columns are 12C16O18O, 12C16O2, 13C16O2,
-  `CO2_CALIBRATED`, d13C and d18O. `CO2_CALIBRATED` times 1e-4 gives ppm. The unit in the file
-  header (nmol mol-1) is wrong. Each value is logged twice in the 20 Hz record.
+  columns are 12C16O18O, 12C16O2, 13C16O2, `CO2_CALIBRATED`, d13C and d18O. Each value is logged
+  twice in the 20 Hz record.
+  - bico from 18 December 2026: columns `[QCL-ISO]`, CO2 in µmol mol-1, d13C and d18O in per mil.
+  - Older conversions: columns `[QCL-L2]`, raw integers with the wrong unit nmol mol-1 in the
+    header. `CO2_CALIBRATED` times 1e-4 gives ppm.
+- **Calibration in the record**: once per hour, for about 5 min, the record holds the calibration of
+  the QCL (zero air, a dilution series, two calibration gases, a control standard). From 22 May,
+  98 % of the calibrations start 61 to 120 s after the full hour. Most values are between 300 and
+  550 ppm, so a plausibility limit does not remove them. For the Level-1 run, the script
+  `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008.py` writes copies of the
+  converted files in which the QCL gas columns of these records are -9999. All other fields and all
+  records are unchanged. The mask removes about 19 % of the half-hours that contain a calibration.
 - **Coverage of the QCL CO2** (all records of the converted files, December 2026): from 16 May 2008
   17:52 to 17 June 2008. On most days, 96 to 100 % of the records are valid. The block is empty on
   25 May and 2 June, and partly filled on 26, 29 and 30 May and on 3 June. The published fluxes
@@ -782,15 +791,19 @@ re-run.
   - The analyser measured CO2 on the 13CO2 line (2242.90 cm-1), not on 12CO2.
   - It was not calibrated for CO2. Against the LI-7500, its level drifts by up to 36 ppm.
   - The values are probably not dry mole fractions. The analyser measured H2O, but the H2O was
-    not used to convert the values. The column name `CO2_DRY_[QCL-L]` of the converted files is
-    therefore probably wrong.
+    not used to convert the values.
 - **Data in the raw files** (field notebook and all records of the converted files, December 2026):
   - The QCL was connected on 30 September 2005, 11:58 CET.
-  - Until 11 October 2005, 11:38 (`2005_2`), the files contain the LI-7500 data a second time in
-    place of the QCL data. `2005_2` has no QCL data.
+  - Until 11 October 2005, 11:38 (`2005_2`), the files contain a second copy of the LI-7500 record
+    in place of the QCL data: the bytes are the same in all records tested. `2005_2` has no QCL
+    data. bico from 18 December 2026 names these columns `IRGA75_COPY_*_[QCL-L2]`; older
+    conversions name them `_MAYBE_*_[QCL-L2]`.
   - The QCL data are valid from 12 October 2005, 08:55 CET, to 4 November 2005. From 5 November,
     the block has no valid values; on 11 November, it is empty. `2005_3` ends on 12 November.
-  - `CO2_DRY_[QCL-L]` times 1e-3 gives ppm. Each value is logged four times in the 20 Hz record.
+  - bico from 18 December 2026: `N2O`, `CO2` and `H2O_[QCL-L]` in nmol mol-1, µmol mol-1 and
+    mmol mol-1. Older conversions: `N2O_DRY`, `CO2_DRY` and `H2O_DRY`; `CO2_DRY` times 1e-3 gives
+    ppm. Each value is logged four times in the 20 Hz record. The calibration every 30 min shows
+    as missing values (status 8), so no mask is needed.
 - **Published comparison**: the H2O fluxes of the QCLAS and the LI-7500 correlate (r² 0.82). The
   LI-7500 flux is about 13 % higher (LI-7500 = 0.14 + 1.13 × QCLAS, mmol m-2 s-1). No CO2 flux
   comparison is published. The published N2O fluxes cover 12 October to about 5 November 2005
