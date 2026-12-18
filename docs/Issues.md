@@ -435,7 +435,8 @@ CH-LAE, the thresholds that FLUXNET detects change markedly after 2015 (@fig-ust
 cause is not known. The change occurs at the same time as a change of gas analyser.
 
 Until 11 January 2016, the fluxes come only from the open-path LI-7500. Two other analysers
-measured beside it for limited periods: a quantum cascade laser in 2005 and 2008, and an LI-7200
+measured beside it for limited periods: a quantum cascade laser in 2005 and 2008
+([Yearly Notes, 2005](Yearly_Notes.md#qcl-2005), [2008](Yearly_Notes.md#qcl-2008)), and an LI-7200
 from September 2010 to July 2011
 ([Yearly Notes](Yearly_Notes.md#li-7200-measurements-september-2010-to-july-2011)). They are not
 part of the flux record. From 11 January 2016 to 12 December 2017, the two analysers ran in

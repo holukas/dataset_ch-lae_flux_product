@@ -677,6 +677,43 @@ re-run.
 ***
 ## 2008
 
+### Quantum cascade laser, May and June 2008 {#qcl-2008}
+
+- A closed-path quantum cascade laser absorption spectrometer (QCLAS, Aerodyne Research) measured
+  beside the LI-7500 from **16 May to 17 June 2008**. An ETH isotope project operated it. It
+  measured the three main CO2 isotopologues (12C16O2, 13C16O2, 12C16O18O) at 10 Hz. Sturm et al. [-@sturm_eddy_2012]
+  describe the campaign. The [setup table](#setup-ec) lists the analyser as `QCL-ISO` in `2008_2`.
+  In `2008_3`, its data block is still in the raw files, but it is empty.
+- **Setup**, from Sturm et al. [-@sturm_eddy_2012]:
+  - Inlet next to the sonic anemometer at 47 m. The distance from the sonic is not published.
+  - Tube with 15 mm outer diameter to a building at the tower base, about 60 l min-1, turbulent
+    flow. The tube length is not published.
+  - A sub-sample of 5 l min-1 went through a membrane drier into the sample cell (300 ml, 70 hPa).
+    **The sample air was dried, so the CO2 values are dry mole fractions.**
+  - Time lag about 6 s. High-frequency loss about 0.7 % of the CO2 flux against the open path.
+  - Calibration every hour: 5 min with a dilution series and two calibration gases on the WMO
+    scale, then 55 min of sample air.
+  - The detectors were cooled with liquid nitrogen, refilled once a day. The first hour after a
+    refill is not usable.
+  - The fieldbook gives the installation of the system and of an additional air intake on
+    14 May 2008. For this work, the EC boom was pulled in. The removal was on 17 June 2008.
+- **Data in the raw files**: the QCL is an extra data block of the sonicread files (`QCL-ISO`). The
+  converted files label its columns `[QCL-L2]`. The columns are 12C16O18O, 12C16O2, 13C16O2,
+  `CO2_CALIBRATED`, d13C and d18O. `CO2_CALIBRATED` times 1e-4 gives ppm. The unit in the file
+  header (nmol mol-1) is wrong. Each value is logged twice in the 20 Hz record.
+- **Coverage of the QCL CO2** (all records of the converted files, December 2026): from 16 May 2008
+  17:52 to 17 June 2008. On most days, 96 to 100 % of the records are valid. The block is empty on
+  25 May and 2 June, and partly filled on 26, 29 and 30 May and on 3 June. The published fluxes
+  start on 22 May 2008. The time lag in the first week is longer, about 8 s.
+- **Published comparison**: from 22 May to 17 June 2008, the total CO2 flux of the QCLAS agrees
+  with the LI-7500 flux with only the density (WPL) correction:
+  QCLAS = 1.023 × LI-7500 + 1.11 µmol m-2 s-1, R² = 0.988 (Sturm et al. [-@sturm_eddy_2012]).
+  The LI-7500 flux had no self-heating correction.
+- **Use in this product**: the QCL fluxes are not part of the product. The QCL is a closed-path
+  reference for the open-path correction of the LI-7500
+  ([Tests against closed-path references](L1.1_Reference_Tests.md#qcl-references)). It has no H2O
+  channel, so it cannot check the H2O of the LI-7500.
+
 ### Deprecated versions
 
 | Version | `HS50-IRGA75_FF-201606` | `FF-201606` |
@@ -727,6 +764,40 @@ re-run.
 
 ***
 ## 2005
+
+### Quantum cascade laser, October and November 2005 {#qcl-2005}
+
+- A closed-path quantum cascade laser absorption spectrometer (QCLAS, Aerodyne Research) of Empa
+  measured N2O, CO2 and H2O at 5 Hz beside the LI-7500 in October and November 2005. It was a
+  CarboEurope IP field test for N2O fluxes. Eugster et al. [-@eugster_methodical_2007] describe the campaign.
+  The [setup table](#setup-ec) lists the analyser as `QCL-L2` in `2005_2` and `QCL-L` in `2005_3`.
+- **Setup**, from Eugster et al. [-@eugster_methodical_2007]:
+  - Inlet 0.2 m horizontally from the sensor head of the sonic anemometer, at 47 m.
+  - 55 m PVC tube, 14 mm inner diameter, 149 l min-1, turbulent flow. Then 3 m Teflon tube, 4 mm
+    inner diameter, 6 l min-1, to the sample cell (0.5 l, 65 hPa).
+  - Time lag about 4 s. Time constant of the full system 0.45 s.
+  - Calibration every 30 min with nitrogen and a reference air. Each calibration leaves a gap of
+    about 50 s at the half-hour mark.
+- **The CO2 channel is a weak reference**:
+  - The analyser measured CO2 on the 13CO2 line (2242.90 cm-1), not on 12CO2.
+  - It was not calibrated for CO2. Against the LI-7500, its level drifts by up to 36 ppm.
+  - The values are probably not dry mole fractions. The analyser measured H2O, but the H2O was
+    not used to convert the values. The column name `CO2_DRY_[QCL-L]` of the converted files is
+    therefore probably wrong.
+- **Data in the raw files** (field notebook and all records of the converted files, December 2026):
+  - The QCL was connected on 30 September 2005, 11:58 CET.
+  - Until 11 October 2005, 11:38 (`2005_2`), the files contain the LI-7500 data a second time in
+    place of the QCL data. `2005_2` has no QCL data.
+  - The QCL data are valid from 12 October 2005, 08:55 CET, to 4 November 2005. From 5 November,
+    the block has no valid values; on 11 November, it is empty. `2005_3` ends on 12 November.
+  - `CO2_DRY_[QCL-L]` times 1e-3 gives ppm. Each value is logged four times in the 20 Hz record.
+- **Published comparison**: the H2O fluxes of the QCLAS and the LI-7500 correlate (r² 0.82). The
+  LI-7500 flux is about 13 % higher (LI-7500 = 0.14 + 1.13 × QCLAS, mmol m-2 s-1). No CO2 flux
+  comparison is published. The published N2O fluxes cover 12 October to about 5 November 2005
+  (1107 half-hours). This agrees with the valid QCL data in the raw files.
+- **Use in this product**: the QCL fluxes are not part of the product. Because of the CO2 channel,
+  the period is only a sensitivity check for the open-path correction
+  ([Tests against closed-path references](L1.1_Reference_Tests.md#qcl-references)).
 
 ### Deprecated versions
 
