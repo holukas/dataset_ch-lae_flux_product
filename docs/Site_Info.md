@@ -94,6 +94,20 @@ Physical access to the tower needs authorisation from the WSL safety officer.
 The instruments of this dataset are at the 47 m level. The meteorological products
 use NABEL sensors as co-located references. These NABEL sensors are recorded at 49 m.
 
+**The published measurement heights are different.**
+
+| source | tower | measurement height | displacement height |
+|---|---|---|---|
+| this dataset ([setup table](Yearly_Notes.md#setup-ec)) | 47 m | 47 m above the base of the tower | |
+| Eugster et al. [-@eugster_methodical_2007] | 49 m | 59 m above the local ground, on a boom to the south-west | 18 m (z - d = 30 m) |
+| Sturm et al. [-@sturm_eddy_2012] | 47 m | not given | 18 m, from Eugster et al. (2007) |
+
+: Measurement height of the eddy covariance system in three sources. {#tbl-site-heights}
+
+The 59 m probably includes the drop of the slope below the end of the boom. No
+source gives the height of the ground below the boom. This dataset uses 47 m for
+all periods.
+
 ## Climate
 
 Published long-term means for the site differ, because they cover different
