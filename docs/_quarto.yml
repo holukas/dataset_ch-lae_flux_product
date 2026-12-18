@@ -40,14 +40,14 @@ website:
     # wordmark) is drawn by _logo-sidebar.html, which replaces the text of the
     # sidebar title link with an inline copy of logo.svg.
     #
-    # The PDF of the whole documentation, an icon beside the sidebar title.
-    # The file is rendered with the pdf profile (_quarto-pdf.yml) and copied
-    # into the site root by deploy.ps1; a plain `quarto render docs` does not
-    # make it, so the link is dead in a local preview without that step.
-    tools:
-      - icon: file-earmark-pdf
-        href: CH-LAE_flux_product_docs.pdf
-        text: "Download the documentation as PDF"
+    # The PDF of the whole documentation is off since 18 Dec 2026 (see step 4
+    # of deploy.ps1). To show it again, add under `sidebar:`
+    #   tools:
+    #     - icon: file-earmark-pdf
+    #       href: CH-LAE_flux_product_docs.pdf
+    #       text: "Download the documentation as PDF"
+    # and deploy with -Pdf, which renders it with the pdf profile
+    # (_quarto-pdf.yml) and copies it into the site root.
     #
     # Pages are grouped by what a reader comes for, not in processing order:
     # first what a data user needs (columns, flags, known issues, versions),
