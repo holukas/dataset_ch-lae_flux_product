@@ -1,7 +1,7 @@
 # Roadmap
 
-Features and corrections planned for flux product releases after `FP2026.2`. The work for the
-current release is in section 5 of `PLAN.md`; "item" numbers refer to `PLAN.md`. Each entry has
+Features and corrections planned for later releases of the flux product. The current work is in
+section 5 of `PLAN.md`; "item" numbers refer to `PLAN.md`. Each entry has
 an identifier `R<n>`, which stays with it and is never reused. An entry moves out of this file
 once it is scheduled for a release, and its outcome is recorded in `PLAN.md` or the docs.
 

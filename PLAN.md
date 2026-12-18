@@ -23,16 +23,17 @@ Status vocabulary used throughout:
 | release | period | gas analyser | state |
 |---|---|---|---|
 | `FP2026.1` | 2016 - Sep 2026 | `IRGA72` (LI-7200, enclosed path) | done, released 27 Oct 2026 |
-| `FP2026.2` | 2004 - Sep 2026 | `IRGA75` (LI-7500, open path) 2004-2015 + `IRGA72` from 2016 | open: both chains and the merges run 1 Nov 2026 with the FP2026.2 thresholds and `HAMPEL_3` (4.2) |
-| `FP2027.1` | meteo 2004-2025 (2026 when the year is complete) | as `FP2026.2` | planned: new meteo screening from 2020 (item 28, `ROADMAP.md` R7) |
+| current processing | 2004 - Sep 2026 | `IRGA75` (LI-7500, open path) 2004-2015 + `IRGA72` from 2016 | not a release: both chains and the merges run 1 Nov 2026 with the current thresholds and `HAMPEL_3` (4.2); the LI-7500 years are under investigation |
+| `FP2027.1` | meteo 2004-2025 (2026 when the year is complete) | as the current processing | planned: new meteo screening from 2020 (item 28, `ROADMAP.md` R7) |
 
-`FP2026.2` supersedes `FP2026.1` and re-includes it in full. The two releases
-differ in the flux record only; the meteorological product is built once over
+`FP2026.2` was dropped as a release on 18 Dec 2026: it will not be finished, and the docs do not
+name it. The docs describe the state of the chain after `FP2026.1` as the current processing
+(`docs/Current_Processing.md`), not as a version. It differs from `FP2026.1` in the flux record only; the meteorological product is built once over
 2004 - 30 Sep 2026 and serves both. The period was extended from 2025 in October
 2026; section 3.1 lists which products have been carried along.
 
 Features and corrections planned for later releases are in `ROADMAP.md` at the repository
-root; the next steps for `FP2026.2` are in section 5.
+root; the next steps for the current processing are in section 5.
 
 
 ## 2. Record boundaries
@@ -204,7 +205,7 @@ forest floor. See `docs/Instrumentation.md`.
 | `NEE` | CO~2~ flux plus storage, u*-filtered, gap-filled | `05_FPPC` (was `01_FPPC`), run on `IRGA72` 2016 - Sep 2026 and `IRGA75` 2004-2017 |
 | `LE` | turbulent latent heat flux, no storage, no u* filter, gap-filled | `25_FPPC` (was `11_FPPC`), both analysers |
 | `H` | turbulent sensible heat flux from the sonic, no storage, no u* filter, gap-filled | `35_FPPC` (was `15_FPPC`), both analysers |
-| `GPP`, `RECO` | Level-4.2 partitioning of gap-filled `NEE` | not in FP2026.1 (decided 26 Oct 2026); run in both `05_FPPC` for FP2026.2 |
+| `GPP`, `RECO` | Level-4.2 partitioning of gap-filled `NEE` | not in FP2026.1 (decided 26 Oct 2026); run in both `05_FPPC` in the current processing |
 | `ET` | derived from gap-filled `LE` in `25_FPPC` | both analysers |
 
 `LE` and `H` follow Pastorello et al. (2020): they are turbulent fluxes without a
@@ -227,9 +228,9 @@ the table below summarizes it per level.
 | L2 | quality flags from L1 output | in `30_` chain | in `30_` chain | written |
 | L3.1 | storage term added (`NEE` only) | in `30_` chain | in `30_` chain | written |
 | L3.2 | outlier detection; u* threshold detection | in `30_` chain, with the manual fog removals; tests 5 and 6 (`NEGNIGHT`, `NEGNIGHTS`) relaxed to uncertainty-based limits in `05`, run 30 Oct 2026; u* detection in `30_.../USTAR_THRESHOLD_DETECTION_2004-2026.09` (item 18) | in `30_` chain; test 5 relaxed in `05`, run 30 Oct 2026; u* detection as for `IRGA75` | written |
-| L3.3 | flags from three constant u* thresholds | `NEE`; FP2026.2 thresholds, run 1 Nov 2026 (item 18) | `NEE`; FP2026.2 thresholds, run 1 Nov 2026 (item 18) | written |
+| L3.3 | flags from three constant u* thresholds | `NEE`; current thresholds, run 1 Nov 2026 (item 18) | `NEE`; current thresholds, run 1 Nov 2026 (item 18) | written |
 | L4.1 | gap-filling (XGBoost, MDS for comparison) | `NEE`, `LE`, `H` | `NEE`, `LE`, `H` | written |
-| L4.2 | partitioning into `GPP` / `RECO` | run in `05` (FP2026.2) | run in `05` (FP2026.2 only) | written |
+| L4.2 | partitioning into `GPP` / `RECO` | run in `05` (current processing) | run in `05` (current processing only) | written |
 | QCF | overall quality flag | — | — | written |
 
 Both chains run on their full records (`IRGA72` 2016 - Sep 2026, `IRGA75` 2004-2017).
@@ -240,7 +241,7 @@ were re-run with the relaxed negative-night tests (item 11), together with `IRGA
 and the merges downstream after them (`IRGA72/99`, `IRGA75/99`, the stage merge, `80_FINALIZE/10`,
 `90_OVERVIEW`). The test variants `T2`
 (2004-2006) and `T3` (2012-2014) of `IRGA75/05` have been re-run with the relaxed tests (results
-in item 11). On 1 Nov 2026 both chains (`05`, `25`, `35`, `99`) were re-run with the FP2026.2
+in item 11). On 1 Nov 2026 both chains (`05`, `25`, `35`, `99`) were re-run with the current
 USTAR thresholds and `HAMPEL_3`, followed by the stage merge, `80_FINALIZE/10`, the USTAR
 detection notebook and the `90_OVERVIEW` flux notebooks. The test variants `T1`-`T3` carry the
 new thresholds but were not re-run.
@@ -256,7 +257,7 @@ that will state it.
 
 ## 5. Where to continue
 
-**Next steps (10 Nov 2026), in order, for `FP2026.2`.** Background in item 25. Items for later
+**Next steps (10 Nov 2026), in order, for the current processing.** Background in item 25. Items for later
 releases are in `ROADMAP.md`.
 
 1. **Further raw-data periods** (binaries, about 1.3 GB per month; convert with bico, then add to
@@ -364,7 +365,7 @@ releases are in `ROADMAP.md`.
    (wind test 0.22), so both LI-7500 tests support a smaller heating effect before 2008. Still open:
    the climate-baseline table in `Issues.md` was computed at full size and has no notebook.
 
-**Next steps (2 Nov 2026, evening), in order.** Scope of FP2026.2 decided: the storage screen of
+**Next steps (2 Nov 2026, evening), in order.** Scope of the current processing decided: the storage screen of
 the `IRGA75` (item 20) and one USTAR set per analyser (item 18, changed 3 Nov 2026); opco unchanged; the
 remaining `IRGA75` biases stated as uncertainties, not corrected (item 21).
 
@@ -553,7 +554,7 @@ estimates:
      of `99_FPPC_MERGED`, and `80_FINALIZE/variable_info.py`, whose descriptions of the NEE `_gfXG`
      columns and their flags in the merged product (any file with `FLAG_FLUX_SOURCE`) now say so, also
      in the generated `_INFO.md`. After the run: `docs/Variables.md` (the `_gfXG` row, the flag row,
-     and the `gfXG` entry of the naming table), `L4.1.md`, `Version_FP2026.2.md`, `Version_Differences.md`
+     and the `gfXG` entry of the naming table), `L4.1.md`, `Current_Processing.md`
      and the new gap-filling page.
    - **opco options in `IRGA75/01` (set and run 4 Nov 2026, `64f94b5`):** calibration pre-correction of the
      documented segments 2006-2010 (opco `correct_calibration`, no value lost), xi for day and night, and the
@@ -673,20 +674,21 @@ estimates:
 4. **Bring the docs in line with the run.**
    - Passages of 3 Nov 2026 overtaken by the decisions of 4 Nov (checked 4 Nov 2026):
      - `docs/Issues.md` "Calibration of the LI-7500 in 2004-2010" and its bullet in `L1.1.md` and
-       `Version_FP2026.2.md`: they say FP2026.2 does not correct the errors and quote the phase-1
-       numbers. Replace with the documented segments now corrected in `IRGA75/01`, the numbers of
-       `calibration_2026-11-04/REPORT.md` (closure 1.095 to 0.952), and the uncorrected 2004-2005.
+       `Current_Processing.md`: **partly done (18 Dec 2026).** They now state that `IRGA75/01`
+       corrects both errors from 7 Feb 2006 and not the 6 ppm of 2004-2005, with the `FC` changes
+       of the notebook. Still to do: replace the phase-1 closure numbers (1.10 to 0.93) with those of
+       `calibration_2026-11-04/REPORT.md` (1.095 to 0.952).
      - `docs/Issues.md` cold-night section: its closing "under test" sentence names a cloud term,
        a cloud driver and a wet-window screen. Replace with what the run applies: xi for day and
        night, the AGC window 40-65, and the Lloyd-Taylor wet-night fill (flag 3).
-     - `docs/Version_FP2026.2.md` "Prepared for the next run" lists two changes. Fold in the rest
+     - `docs/Current_Processing.md` "Prepared for the next run" lists two changes. Fold in the rest
        set on 4 Nov (calibration pre-correction, xi for day and night, `BIAS_UNC_OPCO`, wet-night
        fill, AGC window, the new LI-7200 removals), or move them to "What changed" once run.
      - `docs/L1.1.md` describes the opco run before the new options; `IRGA75/01` was rerun on
        4 Nov 2026, so check its result table and text against the notebook.
    - `docs/L3.1.md` (storage screen), `docs/L3.3.md` and `L3.3_Constraints.md` (one set per
      analyser, the step after 2017, detection notebook section 12), the version pages
-     (`Version_Differences`, `Version_FP2026.2`: the sets and results of the run),
+     (`Current_Processing`: the sets and results of the run),
      `docs/IRGA75_Comparisons.md` and the annual sums.
    - Replace the unverified "100 to 200" in `docs/Issues.md`, and its 436 / 370 gC m-2 for
      2016 / 2017 and "fills these gaps with too much uptake", which predate the wet-night fill.
@@ -703,14 +705,14 @@ estimates:
        `SW_IN` against `SW_IN_POT` (FFT), 2016-2024.
    - Storage drift of the LI-7500 (`docs/L3.1.md` "Drift of the LI-7500 storage term" and its Known
      limitations, `docs/Issues.md` "The storage term of the LI-7500 drifts", `Overview.md`,
-     `Version_FP2026.2.md`, `IRGA75_Comparisons.md`): the concentration screen was applied in the
+     `Current_Processing.md`, `IRGA75_Comparisons.md`): the concentration screen was applied in the
      run of 4 Nov 2026. Replace "set for the next run" and the test-run numbers with the storage
      sums and the `NEE` change of the run. Keep the mechanism (the concentration rises in the gaps
      of the wet periods, the rise is never counted, the decline after the gap enters as a negative
      storage flux), and add a figure of it.
    - Fix the inconsistencies found by the docs agents on 2 Nov 2026 (the names in the
      acknowledgments of `docs/index.md` are fine and stay, decided 4 Nov 2026): the end of the 2016
-     removal (25 or 26 May), the uncertainty wording of `Version_FP2026.2`, the end date of the
+     removal (25 or 26 May), the uncertainty wording of `Current_Processing`, the end date of the
      LI-7500, and the conflicting values in `Yearly_Notes` (2013 clock shift, 2013/2014 fog,
      2018 obstruction dates).
    - Move the scratch findings of 1-2 Nov 2026 (overlap split, climate baseline, concentration
@@ -719,13 +721,13 @@ estimates:
    - Add the search for a dated cause of the daytime excess (report H) to section 5 of
      `IRGA75/OPCO_TRANSFER_CHECK` at its next run.
    - Close items 9, 12, 19 and 20.
-5. **Later, outside FP2026.2:** moved to `ROADMAP.md` (10 Nov 2026).
+5. **Later, outside the current work:** moved to `ROADMAP.md` (10 Nov 2026).
 
 **Runs done (30 Oct 2026).** With the relaxed night tests: `IRGA72/05`, `99`; `IRGA75/05`,
 `25`, `35`, `99`; `30_.../99_FPPC_MERGED`; `80_FINALIZE/10` (not `20`: FP2026.1 stays as
 released); `90_OVERVIEW/FLUX_NEE`, `METEO_VPD`; the comparison and investigation notebooks of
-item 12. Next: the FP2026.2 notebook in `80_FINALIZE` (2004-2026.09; content and release to be
-decided).
+item 12. Next was a release notebook for 2004-2026.09 in `80_FINALIZE`; dropped with the release on
+18 Dec 2026.
 
 **Re-run done (31 Oct 2026): the low sample flow of the LI-7200.** `IRGA72/05`, `25`,
 `IRGA72/99`, `30_.../99_FPPC_MERGED`, `80_FINALIZE/10` and the overviews were run; no measured
@@ -759,7 +761,8 @@ open from it: the QCL check (item 17).
   comparison.
 - **Unverified statement** in `docs/Issues.md`: a correction calibrated in 2016-2017 "would add
   100 to 200 gC m-2 per year". No notebook supports it; check or remove.
-- **FP2026.2 notebook** in `80_FINALIZE`: decide its content, then build it.
+- ~~**Release notebook for 2004-2026.09** in `80_FINALIZE`~~: dropped on 18 Dec 2026, together
+  with the release (section 1).
 
 In order. Each item is blocked by the one above it, except that the flux items
 2 to 4 do not depend on the meteo item 1: their biomet input,
@@ -804,7 +807,7 @@ In order. Each item is blocked by the one above it, except that the flux items
    2016 - Sep 2026 (26 Oct 2026), all reading
    `00_FPPC_IRGA72_INPUT_2016-2026.09` with the homogenised `TA` and
    `VPD` as drivers; `NEE` uses the fixed 2016-2024 u* thresholds of FP2026.1 until the
-   thresholds of FP2026.2 are in place (item 18; decided 1 Nov 2026, replacing the decision
+   current thresholds are in place (item 18; decided 1 Nov 2026, replacing the decision
    of 26 Oct 2026 to keep them).
    Each writes only the columns it adds, and `99_FPPC_IRGA72_MERGED_2016-2026.09` in
    the same folder merges these (158 columns). `80_FINALIZE/10_FLUXES_and_METEO_2004-2026.09`
@@ -823,7 +826,7 @@ In order. Each item is blocked by the one above it, except that the flux items
    is about a third lower than in the other years.
    Level-4.2 partitioning is not part of this version of the dataset (decided
    26 Oct 2026). On 29 Oct 2026 the `NEE` notebook was renumbered `01_FPPC` -> `05_FPPC`,
-   the number of the `IRGA75` chain (`LE` and `H` became `25_FPPC` and `35_FPPC`), and partitioning was switched on for FP2026.2; it has
+   the number of the `IRGA75` chain (`LE` and `H` became `25_FPPC` and `35_FPPC`), and partitioning was switched on in the current processing; it has
    run in both `05`, still with the FP2026.1 thresholds. Before `99` and `80_FINALIZE` run on its output, `variable_info.py` needs
    descriptions of the partitioning columns (`describe_all` stops on undescribed columns), and
    the FP2026.1 cut (`80_FINALIZE/20`) must not be rerun, or must leave those columns out, so
@@ -860,7 +863,7 @@ In order. Each item is blocked by the one above it, except that the flux items
    (2016-2017: about 40 gC m-2 apart on shared half-hours, 180-190 gC m-2 per year
    apart gap-filled). Numbers of the first run of chain `05` (29 Oct 2026, before the
    opco fit without `VPD`): -38 gC m-2 shared, 179 (2016) and 194 (2017) gC m-2
-   gap-filled. **Superseded (run of 1 Nov 2026, FP2026.2 thresholds):** -16 and -13 on shared
+   gap-filled. **Superseded (run of 1 Nov 2026, current thresholds):** -16 and -13 on shared
    records, -436 and -370 gap-filled. Of the gap, -347 and -293 lie in records that neither
    analyser measured, and -66 and -75 in records only the LI-7200 measured (item 21). Of the half-hours
    only the `IRGA72` measured, half have no `IRGA75` flux and 30 % an AGC above 90.
@@ -997,7 +1000,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       to them is the size of the correction. The `IRGA72` years support opco in winter.
     - **Against FLUXNET:** +214 in 2005-2015, of which +131 is night gap-filling and +39 the
       negative winter nights FLUXNET keeps; FLUXNET's 2004-2015 winter nights are implausibly low.
-    - **Decided for FP2026.2:** opco unchanged; 2004-2009 kept as processed, without flag or added
+    - **Decided for the current processing:** opco unchanged; 2004-2009 kept as processed, without flag or added
       uncertainty; the summers May-Sep 2005-2007 stated as uncertain by 0 to about -200 (done on
       `docs/L1.1.md` and `docs/IRGA75_Comparisons.md`). A real loss of uptake capacity after 2003
       is plausible for 2004-2006 only.
@@ -1028,7 +1031,7 @@ In order. Each item is blocked by the one above it, except that the flux items
     winter spikes such as 12 January 2006, mostly in the `IRGA75` years. To do: count the
     records per window in the CH-LAE years and choose the count from which `Rref` is stable;
     add an optional minimum to diive (default 3, so ONEFlux is still reproduced); set it in
-    both `05`. **Not for FP2026.2** (decided 31 Oct 2026): this version keeps the ONEFlux
+    both `05`. **Not in the current processing** (decided 31 Oct 2026): it keeps the ONEFlux
     default; deferred to a later version.
 14. **Implausible fluxes found in the overview notebooks** (30 Oct 2026):
     - Daytime `GPP` of 2005, 1,786 gC m-2 (`90_OVERVIEW/FLUX_GPP`). Cause (31 Oct 2026): the
@@ -1093,7 +1096,7 @@ In order. Each item is blocked by the one above it, except that the flux items
     (Swiss FluxNet site page) and the raw files of these periods to see what the QCL
     measured; then compute its CO2 flux and compare with the LI-7500, corrected and
     uncorrected.
-18. **USTAR thresholds of FP2026.2** (decided 1 Nov 2026). The thresholds of FP2026.1 came from
+18. **USTAR thresholds of the current processing** (decided 1 Nov 2026). The thresholds of FP2026.1 came from
     REddyProc with `UstarClasses = 30` instead of 20, which lowers them; with the defaults the
     same data give 0.3-0.6 m s-1 per year. Decided: thresholds as low as defensible, from the
     ONEFlux moving point method only (diive `mode='oneflux_mp'`), one set per analyser, as fixed
@@ -1107,7 +1110,7 @@ In order. Each item is blocked by the one above it, except that the flux items
     thresholds per analyser confirmed (the year-to-year spread lies within the bootstrap noise);
     pooling years or seasons rejected; the comparison with `RECO_DT` does not constrain the
     threshold, because `RECO_DT` rises with the threshold of the chain run (kept nights matched it
-    near `CUT_16` with the FP2026.1 thresholds, near `CUT_84` with the FP2026.2 ones for the
+    near `CUT_16` with the FP2026.1 thresholds, near `CUT_84` with the current ones for the
     `IRGA72`); an independent respiration estimate is still needed; a flush of canopy CO2 after calm
     hours shows for the `IRGA75` only, in few cases (section 6). `USTAR_CUT_50` in `90_OVERVIEW/FLUX_NEE_IRGA75_COMPARISONS`
     and `_EVALUATION` set from 0.304 to 0.4356 and both re-run (1 Nov 2026).
@@ -1163,7 +1166,7 @@ In order. Each item is blocked by the one above it, except that the flux items
     low-`NEE` calm nights of the LI-7200 (kept 0.74-0.90 against rejected 0.04-0.37 umol m-2 s-1),
     from 2016 on. Decided 3 Nov 2026: keep the per-analyser sets, although they carry this selection
     (a detection on records harmonised in their USTAR retention would give one set for both). Docs (`L3.3`, `L3.3_Constraints`, `Version_Differences`,
-    `Version_FP2026.2`) to be updated after the rerun (section 5, step 4).
+    `Current_Processing`) to be updated after the rerun (section 5, step 4).
 19. **Humid-night test for the `IRGA75`** (proposed 1 Nov 2026, not decided). In 2016-2017 the
     LI-7500 night `NEE` lies below the LI-7200 in humid cold nights, whatever its sign (median
     difference about -1.1 umol m-2 s-1 below 0 degC and -0.4 at 0-5 degC at RH >= 99.5 %, -0.6
@@ -1232,7 +1235,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       2004-2009, 2010-2015 and 2016-2017, a homogeneous record; `NEE` 2004-2015 averages +62
       against -18 for the LI-7200 years. The homogeneity is largely by construction, since the
       baseline comes from the LI-7200 years and a real change of the forest would be removed too.
-    - Recommended for FP2026.2: state both biases as uncertainties. If the corrected series is
+    - Recommended for the current processing: state both biases as uncertainties. If the corrected series is
       wanted, publish it as a sensitivity column. The QCL data needed to test the early years
       (item 17) are not available.
     - Analyses: `F_concentration/report.md`.
@@ -1257,7 +1260,7 @@ In order. Each item is blocked by the one above it, except that the flux items
 23. **Divergence of night-time and daytime partitioning: a link to the USTAR filter** (noted 3 Nov
     2026, hypothesis, not tested). Section 9 of the detection notebook: night `NEE` reaches
     `RECO_DT` at a `USTAR` of 0.6-0.9 m s-1 and exceeds it by up to about 60 % above; at the
-    FP2026.2 median threshold the kept nights lie 11 % below `RECO_DT` (LI-7200) and 4 % above
+    current median threshold the kept nights lie 11 % below `RECO_DT` (LI-7200) and 4 % above
     (LI-7500). Both methods depend on the filtered nights, but differently: `RECO_NT` is fitted
     to them directly, so it takes over their level, which keeps rising with `USTAR`; `RECO_DT`
     takes only its temperature sensitivity from them and its reference respiration from the
@@ -1294,7 +1297,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       for the `IRGA75` (checked 3 Nov 2026 on `IRGA72/00`); from June 2016 both are of the same
       order. **Largely known (checked 3 Nov 2026):** `docs/L3.2.md` lists 11 Jan - 26 May 2016 as
       the LI-7200 start-up (installation, low sample flow, blocked inlet filter), removed from
-      `NEE` and `LE` of FP2026.2; FP2026.1 flags the low-flow periods (`Version_FP2026.1.md`), and
+      `NEE` and `LE` of the current processing; FP2026.1 flags the low-flow periods (`Version_FP2026.1.md`), and
       its Level-3 `LE` of March and April 2016 is empty. Left to check: the FP2026.1 `LE` of 22 to
       29 January 2016 (Level-3 median 5.3 W m-2 in January), which neither list covers.
     - Conclusions that used `H2O_MIXING_RATIO` as an LI-7200 reading are void: the phase-1 check
@@ -1459,6 +1462,17 @@ In order. Each item is blocked by the one above it, except that the flux items
       2010-2011 with the 20 Hz data of both systems) or the 30-min fluxes (opco with a scale or other
       drivers). Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests there, let
       `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
+    - **Literature (18 Dec 2026):** self-heating and open-path corrections, all relevant papers read
+      in full: `research/reports/selfheating_literature_2026-12/REPORT.md` in the external data
+      folder, with `selfheating_literature_2026-12.bib` and `reading_notes/` (page and table
+      locations). PDFs: `F:\Sync\luhk_work\dev-data\opco-data\references\OP SELF-HEATING\files\`.
+      Main points: fit the residual against H (or w'T') in both periods, not only a scale (an
+      additive H-scaled error can explain k 0.98 against 0.74); a fitted Burba fraction is
+      comparable only within one surface-temperature model; Etzold et al. (2011) give no fraction
+      for CH-LAE. Next: notebook `25/03` (Burba term against both references, `opco.literature`).
+      Open inputs: the mounting angle of the LI-7500 and whether its sonic was heated. To do: add
+      the BibTeX entries to `docs/references.bib` when a docs page cites them (complete the author
+      lists and pages first, as the report says).
     - **Main-system clock (found 17 Dec 2026, open):** the manual clock readings of the ISOFLUX
       visits disagree with the offset against the main system by about +6 to +8 min (Jan/Feb 2011)
       and about -2 min (May/Jun 2011). If the reference was correct time, the main-system EC clock
@@ -1569,7 +1583,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       threshold sets.
     - LI-7500 years: "2005-2019" (`L3.3` text, `Software`) against "2005-2017, 2019" (`L3.3` table).
       LI-7200 years: "2016-2024" once in `IRGA75_Comparisons`, "2016-2025" elsewhere.
-    - Periods removed by hand: `Version_Differences` and `Version_FP2026.2` do not list the low flow
+    - Periods removed by hand: `Current_Processing` does not list the low flow
       of 5-20 Dec 2022 and `LE` of 23 Jan - 29 Feb 2016 (both in `Version_FP2026.1`).
     - `Yearly_Notes` (2013): a shift of "about 14.5 hours", but the example shows 7.5 h (also item
       27, step 1).
@@ -1678,7 +1692,7 @@ Carried here because each blocks a scope decision or a published statement.
   flushed out when turbulence returns (item 18, section 10 of the detection notebook: a sign of it
   for the `IRGA75`, none for the `IRGA72` after the rerun of 1 Nov 2026; few calm cases). A better storage term needs a CO2 profile. Ask whether one ever
   existed, and for which years.
-- ~~**Shifted raw-file timestamps, July 2013.**~~ Handled for FP2026.2 in
+- ~~**Shifted raw-file timestamps, July 2013.**~~ Handled in the current processing in
   `30_.../IRGA75/00`, which moves the flux records back by 7 h (`docs/Yearly_Notes.md`).
   The raw files still carry the wrong names: a new Level-1 run from renamed files
   would need that shift removed from `00`.
