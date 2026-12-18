@@ -1577,6 +1577,18 @@ In order. Each item is blocked by the one above it, except that the flux items
       of the CNR1 factors given for the CNR4), `Meteo_Data_RH` ("All of it was reconstructed from
       NABEL"), `Meteo_Data_SWC` ("asserts all three" after four facts). To confirm: `Yearly_Notes`
       2011, "its binary files" now reads "the binary files of the main system".
+30. **Documentation split: flux product, flux processing guide, metadata** (proposal of
+    16 Dec 2026, nothing decided or changed yet). Report:
+    `research/reports/docs_split/REPORT.md` in the external data folder, with 15 moves (section 7)
+    and 8 open questions (section 8). The setup facts part is decided in item 27. Still open:
+    - The guide's `QCF.md` contradicts diive `qcf.py` and this product: the code gives `QCF` 1 for
+      one to three soft flags and 2 for more than three (report, move 1).
+    - The product links the homepage chain page (4 links) and never the guide. Replace them with
+      guide links (moves 2 to 6).
+    - General methods now only in the product (open-path correction approaches, storage drift
+      mechanism, night-test reasoning) could move to the guide (moves 9 to 11; question 2).
+    - Site-fact disagreements between the product and the metadata (elevation 689 against 682 m,
+      CNR1 factor in `Instrumentation.md:80`, TA/RH change date, July 2013 shift): move 12.
 
 
 ## 6. Open questions
