@@ -86,6 +86,10 @@ before the depth notebooks that read its file.
   screening. `DatabaseInfluxStepwiseMeteoScreening.ipynb` at the substage root is
   the vendored diive template every variable notebook is derived from; the header
   of each notebook records which template version it came from.
+  - **Raw bucket.** Since 16 Dec 2026 the screening reads `ch-lae_raw_new`, the raw re-upload of
+    10 Dec 2026 with the metadata decisions D1-D67; the bucket is a setting from template version
+    21 on. A notebook that reads `ch-lae_raw` belongs to the old screening. Scope, order and
+    status of the new screening from 2020: `PLAN.md` item 28.
   - **Screening is stepwise and committed by hand.** Run a test, look at its
     preview plot, then commit it with `mscr.addflag()`; re-run with other
     parameters as often as you like before committing. Run only the tests the
