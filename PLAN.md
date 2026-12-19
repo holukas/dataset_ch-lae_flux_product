@@ -1501,13 +1501,18 @@ In order. Each item is blocked by the one above it, except that the flux items
       - the -1.1 µmol m-2 s-1 left on cold days in unsaturated air in 2016-2017 (2010-2011: -0.3);
       - the mechanism: heat in the path, or a CO2-specific response of the head; testable with the
         20 Hz data of 2016-2017.
-    - **Next.** Tests 1 and 2 are independent.
+    - **Next.** Tests 1 and 2 are independent. Order (decided 19 Dec 2026): test 2 (QCL) first, then
+      test 1. Test 2 needs `F:\CURRENT\` and runs on the work machine only.
       1. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
          with the tail flagged or with the humid offset. If they differ by less than ±95 gC m-2 per
          year, the simpler one is enough.
       2. Test the candidates against the QCL of 2008 (item 17, steps 1 to 5); 2005 as a sensitivity
          check.
-      3. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
+      3. Check the cumulative NEE over the whole record (2004 to the end, LI-7500 then LI-7200) for each
+         candidate and for opco: how the curve looks at the change of analyser (1 Jan 2016), and whether
+         its trend changes there. A change of slope at the swap points to a remaining bias of the
+         LI-7500 correction. Noted 19 Dec 2026.
+      4. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
          there, let `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
     - **Literature (18 Dec 2026):** self-heating and open-path corrections, all relevant papers read
       in full: `research/reports/selfheating_literature_2026-12/REPORT.md` in the external data
