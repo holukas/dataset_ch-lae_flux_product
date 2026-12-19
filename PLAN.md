@@ -1477,10 +1477,38 @@ In order. Each item is blocked by the one above it, except that the flux items
       Comparison with `IRGA75` in the new stage `25_L1.1_OPEN-PATH_CORRECTION/` (`01` ISOFLUX
       2010-2011, `02` LI-7200 2016-2017, same code). opco fits its training period 2016-2017 but
       over-corrects 2010-2011 (fitted scale k 0.74 against 0.98).
-    - **To decide:** correct the LI-7500 raw data (path temperature from the 20 Hz data, testable in
-      2010-2011 with the 20 Hz data of both systems) or the 30-min fluxes (opco with a scale or other
-      drivers). Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests there, let
-      `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
+    - **Results of `25/03` to `25/06` (18 Dec 2026).** Summary page `docs/L1.1_Reference_Tests.md`;
+      consolidation `research/reports/selfheating_tests_2026-12/` in the data folder.
+      - opco does not transfer: residual +0.50 µmol m-2 s-1 in 2010-2011. It is not the default
+        for 2004-2015.
+      - The B08 term explains 21-35 % of the bias. `USTAR` adds nothing after `H`, so the u* classes
+        of SCOP are not supported.
+      - Two corrections without a reference transfer between the periods: `a + b H` (the same
+        coefficients in both) and the head model of `04` (residual -0.04 and -0.39 in the other
+        period).
+      - A cold and humid tail (RH ≥ 95 %) remains after every model. Under the same conditions it
+        is larger in 2016-2017. Systematic uncertainty in a year without a reference: about
+        ±0.25 µmol m-2 s-1 (±95 gC m-2 per year), from two periods only.
+      - H2O: no gain correction and no self-heating correction (`06`). The higher open-path flux in
+        humid and cold air is a loss in the closed-path tube. This replaces the gain of 1.05 in `05`.
+    - **State of the decision (19 Dec 2026).** Recommended, not decided: the head model for CO2, with
+      `a + b H` where `LW_IN` is missing (2004 and most of 2005), and opco kept beside it. Not in the
+      product. The 20 Hz raw-data correction was not tested; all candidates correct the 30-min
+      fluxes. Open:
+      - the tail: flag it and fill it in the gap filling, or the humid offset of `05`;
+      - before 2008: whether the heat scale 0.6 (section 5, items 2 and 5) is still needed with the
+        head model; the scale was set for opco;
+      - the -1.1 µmol m-2 s-1 left on cold days in unsaturated air in 2016-2017 (2010-2011: -0.3);
+      - the mechanism: heat in the path, or a CO2-specific response of the head; testable with the
+        20 Hz data of 2016-2017.
+    - **Next.** Tests 1 and 2 are independent.
+      1. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
+         with the tail flagged or with the humid offset. If they differ by less than ±95 gC m-2 per
+         year, the simpler one is enough.
+      2. Test the candidates against the QCL of 2008 (item 17, steps 1 to 5); 2005 as a sensitivity
+         check.
+      3. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
+         there, let `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
     - **Literature (18 Dec 2026):** self-heating and open-path corrections, all relevant papers read
       in full: `research/reports/selfheating_literature_2026-12/REPORT.md` in the external data
       folder, with `selfheating_literature_2026-12.bib` and `reading_notes/` (page and table
@@ -1488,10 +1516,9 @@ In order. Each item is blocked by the one above it, except that the flux items
       Main points: fit the residual against H (or w'T') in both periods, not only a scale (an
       additive H-scaled error can explain k 0.98 against 0.74); a fitted Burba fraction is
       comparable only within one surface-temperature model; Etzold et al. (2011) give no fraction
-      for CH-LAE. Next: notebook `25/03` (Burba term against both references, `opco.literature`).
-      Open inputs: the mounting angle of the LI-7500 and whether its sonic was heated. To do: add
-      the BibTeX entries to `docs/references.bib` when a docs page cites them (complete the author
-      lists and pages first, as the report says).
+      for CH-LAE. The entries cited by `docs/L1.1_Reference_Tests.md` are in `docs/references.bib`.
+      Open input: the mounting angle of the LI-7500 (the tests use 15°). The main sonic was heated
+      from 03:00 to 08:00 below 2 °C.
     - **Main-system clock (found 17 Dec 2026, open):** the manual clock readings of the ISOFLUX
       visits disagree with the offset against the main system by about +6 to +8 min (Jan/Feb 2011)
       and about -2 min (May/Jun 2011). If the reference was correct time, the main-system EC clock
