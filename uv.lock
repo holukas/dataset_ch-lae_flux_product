@@ -437,6 +437,7 @@ requires-dist = [
     { name = "influxdb-client", marker = "extra == 'db'", specifier = ">=1.37.0" },
     { name = "jupyterlab", marker = "extra == 'all'", specifier = ">=4.3.6,<5.0.0" },
     { name = "matplotlib", specifier = ">=3.10.0,<4.0.0" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.0" },
     { name = "numba", marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'", specifier = ">=0.61.2,<1.0.0" },
     { name = "numba", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = ">=0.61.2,<0.63" },
     { name = "numpy", specifier = ">=2.2.4,<3.0.0" },
@@ -457,7 +458,7 @@ requires-dist = [
     { name = "xgboost", specifier = ">=3.0.0,<4.0.0" },
     { name = "yellowbrick", specifier = ">=1.5,<2.0" },
 ]
-provides-extras = ["gui", "db", "all"]
+provides-extras = ["gui", "db", "mcp", "all"]
 
 [package.metadata.requires-dev]
 build = [{ name = "pyinstaller", specifier = ">=6.10" }]
