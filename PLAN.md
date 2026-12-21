@@ -1139,6 +1139,23 @@ In order. Each item is blocked by the one above it, except that the flux items
        lag changes in the period: 7.9-9.4 s on 16-18 May, random on 19-22 May (the days with 3 to 8
        calibration dips per hour), about 6 s from 23 May. **Decided 21 Dec 2026: the 2008 Level-1 run
        and the comparison start on 23 May 2008 00:00**, so one lag window covers the whole period.
+       **2008 lag window decided 21 Dec 2026: 5.60-6.55 s, nominal lag 5.95 s** (`QCL/35`, half-hours
+       with |r| >= 0.2 from 23 May; nominal = histogram peak). **2005 windows decided the same day:**
+       CO2 2.50-5.00 s, nominal 3.50 s; H2O 3.00-6.00 s, nominal 3.95 s (wider, the 2005 lags spread
+       more). 2005 stays a sensitivity check: direction of the daytime difference, and the scale 0.6
+       before 2008. **Level-1 projects set up 21 Dec 2026, not run yet:**
+       `2008_2_QCL\2-FLUXRUN\CH-LAE_2008_2_QCL_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO.eddypro` (the
+       open-lag files, renamed and edited) and the new
+       `2005_3_QCL\2-FLUXRUN\CH-LAE_2005_3_QCL_[QCL-L]_HS50-B_IRGA75-A_QCL-L.eddypro`, each with its
+       `.metadata`. Changed against the open-lag runs: `tlag_meth=2`, the decided windows, Fratini
+       (`hf_meth=4`), biomet data (`use_biom=2`, file in the same folder) and the Level-1 outputs of the
+       LI-7500 runs (no full cospectra). 2008: LI-7500 H2O (`col_h2o=11`, `wpl_meth=1`), start 23 May.
+       2005: QCL H2O as before. Unchanged: `max_lack=25`. Set by the user in the GUI: separation
+       correction after Horst and Lenschow, crosswind and vertical (`horst_lens=2`), and air temperature
+       from the biomet Ta (`biom_ta=3`, not the LI-7500 box temperature), both years. `fluxrunsettings.yaml` in both
+       folders points to these files, prefix `CH-LAE_2008_2_QCL` and `CH-LAE_2005_3_QCL` (no `LEVEL-1`).
+       **Both runs started 21 Dec 2026.** Start:
+       `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN` (and `2005_3_QCL`).
        Checks: `workflow/00_L0_CHECKS/QCL/` (below). In
        `F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`. It finds the lag of the QCL; the Level-1 run with
        the project above then uses that lag window. Project:
@@ -1191,7 +1208,9 @@ In order. Each item is blocked by the one above it, except that the flux items
        towards the window limit, not real lags. Control: the LI-7500 CO2 peaks at 0.2 s. **Level-0 check notebooks written 21 Dec 2026, not run yet** (the user runs them),
        in `workflow/00_L0_CHECKS/QCL/`, built from the ISOFLUX set: `31` merge (source
        `00_DATA/OPENLAG-QCL-Level-0_fluxnet_2005+2008`, both FLUXNET files copied there), `33` fluxes
-       and sonic, `35` time lags with proposed Level-1 windows (2005 CO2 2.5-5.0 s, nominal 3.5 s;
+       and sonic, `35` time lags (the plot function of the other time-lag notebooks; diive `TimeLagAnalysis` was
+       tried and dropped, its EddyPro range is too narrow, reported to the diive session) with
+       proposed Level-1 windows (2005 CO2 2.5-5.0 s, nominal 3.5 s;
        2005 H2O 3.0-6.0 s, 4.0 s; 2008 CO2 5.0-7.5 s, 6.0 s). No wind-direction or clock notebook:
        the QCL used the main sonic and the same raw files. `33` checks the sonic variables instead;
        `H` differs between the runs, because its humidity correction uses the H2O of each run. Next:
