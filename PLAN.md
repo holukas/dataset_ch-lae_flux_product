@@ -1103,14 +1103,50 @@ In order. Each item is blocked by the one above it, except that the flux items
        other 60 are restart files of 29 B to 456 kB. The last file with QCL values is
        `2008061705.b01`. bico range: 2008-05-16 17:52 to 2008-06-17 11:00. File ranges also in the
        remarks of `ec_raw_files.yaml` (`swissfluxnet-metadata`).
+       **Converted 21 Dec 2026** (bico 2.0.5, run `BICO-20261221-134837`) to
+       `F:\CURRENT\LAE_FP\2008_2_QCL\1-BICO\CH-LAE_2008_2_QCL_BICO-20261221-134837\raw_data_ascii`:
+       145 files (56 restart files below 900 B skipped), 24 columns, the QCL CO2
+       `CO2_CALIBRATED_[QCL-ISO]` in column 22. No errors. 13 files have no QCL values: 25 May 07:30
+       to 26 May 05:01, 29 May 11:00, 2 Jun 15:40 to 23:00, 3 Jun 09:37 and 17 Jun 11:00. The 141
+       files that the 2025 conversion also has agree with the scan of `REPORT.md`: the same records,
+       QCL CO2 medians within 0.04 ppm, the same LI-7500 values. In the raw data, the LI-7500 CO2 is
+       wrong from 4 Jun 17:00 to 5 Jun 05:01 (medians 1100-1700 mmol m-3). The QCL CO2 of the file of
+       30 May 11:00 has a median of 0. The screening must remove these records.
     2. Mask the hourly QCL calibration (about 5 min per hour) in copies:
        `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008.py SRC DST --log <data folder>/workflow/00_L0_CHECKS/QCL-ISO`.
        Check the log: in the regular period only the hourly calibrations should be masked.
+       **Run 21 Dec 2026** (script commit `2959894`) on the conversion of step 1. The copies are in
+       `...\CH-LAE_2008_2_QCL_BICO-20261221-134837\raw_data_ascii_masked`. A README in that folder
+       describes the files. A copy of it is in the bico run folder (`README_raw_data_ascii_masked.md`).
+       The README text is also in the repo:
+       `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008_README.md`.
+       Result: 10.2 % of the records masked; 914 zero-air dips in 605 hours, 216 departures. Usually
+       one calibration per hour; from 22 to 30 May one every 30 min; from 5 to 10 Jun two zero-air
+       steps per calibration (113 s apart, the masks overlap). 20 half-hours have more than 25 %
+       masked, and EddyPro rejects them. **Open:** from 18 to 22 May, and in some later hours, there
+       are 3 to 8 dips per hour. Examine these hours before step 4.
     3. Run fluxrun on the masked copies with the project
        `F:\CURRENT\LAE_FP\2008_2+3\2-FLUXRUN\CH-LAE_2008_2+3_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO.eddypro`
        (CO2 column 22 in ppm, H2O from the LI-7500, lag 3-10 s, Fratini in-situ, `max_lack=25`,
        16 May 18:00 to 17 Jun 12:00). Check the tube, separation and time-constant estimates in the
-       metadata in the GUI first.
+       metadata in the GUI first. **21 Dec 2026:** tube inner diameter set to 11 mm (was 12 mm) in
+       both QCL `.metadata` files, from the published flow and Reynolds number. The source of each
+       QCL setting is in `docs/Yearly_Notes.md` (`#qcl-2008`). The tube length (50 m) and the
+       separation (20 cm north) are still estimates without a source.
+       **Open-lag run (Level 0) set up 21 Dec 2026, not run yet,** in
+       `F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`. It finds the lag of the QCL; the Level-1 run with
+       the project above then uses that lag window. Project:
+       `CH-LAE_2008_2_QCL_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO_OPENLAG.eddypro` and `.metadata`, copied
+       from the project above. The changes are those of the ISOFLUX open-lag run (item 26):
+       covariance maximum without a default lag (`tlag_meth=3`), Moncrieff spectral correction
+       (`hf_meth=1`), no biomet, minimum outputs. Further changes, made in the EddyPro GUI the same
+       day: QCL CO2 lag window 0-20 s, no H2O column (`col_h2o=0`), no WPL term (`wpl_meth=0`; the
+       QCL CO2 is a mixing ratio). Use the LI-7500 H2O again in the Level-1 run, for the dry-air
+       density. `fluxrunsettings.yaml` in the same folder reads the masked copies and writes run
+       folders with the prefix `CH-LAE_2008_2_QCL_OPENLAG`. Start the run without the GUI, because
+       the GUI reads its own settings file: `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`.
+       That `start_fluxrun.bat` now points to `F:\dev\fluxrun`. The copies in the other period
+       folders still point to `F:\dev\flux\fluxrun`, which does not exist.
     4. Check the run against the published regression on flag-2 half-hours from 22 May. Explain the
        conflict with `raw_hf_2026-11-09` before any test of opco.
     5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
@@ -1124,6 +1160,21 @@ In order. Each item is blocked by the one above it, except that the flux items
        `F:\CURRENT\LAE_FP\2005_3_QCL\1-BICO\bin`: all files from `2005101208.b55` to
        `2005110412.b29` in `20_sonic_ghg/2005/10` and `/11` (289 files, 1.66 GB; 98 converted in
        2025, 191 restart files of 29 B to 92 kB). bico range: 2005-10-12 08:55 to 2005-11-04 12:29.
+       **Converted 21 Dec 2026** (bico 2.0.5, run `BICO-20261221-135111`) to
+       `F:\CURRENT\LAE_FP\2005_3_QCL\1-BICO\CH-LAE_2005_3_QCL_BICO-20261221-135111\raw_data_ascii`:
+       100 files (189 restart files below 900 B skipped), QCL columns `N2O_[QCL-L]`, `CO2_[QCL-L]`
+       and `H2O_[QCL-L]`. No errors or warnings. The 98 files that the 2025 conversion also has
+       agree exactly with the scan of `REPORT.md`. The two new files are short restart files of
+       1 Nov 2005 (14:53, 230 records; 15:20, 2191 records). The last file, `2005110412.b29`, has
+       valid QCL values until 4 Nov 17:00.
+       **Open-lag run (Level 0) set up 21 Dec 2026, not run yet,** in
+       `F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`: project
+       `CH-LAE_2005_3_QCL_[QCL-L]_HS50-B_IRGA75-A_QCL-L_OPENLAG.eddypro` and `.metadata`, made from
+       the 2008 open-lag project. Changed: CO2 column 20 as a wet mole fraction (ppm), lag window
+       0-20 s; QCL H2O in column 21 (mmol mol-1) defined but not used; 21 columns. QCL block: tube
+       55 m, 14 mm, 149 l min-1, time constant 0.3 s, 20 cm north of the sonic. Run 12 Oct 09:00 to
+       4 Nov 17:00, on the converted files (no mask). Sources of the settings: `docs/Yearly_Notes.md`
+       (`#qcl-2005`). Start: `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`.
     7. Afterwards: update the column names in `docs/Yearly_Notes.md` and in `swissfluxnet-metadata`
        (`ec_raw_files.yaml` remarks) to the new conversion; write the results into
        `docs/L1.1_Reference_Tests.md` (`#qcl-references`).
