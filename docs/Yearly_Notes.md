@@ -814,6 +814,9 @@ re-run.
     as missing values (status 8), so no mask is needed.
   - The last file with QCL data, `2005110412.b29`, ends on 4 November 2005 at 17:00. 97 % of its
     QCL values are valid.
+  - The QCL conversion of December 2026 uses the binary files `2005101208.b55` to `2005110412.b29`
+    (BICO G). The 2008 conversion uses the whole setup period `2008_2`, `2008051617.b52` to
+    `2008061711.b00` (BICO H); its last file with QCL data is `2008061705.b01`.
 - **EddyPro settings of the QCL**: the settings of the QCL runs and the reason for each value are
   in [Tests against closed-path references](L1.1_Reference_Tests.md#qcl-eddypro). The direction of
   the inlet from the sonic is not published; the settings use an estimate.
