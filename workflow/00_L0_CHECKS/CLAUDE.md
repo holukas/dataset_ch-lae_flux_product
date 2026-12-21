@@ -55,6 +55,17 @@ to FLUXNET) is logged per setup period in the public, read-only
   named `*_2016-2026.09`; the merged record ends at 2026-10-01 00:45, the last
   record of run `2026_1`. The Level-1 re-run writes to
   `0_data/IRGA72-Level-1_fluxnet_2016-2026.09`.
+- **The two QCLAS periods have their own folder, `QCL/`** (`31` merge, `33` fluxes and sonic, `35`
+  time lags), built from the ISOFLUX set: `2005_3` (`QCL-L`, 12 Oct to 4 Nov 2005) and `2008_2`
+  (`QCL-ISO`, 16 May to 17 Jun 2008). Source: `00_DATA/OPENLAG-QCL-Level-0_fluxnet_2005+2008`. The
+  QCLAS used the main sonic and the same raw files, so there is no wind-direction or clock notebook.
+  `QCL-ISO/` holds only the script that masks the 2008 calibration in copies of the raw files. Two
+  traps: (1) with a nominal lag of 0 in the `.metadata`, EddyPro takes the tube transport time
+  (volume / flow) as the nominal lag and starts the window 2 s below it (EddyPro 7.0.9,
+  `set_timelags.f90`: a value of 0 in the `.metadata` counts as not set), so an "open" 0-20 s window
+  is really 1.41-20 s (2005) and 2.75-20 s (2008); (2) `H` differs between a QCL run and the LI-7500
+  run of the same half-hours, because its humidity correction uses the H2O of the run. Compare the
+  sonic with `USTAR`, `WS`, `WD`, `T_SONIC`, `W_SIGMA` and `W_T_SONIC_COV`, not with `H`.
 - **A gap in one analyser's run sequence is often a run in the other's — but not
   always, and the largest gaps have more than one cause.** The two longest holes
   in the merged IRGA72 record are both fully explained by the notes:

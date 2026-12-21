@@ -718,7 +718,10 @@ re-run.
 - **Coverage of the QCL CO2** (all records of the converted files, December 2026): from 16 May 2008
   17:52 to 17 June 2008. On most days, 96 to 100 % of the records are valid. The block is empty on
   25 May and 2 June, and partly filled on 26, 29 and 30 May and on 3 June. The published fluxes
-  start on 22 May 2008. The time lag in the first week is longer, about 8 s.
+  start on 22 May 2008. The time lag in the first week is longer, about 8 s. The open-lag run of
+  December 2026 gives about 8 s from 16 to 18 May, random lags from 19 to 22 May and about 6 s from
+  23 May. The flux product uses the QCL from 23 May
+  ([EddyPro settings of the QCL runs](L1.1_Reference_Tests.md#qcl-eddypro)).
 - **Published comparison**: from 22 May to 17 June 2008, the total CO2 flux of the QCLAS agrees
   with the LI-7500 flux with only the density (WPL) correction:
   QCLAS = 1.023 × LI-7500 + 1.11 µmol m-2 s-1, R² = 0.988 (Sturm et al. [-@sturm_eddy_2012]).

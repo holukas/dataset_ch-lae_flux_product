@@ -1133,21 +1133,29 @@ In order. Each item is blocked by the one above it, except that the flux items
        both QCL `.metadata` files, from the published flow and Reynolds number. The source of each
        QCL setting is in `docs/L1.1_Reference_Tests.md` (`#qcl-eddypro`). The tube length (50 m) and the
        separation (20 cm north) are still estimates without a source.
-       **Open-lag run (Level 0) set up 21 Dec 2026, not run yet,** in
+       **Open-lag run (Level 0) done 21 Dec 2026,** run folder
+       `CH-LAE_2008_2_QCL_OPENLAG_FR-20261221-170343`, no errors. CO2 lag peak 5.95-6.0 s, 1.2 s
+       later than the tube transport time of the `.metadata` (4.75 s: tube volume or flow wrong). The
+       lag changes in the period: 7.9-9.4 s on 16-18 May, random on 19-22 May (the days with 3 to 8
+       calibration dips per hour), about 6 s from 23 May. **Decided 21 Dec 2026: the 2008 Level-1 run
+       and the comparison start on 23 May 2008 00:00**, so one lag window covers the whole period.
+       Checks: `workflow/00_L0_CHECKS/QCL/` (below). In
        `F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`. It finds the lag of the QCL; the Level-1 run with
        the project above then uses that lag window. Project:
        `CH-LAE_2008_2_QCL_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO_OPENLAG.eddypro` and `.metadata`, copied
        from the project above. The changes are those of the ISOFLUX open-lag run (item 26):
        covariance maximum without a default lag (`tlag_meth=3`), Moncrieff spectral correction
        (`hf_meth=1`), no biomet, minimum outputs. Further changes, made in the EddyPro GUI the same
-       day: QCL CO2 lag window 0-20 s, no H2O column (`col_h2o=0`), no WPL term (`wpl_meth=0`; the
-       QCL CO2 is a mixing ratio). Use the LI-7500 H2O again in the Level-1 run, for the dry-air
+       day: QCL CO2 lag window 0-20 s (EddyPro starts it at 2.75 s, see step 6), no H2O column (`col_h2o=0`), no WPL term (`wpl_meth=0`; the
+       QCL CO2 is a mixing ratio), no separation correction (`horst_lens=0`), binned spectra in
+       the output (no full cospectra). Use the LI-7500 H2O again in the Level-1 run, for the dry-air
        density. `fluxrunsettings.yaml` in the same folder reads the masked copies and writes run
        folders with the prefix `CH-LAE_2008_2_QCL_OPENLAG`. Start the run without the GUI, because
        the GUI reads its own settings file: `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`.
        That `start_fluxrun.bat` now points to `F:\dev\fluxrun`. The copies in the other period
        folders still point to `F:\dev\flux\fluxrun`, which does not exist.
-    4. Check the run against the published regression on flag-2 half-hours from 22 May. Explain the
+    4. Check the run against the published regression on flag-2 half-hours from 23 May (the paper
+       starts on 22 May; the 2008 Level-1 period starts on 23 May, step 3). Explain the
        conflict with `raw_hf_2026-11-09` before any test of opco.
     5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
        `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
@@ -1167,18 +1175,39 @@ In order. Each item is blocked by the one above it, except that the flux items
        agree exactly with the scan of `REPORT.md`. The two new files are short restart files of
        1 Nov 2005 (14:53, 230 records; 15:20, 2191 records). The last file, `2005110412.b29`, has
        valid QCL values until 4 Nov 17:00.
-       **Open-lag run (Level 0) set up 21 Dec 2026, not run yet,** in
-       `F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`: project
+       **Open-lag run (Level 0) done 21 Dec 2026,** in
+       `F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`, run folder
+       `CH-LAE_2005_3_QCL_OPENLAG_FR-20261221-170409`. No errors. 1120 half-hours, CO2 flux in 1069,
+       H2O flux in 1101. Lag peak (half-hours with |r| >= 0.2): QCL CO2 3.5 s (122 half-hours),
+       QCL H2O 3.95 s (215 half-hours). The tube transport time from the settings is 3.41 s (8.5 l at
+       149 l min-1). About 9 % of the CO2 lags are at the window limits. These are noise peaks.
+       **The open-lag window was not 0-20 s.** With a nominal lag of 0 in the `.metadata`, EddyPro
+       takes the tube transport time as the nominal lag and starts the window 2 s below it: 1.41-20 s
+       (2005), 2.75-20 s (2008). The physical lag cannot be shorter than the transport time, so this
+       cuts nothing. Checked for 2005 on the raw data (21 Dec 2026, scratch script, window -2 to 12 s,
+       1079 half-hours): the mean r² of w and QCL CO2 over all half-hours peaks at 3.45 s (3.50 s
+       for |r| >= 0.2) and falls on both sides, with no second peak below 1.41 s. The half-hours at
+       the 1.41 s limit move to the new limit (27 of 74 at -2.0 s), so they are covariances that rise
+       towards the window limit, not real lags. Control: the LI-7500 CO2 peaks at 0.2 s. **Level-0 check notebooks written 21 Dec 2026, not run yet** (the user runs them),
+       in `workflow/00_L0_CHECKS/QCL/`, built from the ISOFLUX set: `31` merge (source
+       `00_DATA/OPENLAG-QCL-Level-0_fluxnet_2005+2008`, both FLUXNET files copied there), `33` fluxes
+       and sonic, `35` time lags with proposed Level-1 windows (2005 CO2 2.5-5.0 s, nominal 3.5 s;
+       2005 H2O 3.0-6.0 s, 4.0 s; 2008 CO2 5.0-7.5 s, 6.0 s). No wind-direction or clock notebook:
+       the QCL used the main sonic and the same raw files. `33` checks the sonic variables instead;
+       `H` differs between the runs, because its humidity correction uses the H2O of each run. Next:
+       run the notebooks, decide the windows, set up the Level-1 runs. Project:
        `CH-LAE_2005_3_QCL_[QCL-L]_HS50-B_IRGA75-A_QCL-L_OPENLAG.eddypro` and `.metadata`, made from
        the 2008 open-lag project. Changed: CO2 column 20 as a wet mole fraction (ppm), lag window
-       0-20 s; QCL H2O in column 21 (mmol mol-1) defined but not used; 21 columns. QCL block: tube
+       0-20 s; QCL H2O in column 21 (mmol mol-1, gain 1.09) as the H2O; 21 columns. QCL block: tube
        55 m, 14 mm, 149 l min-1, time constant 0.3 s, 20 cm north of the sonic. Run 12 Oct 09:00 to
        4 Nov 17:00, on the converted files (no mask). Nominal lag 0 (set in the GUI). The settings and
        their reasons: `docs/L1.1_Reference_Tests.md` (`#qcl-eddypro`). Start:
-       `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`. The open-lag run has no WPL
-       term. The 2005 CO2 is wet, so the sensitivity check needs the dilution term: set
-       `col_h2o=21` (QCL H2O; gain 1.09 against the dew-point mirror, Eugster et al. 2007) and
-       `wpl_meth=1`. No temperature or pressure term is needed, because the QCL logs a mole fraction.
+       `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`. The 2005 CO2 is wet, so the
+       open-lag run already adds the dilution term: `col_h2o=21` (QCL H2O; gain 1.09 against the
+       dew-point mirror, Eugster et al. 2007) and `wpl_meth=1`. No temperature or pressure term is
+       needed, because the QCL logs a mole fraction. The other settings are the same as in 2008: no
+       separation correction (`horst_lens=0`), binned spectra in the output (no full cospectra).
+       Remaining for the sensitivity check: the CO2 gain from 0.9 to 1.1.
     7. Afterwards: update the column names in `docs/Yearly_Notes.md` and in `swissfluxnet-metadata`
        (`ec_raw_files.yaml` remarks) to the new conversion; write the results into
        `docs/L1.1_Reference_Tests.md` (`#qcl-references`).
