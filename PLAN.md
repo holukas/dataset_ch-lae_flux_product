@@ -1095,8 +1095,14 @@ In order. Each item is blocked by the one above it, except that the flux items
     Open conflict: the published regression (Sturm et al. 2012, QCLAS = 1.023 x LI-7500 + 1.11, LI-7500
     with WPL only) gives an uncorrected daytime bias of about -0.7 umol m-2 s-1; `raw_hf_2026-11-09`
     gives about -3.7 for the same weeks. Next steps, in this order:
-    1. Convert `2008_2+3` again with the fixed bico data blocks (18 Dec 2026, not committed in bico)
-       into a new folder. Columns are then `[QCL-ISO]`, CO2 in ppm.
+    1. Convert `2008_2` again with the fixed bico data blocks (bico commits `146d8ca`, `d7471ba`)
+       into a new folder. Columns are then `[QCL-ISO]`, CO2 in ppm. **Binaries copied 21 Dec 2026**
+       to `F:\CURRENT\LAE_FP\2008_2_QCL\1-BICO\bin`: all files from `2008051617.b52` to
+       `2008061711.b00` in `20_sonic_ghg/2008/05` and `/06` (201 files, 2.87 GB). The copies in
+       `10_R3_LI75` were not taken. 141 of the files are the ones the 2025 conversion converted; the
+       other 60 are restart files of 29 B to 456 kB. The last file with QCL values is
+       `2008061705.b01`. bico range: 2008-05-16 17:52 to 2008-06-17 11:00. File ranges also in the
+       remarks of `ec_raw_files.yaml` (`swissfluxnet-metadata`).
     2. Mask the hourly QCL calibration (about 5 min per hour) in copies:
        `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008.py SRC DST --log <data folder>/workflow/00_L0_CHECKS/QCL-ISO`.
        Check the log: in the regular period only the hourly calibrations should be masked.
@@ -1111,7 +1117,13 @@ In order. Each item is blocked by the one above it, except that the flux items
        `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
        daytime half-hours.
     6. Optional: 2005 as a sensitivity check (`QCL-L`: dilution term with the QCL H2O, gain swept
-       0.9-1.1, 12 Oct to 4 Nov 2005). The 2005 calibration shows as missing values, no mask.
+       0.9-1.1, 12 Oct to 4 Nov 2005). The 2005 calibration shows as missing values, no mask. Why
+       2005 cannot set the correction: `docs/L1.1_Reference_Tests.md` (`#qcl-references`). The
+       scale 0.6 before 2008 rests in part on the 2005 raw-data comparison, which treated the values
+       as dry; check the scale again after this step. **Binaries copied 21 Dec 2026** to
+       `F:\CURRENT\LAE_FP\2005_3_QCL\1-BICO\bin`: all files from `2005101208.b55` to
+       `2005110412.b29` in `20_sonic_ghg/2005/10` and `/11` (289 files, 1.66 GB; 98 converted in
+       2025, 191 restart files of 29 B to 92 kB). bico range: 2005-10-12 08:55 to 2005-11-04 12:29.
     7. Afterwards: update the column names in `docs/Yearly_Notes.md` and in `swissfluxnet-metadata`
        (`ec_raw_files.yaml` remarks) to the new conversion; write the results into
        `docs/L1.1_Reference_Tests.md` (`#qcl-references`).
