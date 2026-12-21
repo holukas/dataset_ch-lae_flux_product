@@ -712,24 +712,9 @@ re-run.
   converted files in which the QCL gas columns of these records are -9999. All other fields and all
   records are unchanged. In a half-hour with a calibration, the mask removes a median of 18.6 % of
   the records (run of 21 December 2026, 10.2 % of all records).
-- **EddyPro settings of the QCL** (`instr_3` in the `.metadata` files of the QCL projects,
-  21 December 2026). The paper does not give all values, so some are estimates:
-  - Tube length 50 m: estimate. The length is not published. The inlet is at 47 m, and the tube
-    goes to the tower base.
-  - Tube inner diameter 11 mm: calculated from the published flow (about 60 l min-1) and Reynolds
-    number (about 8000). With Re = 4ṁ / (π d μ), a mass flow ṁ of 1.2 × 10^-3^ kg s-1 and
-    μ = 1.8 × 10^-5^ Pa s, d is 10.6 mm. This agrees with the outer diameter of 15 mm. Re does not
-    change with the pressure in the tube if the flow is given at standard conditions.
-  - Flow rate 60 l min-1 and time constant 0.25 s (cell residence time): Sturm et al.
-    [-@sturm_eddy_2012].
-  - Separation from the sonic 20 cm north, 0 cm east, 0 cm vertical: estimate. The paper says only
-    that the inlet was next to the sonic.
-  - Nominal time lag 6 s: Sturm et al. [-@sturm_eddy_2012]. The raw data give 6.1 s, and 8.1 s in
-    the first week.
-
-  The open-lag run finds the lag in a window of 0 to 20 s, so these values do not change the lag.
-  They change the spectral correction, and with it the flux. The CO2 is a dry mole fraction
-  (`mixing_ratio`), so the open-lag run uses no H2O and no WPL term.
+- **EddyPro settings of the QCL**: the settings of the QCL runs and the reason for each value are
+  in [Tests against closed-path references](L1.1_Reference_Tests.md#qcl-eddypro). The tube length
+  and the separation from the sonic are not published; the settings use estimates.
 - **Coverage of the QCL CO2** (all records of the converted files, December 2026): from 16 May 2008
   17:52 to 17 June 2008. On most days, 96 to 100 % of the records are valid. The block is empty on
   25 May and 2 June, and partly filled on 26, 29 and 30 May and on 3 June. The published fluxes
@@ -826,22 +811,9 @@ re-run.
     as missing values (status 8), so no mask is needed.
   - The last file with QCL data, `2005110412.b29`, ends on 4 November 2005 at 17:00. 97 % of its
     QCL values are valid.
-- **EddyPro settings of the QCL** (`instr_3` and columns 20 and 21 in the `.metadata` file of the
-  open-lag project, 21 December 2026):
-  - Tube 55 m, inner diameter 14 mm, flow 149 l min-1: Eugster et al. [-@eugster_methodical_2007].
-    EddyPro takes only one tube, so the 3 m Teflon tube to the cell is not in the settings.
-  - Time constant 0.3 s: the value of the instrument (Eugster et al. [-@eugster_methodical_2007]).
-    EddyPro calculates the attenuation in the tube from the tube settings, so the setting does not
-    use the 0.45 s of the full system.
-  - Separation from the sonic 20 cm north, 0 cm east, 0 cm vertical. The distance of 0.2 m is
-    published; the direction is an estimate.
-  - Nominal time lag 4 s: Eugster et al. [-@eugster_methodical_2007]. The raw data give 3.55 s.
-  - CO2 (column 20) is a wet mole fraction (`mole_fraction`, ppm), because the H2O was not removed.
-    The QCL H2O (column 21, `mole_fraction`, mmol mol-1) is in the metadata for the dilution term
-    of the sensitivity check. As in 2008, the open-lag run uses no H2O and no WPL term.
-
-  The open-lag run finds the lag in a window of 0 to 20 s, so these values do not change the lag.
-  They change the spectral correction, and with it the flux.
+- **EddyPro settings of the QCL**: the settings of the QCL runs and the reason for each value are
+  in [Tests against closed-path references](L1.1_Reference_Tests.md#qcl-eddypro). The direction of
+  the inlet from the sonic is not published; the settings use an estimate.
 - **Published comparison**: the H2O fluxes of the QCLAS and the LI-7500 correlate (r² 0.82). The
   LI-7500 flux is about 13 % higher (LI-7500 = 0.14 + 1.13 × QCLAS, mmol m-2 s-1). No CO2 flux
   comparison is published. The published N2O fluxes cover 12 October to about 5 November 2005

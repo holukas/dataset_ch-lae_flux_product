@@ -1131,7 +1131,7 @@ In order. Each item is blocked by the one above it, except that the flux items
        16 May 18:00 to 17 Jun 12:00). Check the tube, separation and time-constant estimates in the
        metadata in the GUI first. **21 Dec 2026:** tube inner diameter set to 11 mm (was 12 mm) in
        both QCL `.metadata` files, from the published flow and Reynolds number. The source of each
-       QCL setting is in `docs/Yearly_Notes.md` (`#qcl-2008`). The tube length (50 m) and the
+       QCL setting is in `docs/L1.1_Reference_Tests.md` (`#qcl-eddypro`). The tube length (50 m) and the
        separation (20 cm north) are still estimates without a source.
        **Open-lag run (Level 0) set up 21 Dec 2026, not run yet,** in
        `F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`. It finds the lag of the QCL; the Level-1 run with
@@ -1173,8 +1173,12 @@ In order. Each item is blocked by the one above it, except that the flux items
        the 2008 open-lag project. Changed: CO2 column 20 as a wet mole fraction (ppm), lag window
        0-20 s; QCL H2O in column 21 (mmol mol-1) defined but not used; 21 columns. QCL block: tube
        55 m, 14 mm, 149 l min-1, time constant 0.3 s, 20 cm north of the sonic. Run 12 Oct 09:00 to
-       4 Nov 17:00, on the converted files (no mask). Sources of the settings: `docs/Yearly_Notes.md`
-       (`#qcl-2005`). Start: `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`.
+       4 Nov 17:00, on the converted files (no mask). Nominal lag 0 (set in the GUI). The settings and
+       their reasons: `docs/L1.1_Reference_Tests.md` (`#qcl-eddypro`). Start:
+       `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2005_3_QCL\2-FLUXRUN`. The open-lag run has no WPL
+       term. The 2005 CO2 is wet, so the sensitivity check needs the dilution term: set
+       `col_h2o=21` (QCL H2O; gain 1.09 against the dew-point mirror, Eugster et al. 2007) and
+       `wpl_meth=1`. No temperature or pressure term is needed, because the QCL logs a mole fraction.
     7. Afterwards: update the column names in `docs/Yearly_Notes.md` and in `swissfluxnet-metadata`
        (`ec_raw_files.yaml` remarks) to the new conversion; write the results into
        `docs/L1.1_Reference_Tests.md` (`#qcl-references`).
