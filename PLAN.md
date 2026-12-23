@@ -1123,7 +1123,7 @@ In order. Each item is blocked by the one above it, except that the flux items
        Result: 10.2 % of the records masked; 914 zero-air dips in 605 hours, 216 departures. Usually
        one calibration per hour; from 22 to 30 May one every 30 min; from 5 to 10 Jun two zero-air
        steps per calibration (113 s apart, the masks overlap). From 23 May, 147 half-hours have more
-       than 24 % masked, nearly all from the double zero-air steps, and EddyPro rejects 144 of them (step 4).
+       than 24 % masked, nearly all from the double zero-air steps (step 4).
        From 18 to 22 May there are 3 to 8 dips per hour (not in the Level-1 period). **Checked 23 Dec
        2026 from 23 May:** the mask misses almost nothing. Only 5 half-hours with a flux have 5 s or more
        beyond 15 ppm from the running median, all with a wet LI-7500 (AGC above 70).
@@ -1156,12 +1156,12 @@ In order. Each item is blocked by the one above it, except that the flux items
        correction after Horst and Lenschow, crosswind and vertical (`horst_lens=2`), and air temperature
        from the biomet Ta (`biom_ta=3`, not the LI-7500 box temperature), both years. `fluxrunsettings.yaml` in both
        folders points to these files, prefix `CH-LAE_2008_2_QCL` and `CH-LAE_2005_3_QCL` (no `LEVEL-1`).
-       **Runs done and checked 23 Dec 2026 (2005 final, 2008 once more, step 4):** `CH-LAE_2008_2_QCL_FR-20261223-131017` and
+       **Runs done and checked 23 Dec 2026 (both final):** `CH-LAE_2008_2_QCL_FR-20261223-162623` (`max_lack=30`) and
        `CH-LAE_2005_3_QCL_FR-20261223-131037`; FLUXNET files in `00_DATA/QCL-Level-1_fluxnet_2005+2008`
        (identical to the originals). They replace the runs of 21 Dec, in which EddyPro used Moncrieff
        for both years, because Fratini needs the full w/Ts cospectra (`out_full_cosp_w_ts=1`, set 23 Dec).
-       - **2008: Fratini applied.** CO2 cut-off frequency 0.64 Hz (410 spectra), equal to a time constant
-         of 0.25 s, the value in the `.metadata`. Median CO2 correction factor 1.024 (Moncrieff: 1.038).
+       - **2008: Fratini applied.** CO2 cut-off frequency 0.63 Hz, equal to a time constant
+         of 0.25 s, the value in the `.metadata`. Median CO2 correction factor 1.025 (Moncrieff: 1.038).
        - **2005: Moncrieff applied (EddyPro Error 69).** The spectral assessment fails: no H2O
          cut-off frequency in any RH class, and 41 Hz for CO2. The QCL noise is as large as the CO2 signal
          from about 0.2 Hz. A narrower fit range (tested to 0.15-1 Hz) does not help. All values are the
@@ -1189,9 +1189,18 @@ In order. Each item is blocked by the one above it, except that the flux items
     4. **Final checks of the 2008 fluxes (23 Dec 2026):**
        - **Half-hours lost to the mask.** From 5 to 10 June and on 15 to 17 June the double
          calibration masks 24.9-25.0 % of the first half-hour of each hour, just at `max_lack=25`. EddyPro
-         rejects them; 72 of them have a good LI-7500 (51 by day). **`max_lack=30` set in the
-         2008 project on 23 Dec 2026** (2005 stays at 25); to do: run 2008 again and replace its FLUXNET file.
-         It can recover up to 136 half-hours. Compare them with the others before use.
+         rejected them. **Run again with `max_lack=30`** (2005 stays at 25): CO2 flux in 1103 of 1222
+         half-hours (before: 964), 136 of them from the double calibration, 50 with a good LI-7500 and
+         flags 0/1. The other half-hours have the same fluxes (one differs by 0.5, all others by less than
+         0.1 umol m-2 s-1). **Use the recovered half-hours:** no significant offset against the others.
+       - **Leave out 28 May 2008 14:30 to 29 May 10:30 (found 23 Dec 2026).** The QCL measured a constant
+         gas, not ambient air: 365 ppm, standard deviation 0.01 ppm in 10 min (LI-7500: 1.3 ppm), flux
+         about 0 in 40 half-hours. EddyPro flags do not show it. It is the only such interval with a flux.
+       - **The mask causes most of the extra scatter.** The LI-7500 flux covers the full half-hour, the QCL
+         flux only the records outside the calibration. Robust standard deviation of the difference by day,
+         `SSITC` 0: 1.3 without a mask, 3.2 with 15 to 25 % masked. With the same records removed from
+         the LI-7500 (raw covariances), it is 1.8, and the median difference stays nearly the same. Thus no
+         new LI-7500 run is necessary; show the half-hours without a mask as a separate group.
        - **Leave out 10 June 2008 10:30 and 11:00.** The QCL read 505-520 ppm from 10:31 to 11:00, after a
          data gap, and went back to 380 ppm after the calibration at 11:01.
        - **Keep 8 June 18:00 to 10 June 10:00.** The QCL CO2 is about 15 ppm lower than the LI-7500, but
@@ -1199,12 +1208,12 @@ In order. Each item is blocked by the one above it, except that the flux items
        - **Estimated settings.** With Fratini, the tube length, tube diameter and time constant do not
          change the QCL CO2 flux. The separation (20 cm north, estimate) adds 0.8 % by day and 1.3 % at
          night; 40 cm would add 1.7 % and 2.6 %.
-       - Result of the run of 23 Dec (AGC <= 55, `SSITC` 0, reduced major axis): 2008 QCL = 0.99 x
-         LI-7500 + 0.91 (r2 0.93, 253 half-hours). 2005 QCL = 0.91 x LI-7500 + 1.53 (r2 0.92, 134
+       - Result (AGC <= 55, `SSITC` 0, reduced major axis, without the times above): 2008 QCL = 1.01 x
+         LI-7500 + 1.14 (r2 0.96, 259 half-hours; median difference +0.77, by day +0.88). 2005 QCL = 0.91 x LI-7500 + 1.53 (r2 0.92, 134
          half-hours, CO2 gain 1).
     5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
        `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
-       daytime half-hours.
+       daytime half-hours. Leave out the two intervals of step 4 and filter on AGC <= 55.
     6. Optional: 2005 as a sensitivity check (`QCL-L`: dilution term with the QCL H2O, gain swept
        0.9-1.1, 12 Oct to 4 Nov 2005). The 2005 calibration shows as missing values, no mask. Why
        2005 cannot set the correction: `docs/L1.1_Reference_Tests.md` (`#qcl-references`). The

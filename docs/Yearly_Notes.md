@@ -722,6 +722,9 @@ re-run.
   December 2026 gives about 8 s from 16 to 18 May, random lags from 19 to 22 May and about 6 s from
   23 May. The flux product uses the QCL from 23 May
   ([EddyPro settings of the QCL runs](L1.1_Reference_Tests.md#qcl-eddypro)).
+- **Periods not to use**: from 28 May 2008 14:30 to 29 May 10:30 the QCL measured a constant gas and
+  not ambient air (365 ppm, flux about 0). On 10 June 2008 from 10:31 to 11:00 it read 505 to 520 ppm,
+  until the calibration at 11:01.
 - **Published comparison**: from 22 May to 17 June 2008, the total CO2 flux of the QCLAS agrees
   with the LI-7500 flux with only the density (WPL) correction:
   QCLAS = 1.023 × LI-7500 + 1.11 µmol m-2 s-1, R² = 0.988 (Sturm et al. [-@sturm_eddy_2012]).
