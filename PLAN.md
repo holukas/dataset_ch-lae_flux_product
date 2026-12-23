@@ -223,7 +223,7 @@ the table below summarizes it per level.
 |---|---|---|---|---|
 | Raw | binary → ASCII (bico) | done | done | written |
 | L0 | preliminary run, per setup period | done, 2004-2019 | done, **through Sep 2026** | written |
-| L1 | final run, per setup period | re-run Oct 2026 (`FF-202610`, 19 runs); merged in `20_L1_FLUXES/IRGA75/99` (18 run files) | done, **2016 - Sep 2026** (re-run, 18 runs) | written, with `L1_EddyPro_Settings` |
+| L1 | final run, per setup period | re-run Oct 2026 (`FF-202610`, 19 runs); merged in `20_L1_FLUXES/98` (18 run files) | done, **2016 - Sep 2026** (re-run, 18 runs) | written, with `L1_EddyPro_Settings` |
 | L1.1 | open-path correction (opco) | done: `30_.../IRGA75/00` (with the July 2013 clock shift) and `01` (opco without `VPD`), re-run 29 Oct 2026 | n/a | written |
 | L2 | quality flags from L1 output | in `30_` chain | in `30_` chain | written |
 | L3.1 | storage term added (`NEE` only) | in `30_` chain | in `30_` chain | written |
@@ -792,7 +792,7 @@ In order. Each item is blocked by the one above it, except that the flux items
    period. Decide whether `2019_2` gets a sonic-only run, as `2018_3` did, and
    whether the `H` of the LI-7500 run `2019_3` (17 Jan - 20 Mar 2019, same sonic)
    fills the rest of the gap; `35_FPPC` would then need that run in its input.
-3. ~~**Carry `20_L1_FLUXES/IRGA72` to September 2026.**~~ Done 25 Oct 2026.
+3. ~~**Carry `20_L1_FLUXES/99` to September 2026.**~~ Done 25 Oct 2026.
    `99_IRGA72_L1_MERGED_2016-2026.09` merges the Level-1 runs; where two runs
    overlap at a year boundary it takes each record whole from one run, split at
    midnight, because the runs' values differ there.
@@ -1158,7 +1158,7 @@ In order. Each item is blocked by the one above it, except that the flux items
        folders points to these files, prefix `CH-LAE_2008_2_QCL` and `CH-LAE_2005_3_QCL` (no `LEVEL-1`).
        **Runs done and checked 23 Dec 2026 (both final):** `CH-LAE_2008_2_QCL_FR-20261223-162623` (`max_lack=30`) and
        `CH-LAE_2005_3_QCL_FR-20261223-131037`; FLUXNET files in `00_DATA/QCL-Level-1_fluxnet_2005+2008`
-       (identical to the originals). They replace the runs of 21 Dec, in which EddyPro used Moncrieff
+       (identical to the originals), merged in `20_L1_FLUXES/96_QCL_L1_MERGED_2005+2008` (24 Dec 2026). They replace the runs of 21 Dec, in which EddyPro used Moncrieff
        for both years, because Fratini needs the full w/Ts cospectra (`out_full_cosp_w_ts=1`, set 23 Dec).
        - **2008: Fratini applied.** CO2 cut-off frequency 0.63 Hz, equal to a time constant
          of 0.25 s, the value in the `.metadata`. Median CO2 correction factor 1.025 (Moncrieff: 1.038).
@@ -1211,9 +1211,15 @@ In order. Each item is blocked by the one above it, except that the flux items
        - Result (AGC <= 55, `SSITC` 0, reduced major axis, without the times above): 2008 QCL = 1.01 x
          LI-7500 + 1.14 (r2 0.96, 259 half-hours; median difference +0.77, by day +0.88). 2005 QCL = 0.91 x LI-7500 + 1.53 (r2 0.92, 134
          half-hours, CO2 gain 1).
-    5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
-       `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
-       daytime half-hours. Leave out the two intervals of step 4 and filter on AGC <= 55.
+    5. **Third comparison notebook, done 23 Dec 2026:** `25_L1.1_OPEN-PATH_CORRECTION/07` (QCL against the
+       LI-7500, uncorrected, opco, `a + b H` and the head model, the last two fitted on the other two
+       periods). **Decided 23 Dec 2026: use the product `FC`** (with the calibration correction), as in `01`
+       to `06`; the result of step 4 uses the Level-1 flux. 498 half-hours, 345 by day; `SSITC` 0 or 1, no
+       rain, AGC <= 55, without the two intervals of step 4. LI-7500 minus QCL by day (umol m-2 s-1):
+       uncorrected -1.70, opco +1.15 (k 0.47), `a + b H` +0.44, head model +0.54 (95 % intervals of the
+       last two just include 0; with `SSITC` 0 only about +1.0, without 0). The uncorrected difference does
+       not grow with radiation or `H`, so all corrections are too large in strong sun. Open: smaller
+       heating in 2008, or a gain error of the QCL (3 % moves the daytime result by 0.4).
     6. Optional: 2005 as a sensitivity check (`QCL-L`: dilution term with the QCL H2O, gain swept
        0.9-1.1, 12 Oct to 4 Nov 2005). The 2005 calibration shows as missing values, no mask. Why
        2005 cannot set the correction: `docs/L1.1_Reference_Tests.md` (`#qcl-references`). The
@@ -1625,7 +1631,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       segments, with 4 jumps at site visits. The originals in `10_RAW/` are not changed. Method,
       offsets and the 4 intervals left out: `SETUP.md`, section 5, in the ISOFLUX folder; scripts
       `24` to `28` there.
-    - **Level 1 and comparison (18 Dec 2026):** Level-1 merge `20_L1_FLUXES/IRGA72-ISOFLUX/99`.
+    - **Level 1 and comparison (18 Dec 2026):** Level-1 merge `20_L1_FLUXES/97`.
       Comparison with `IRGA75` in the new stage `25_L1.1_OPEN-PATH_CORRECTION/` (`01` ISOFLUX
       2010-2011, `02` LI-7200 2016-2017, same code). opco fits its training period 2016-2017 but
       over-corrects 2010-2011 (fitted scale k 0.74 against 0.98).
@@ -1654,12 +1660,13 @@ In order. Each item is blocked by the one above it, except that the flux items
       - the mechanism: heat in the path, or a CO2-specific response of the head; testable with the
         20 Hz data of 2016-2017.
     - **Next.** Tests 1 and 2 are independent. Order (decided 19 Dec 2026): test 2 (QCL) first, then
-      test 1. Test 2 needs `F:\CURRENT\` and runs on the work machine only.
+      test 1.
       1. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
          with the tail flagged or with the humid offset. If they differ by less than ±95 gC m-2 per
          year, the simpler one is enough.
-      2. Test the candidates against the QCL of 2008 (item 17, steps 1 to 5); 2005 as a sensitivity
-         check.
+      2. **Done for 2008 (23 Dec 2026, `25/07`, item 17 step 5):** opco over-corrects (k 0.47). The head
+         model and `a + b H` are closer to the QCL and do not differ from each other. 2008 does not test the
+         cold or the humid tail. Still optional: 2005 as a sensitivity check (item 17, step 6).
       3. Check the cumulative NEE over the whole record (2004 to the end, LI-7500 then LI-7200) for each
          candidate and for opco: how the curve looks at the change of analyser (1 Jan 2016), and whether
          its trend changes there. A change of slope at the swap points to a remaining bias of the
