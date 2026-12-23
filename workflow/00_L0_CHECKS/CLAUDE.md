@@ -40,7 +40,7 @@ to FLUXNET) is logged per setup period in the public, read-only
   to 20 July 2011. It has its own table on the Swiss FluxNet page ("Setup Isoflux
   2010-2011", periods `2010_1` and `2011_1`, notes (1) to (4)), not rows in the
   main setup table. Its Level-0 output is in the data folder under
-  `workflow/00_DATA/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011` and is checked in its own folder, `IRGA72-ISOFLUX/` (`21` merge, `23`-`25` checks); `24` compares
+  `workflow/00_DATA/_OPENLAG/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011` and is checked in its own folder, `IRGA72-ISOFLUX/` (`21` merge, `23`-`25` checks); `24` compares
   its sonic and clock with the main sonic, because the R3-50 orientation and the analyser clock are
   not documented. Its raw files and setup are in
   `F:\CURRENT\LAE_FP\ISOFLUX_IRGA72_2010_2011\` (`SETUP.md`), its periods in
@@ -51,13 +51,13 @@ to FLUXNET) is logged per setup period in the public, read-only
   which is why `2017_2` and `2018_1` list it in parentheses with no flux run.
   Each analyser has its own `0_data/` source folder, its own subfolder under
   every stage, and its own merged L0 file. For `IRGA72` the Level-0 source is
-  `0_data/OPENLAG-IRGA72-Level-0_fluxnet_2016-2026.09` and the notebooks are
+  `00_DATA/_OPENLAG/OPENLAG-IRGA72-Level-0_fluxnet_2016-2026.09` and the notebooks are
   named `*_2016-2026.09`; the merged record ends at 2026-10-01 00:45, the last
   record of run `2026_1`. The Level-1 re-run writes to
-  `0_data/IRGA72-Level-1_fluxnet_2016-2026.09`.
+  `00_DATA/IRGA72-Level-1_fluxnet_2016-2026.09`.
 - **The two QCLAS periods have their own folder, `QCL/`** (`31` merge, `33` fluxes and sonic, `35`
   time lags), built from the ISOFLUX set: `2005_3` (`QCL-L`, 12 Oct to 4 Nov 2005) and `2008_2`
-  (`QCL-ISO`, 16 May to 17 Jun 2008). Source: `00_DATA/OPENLAG-QCL-Level-0_fluxnet_2005+2008`. The
+  (`QCL-ISO`, 16 May to 17 Jun 2008). Source: `00_DATA/_OPENLAG/OPENLAG-QCL-Level-0_fluxnet_2005+2008`. The
   QCLAS used the main sonic and the same raw files, so there is no wind-direction or clock notebook.
   `QCL-ISO/` holds only the script that masks the 2008 calibration in copies of the raw files. Two
   traps: (1) with a nominal lag of 0 in the `.metadata`, EddyPro takes the tube transport time

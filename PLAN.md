@@ -777,7 +777,7 @@ In order. Each item is blocked by the one above it, except that the flux items
    seasonal-cycle cut (section 3.1) goes with this pass.
 2. **Settle the open points of the `IRGA72` Level-1 re-run.** The re-run is
    complete: 18 runs over 2016 - Sep 2026, one per setup period, in
-   `0_data/IRGA72-Level-1_fluxnet_2016-2026.09/`, with `2022_2`, `2022_3` and
+   `00_DATA/IRGA72-Level-1_fluxnet_2016-2026.09/`, with `2022_2`, `2022_3` and
    `2022_4` as separate runs (notes 7, 12). The runs through `2025_1` read
    `EDDYPRO_BIOMET_CH-LAE_2004-2025.csv` and the `2026_1` run reads
    `EDDYPRO_BIOMET_CH-LAE_2004-2026.09.csv`, which over 2004-2025 differs from the
@@ -1207,7 +1207,7 @@ In order. Each item is blocked by the one above it, except that the flux items
        the 1.41 s limit move to the new limit (27 of 74 at -2.0 s), so they are covariances that rise
        towards the window limit, not real lags. Control: the LI-7500 CO2 peaks at 0.2 s. **Level-0 check notebooks written 21 Dec 2026, not run yet** (the user runs them),
        in `workflow/00_L0_CHECKS/QCL/`, built from the ISOFLUX set: `31` merge (source
-       `00_DATA/OPENLAG-QCL-Level-0_fluxnet_2005+2008`, both FLUXNET files copied there), `33` fluxes
+       `00_DATA/_OPENLAG/OPENLAG-QCL-Level-0_fluxnet_2005+2008`, both FLUXNET files copied there), `33` fluxes
        and sonic, `35` time lags (the plot function of the other time-lag notebooks; diive `TimeLagAnalysis` was
        tried and dropped, its EddyPro range is too narrow, reported to the diive session) with
        proposed Level-1 windows (2005 CO2 2.5-5.0 s, nominal 3.5 s;
@@ -1568,7 +1568,7 @@ In order. Each item is blocked by the one above it, except that the flux items
       section 2011. To check in the Level-0 output: EddyPro converted sample by sample (no open-path
       WPL), and the CO2 mole fraction shows no step on 23 Oct or 16 Dec 2010.
     - **Level 0 done (16-17 Dec 2026).** Both periods ran with fluxrun (lag window 0-10 s). Output in
-      the data folder, `workflow/00_DATA/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011/`. Checks
+      the data folder, `workflow/00_DATA/_OPENLAG/OPENLAG-IRGA72-ISOFLUX-Level-0_fluxnet_2010-2011/`. Checks
       in `workflow/00_L0_CHECKS/IRGA72-ISOFLUX/` (`21` merge, `23` fluxes against `IRGA75`, `24` wind
       direction and clock, `25` time lags). EddyPro rejects 8 of the 9 half-hours with foreign
       records itself; 2011-07-20 11:30-12:00 has a flux and must be excluded at Level 1 (`21`).
