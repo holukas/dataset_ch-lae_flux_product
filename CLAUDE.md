@@ -109,14 +109,16 @@ The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
   Results must never depend on whether the folder happened to be there. The
   pattern, and the one dependency that stays hard, are in
   `workflow/10_METEO/CLAUDE.md`.
-- **Stages are split per instrument where they process fluxes.** `00_L0_CHECKS/`,
-  `20_L1_FLUXES/` and `30_FLUX_POST-PROCESSING_CHAIN/` each have `IRGA72/` and `IRGA75/`.
+- **Stages are split per instrument where they process fluxes.** `00_L0_CHECKS/` and
+  `30_FLUX_POST-PROCESSING_CHAIN/` each have `IRGA72/` and `IRGA75/`. `20_L1_FLUXES/` has no
+  subfolders (since 24 Dec 2026): one merge notebook per system, `96` QCL (2005, 2008), `97` ISOFLUX
+  (2010-2011), `98` `IRGA75`, `99` `IRGA72`. `96` and `97` are references, not part of the product.
   The last notebook of a stage or instrument folder is numbered `99` and writes the
   file the next stage reads. `IRGA75` fluxes without the self-heating correction carry
   `noSHC` in their names. `80_FINALIZE/` collects everything into one file.
 - **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026) holds everything on the open-path
   correction: one comparison notebook per period with a closed-path reference beside the LI-7500
-  (`01` ISOFLUX 2010-2011, `02` LI-7200 2016-2017), built from the same code so only the settings
+  (`01` ISOFLUX 2010-2011, `02` LI-7200 2016-2017, `07` QCL 2008), built from the same code so only the settings
   differ. It has no instrument subfolders. opco itself still runs in `30_.../IRGA75/01` and moves
   here once the correction method is decided (`PLAN.md` item 26).
 

@@ -53,13 +53,13 @@ output is checked, corrected, merged and exported.
 | --- | --- |
 | `00_L0_CHECKS/` | Level-0 preliminary flux calculation: merge the EddyPro per-setup-period runs, then check fluxes, wind direction and time lags per instrument. |
 | `10_METEO/` | Meteo, in three substages — `10_REFERENCE/` (MeteoSwiss and NABEL reference series), `20_SCREENING/` (per-variable, per-sensor stepwise screening), `30_PRODUCTS/` (thirteen product notebooks `01`–`13`, one per variable, joined by `99` into the merged file and its information file) — plus `40_EXPORTS/` (the EddyPro biomet file). |
-| `20_L1_FLUXES/` | Merge the Level-1 EddyPro runs, per instrument (`IRGA72/`, `IRGA75/`), each in one `99_` notebook. |
+| `20_L1_FLUXES/` | Merge the Level-1 EddyPro runs, one notebook per system: `96` QCL (2005 and 2008) and `97` ISOFLUX LI-7200 (2010-2011), both only references; `98` `IRGA75`; `99` `IRGA72`. |
 | `30_FLUX_POST-PROCESSING_CHAIN/` | The flux post-processing per instrument. `IRGA72/`: the chain input (`00`, Level-1 fluxes and meteo), `NEE`, `LE` with `ET`, and `H` (`05`, `25`, `35`), merged by `99`; the input of the FP2026.1 u\* threshold detection in `USTAR_DETECTION_2016-2024/`. `IRGA75/`: the same chain for the open-path LI-7500, with the open-path correction (`01`) after the input (`00`), its checks, and the FP2026.1 detection input in `USTAR_DETECTION_2005-2019/`. At the stage level, `99_FPPC_MERGED` joins both analysers into one record and `USTAR_THRESHOLD_DETECTION` detects the current u\* thresholds. |
 | `80_FINALIZE/` | Collects the Level-1 fluxes, the meteo of `10_METEO/30_PRODUCTS/99` and the flux post-processing into one file (`10`), from which the release datasets are cut (`20`: FP2026.1). |
 | `90_OVERVIEW/` | Dataset-wide overview notebooks, and the two generators for the standalone HTML products: 23 meteo dashboards, one per variable or soil depth, and the calendar explorer. |
 
 Stages that process both analysers split into `IRGA72/` and `IRGA75/`
-subfolders.
+subfolders, except `20_L1_FLUXES/`.
 
 ### Data files live outside this repository
 
