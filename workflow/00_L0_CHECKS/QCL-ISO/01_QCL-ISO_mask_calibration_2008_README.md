@@ -60,7 +60,7 @@ The script uses 1-s medians of the QCL CO2 (`CO2_CALIBRATED`, ppm). It applies t
 | Records | 55,059,880, of which 5,625,879 are masked (10.2 %) |
 | Zero-air dips (rule 1) | 914 dips in 605 hours |
 | Departures from ambient air (rule 2) | 216 intervals, 13,013 s in total, longest 393 s |
-| Half-hours with masked records | 793. The median masked part is 18.6 %. 20 half-hours have more than 25 % masked. EddyPro rejects these half-hours (`max_lack=25`). |
+| Half-hours with masked records | 793. The median masked part is 18.6 %. 20 half-hours have more than 25 % masked. EddyPro rejects these half-hours (`max_lack=25`). In the Level-1 run of 23 December 2026 it also rejected about 130 half-hours with 24.9 to 25.0 % masked (two zero-air steps per calibration). |
 
 The calibration interval is not the same in the full period:
 

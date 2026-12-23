@@ -1092,9 +1092,9 @@ In order. Each item is blocked by the one above it, except that the flux items
     every hour, 10 Hz, valid 16 May to 17 Jun 2008 (published fluxes from 22 May). **2005 (`QCL-L`) is
     weak:** CO2 on the 13CO2 line, not calibrated, probably wet, valid 12 Oct to 4 Nov 2005. `2005_2` and
     `2008_3` hold no QCL data. Setup, coverage and the papers: `docs/Yearly_Notes.md` (2005, 2008).
-    Open conflict: the published regression (Sturm et al. 2012, QCLAS = 1.023 x LI-7500 + 1.11, LI-7500
-    with WPL only) gives an uncorrected daytime bias of about -0.7 umol m-2 s-1; `raw_hf_2026-11-09`
-    gives about -3.7 for the same weeks. Next steps, in this order:
+    Goal (user, 23 Dec 2026): calculate the 2008 QCL fluxes as well as possible and compare them directly
+    with the LI-7500. The published regression is not a criterion and is not followed up. Next steps, in
+    this order:
     1. Convert `2008_2` again with the fixed bico data blocks (bico commits `146d8ca`, `d7471ba`)
        into a new folder. Columns are then `[QCL-ISO]`, CO2 in ppm. **Binaries copied 21 Dec 2026**
        to `F:\CURRENT\LAE_FP\2008_2_QCL\1-BICO\bin`: all files from `2008051617.b52` to
@@ -1122,9 +1122,11 @@ In order. Each item is blocked by the one above it, except that the flux items
        `workflow/00_L0_CHECKS/QCL-ISO/01_QCL-ISO_mask_calibration_2008_README.md`.
        Result: 10.2 % of the records masked; 914 zero-air dips in 605 hours, 216 departures. Usually
        one calibration per hour; from 22 to 30 May one every 30 min; from 5 to 10 Jun two zero-air
-       steps per calibration (113 s apart, the masks overlap). 20 half-hours have more than 25 %
-       masked, and EddyPro rejects them. **Open:** from 18 to 22 May, and in some later hours, there
-       are 3 to 8 dips per hour. Examine these hours before step 4.
+       steps per calibration (113 s apart, the masks overlap). From 23 May, 147 half-hours have more
+       than 24 % masked, nearly all from the double zero-air steps, and EddyPro rejects 144 of them (step 4).
+       From 18 to 22 May there are 3 to 8 dips per hour (not in the Level-1 period). **Checked 23 Dec
+       2026 from 23 May:** the mask misses almost nothing. Only 5 half-hours with a flux have 5 s or more
+       beyond 15 ppm from the running median, all with a wet LI-7500 (AGC above 70).
     3. Run fluxrun on the masked copies with the project
        `F:\CURRENT\LAE_FP\2008_2+3\2-FLUXRUN\CH-LAE_2008_2+3_[QCL-ISO]_HS50-B_IRGA75-A_QCL-ISO.eddypro`
        (CO2 column 22 in ppm, H2O from the LI-7500, lag 3-10 s, Fratini in-situ, `max_lack=25`,
@@ -1154,7 +1156,20 @@ In order. Each item is blocked by the one above it, except that the flux items
        correction after Horst and Lenschow, crosswind and vertical (`horst_lens=2`), and air temperature
        from the biomet Ta (`biom_ta=3`, not the LI-7500 box temperature), both years. `fluxrunsettings.yaml` in both
        folders points to these files, prefix `CH-LAE_2008_2_QCL` and `CH-LAE_2005_3_QCL` (no `LEVEL-1`).
-       **Both runs started 21 Dec 2026.** Start:
+       **Runs done and checked 23 Dec 2026 (2005 final, 2008 once more, step 4):** `CH-LAE_2008_2_QCL_FR-20261223-131017` and
+       `CH-LAE_2005_3_QCL_FR-20261223-131037`; FLUXNET files in `00_DATA/QCL-Level-1_fluxnet_2005+2008`
+       (identical to the originals). They replace the runs of 21 Dec, in which EddyPro used Moncrieff
+       for both years, because Fratini needs the full w/Ts cospectra (`out_full_cosp_w_ts=1`, set 23 Dec).
+       - **2008: Fratini applied.** CO2 cut-off frequency 0.64 Hz (410 spectra), equal to a time constant
+         of 0.25 s, the value in the `.metadata`. Median CO2 correction factor 1.024 (Moncrieff: 1.038).
+       - **2005: Moncrieff applied (EddyPro Error 69).** The spectral assessment fails: no H2O
+         cut-off frequency in any RH class, and 41 Hz for CO2. The QCL noise is as large as the CO2 signal
+         from about 0.2 Hz. A narrower fit range (tested to 0.15-1 Hz) does not help. All values are the
+         same as in the run of 21 Dec; median CO2 correction factor 1.045. `horst_lens=2` has no effect in 2005.
+         **Decided 23 Dec 2026: keep Moncrieff for 2005**; a new run cannot give a better correction.
+       - Both: lags in the windows, same sonic values as the LI-7500 runs, no effect of the 2008
+         calibration mask. The LI-7500 CO2 is not usable on 4-8, 11 and 16-17 June 2008 (AGC up to 94,
+         normally 50): filter on the AGC. Comparison: step 4. Start:
        `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN` (and `2005_3_QCL`).
        Checks: `workflow/00_L0_CHECKS/QCL/` (below). In
        `F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`. It finds the lag of the QCL; the Level-1 run with
@@ -1171,9 +1186,22 @@ In order. Each item is blocked by the one above it, except that the flux items
        the GUI reads its own settings file: `start_fluxrun.bat -f F:\CURRENT\LAE_FP\2008_2_QCL\2-FLUXRUN`.
        That `start_fluxrun.bat` now points to `F:\dev\fluxrun`. The copies in the other period
        folders still point to `F:\dev\flux\fluxrun`, which does not exist.
-    4. Check the run against the published regression on flag-2 half-hours from 23 May (the paper
-       starts on 22 May; the 2008 Level-1 period starts on 23 May, step 3). Explain the
-       conflict with `raw_hf_2026-11-09` before any test of opco.
+    4. **Final checks of the 2008 fluxes (23 Dec 2026):**
+       - **Half-hours lost to the mask.** From 5 to 10 June and on 15 to 17 June the double
+         calibration masks 24.9-25.0 % of the first half-hour of each hour, just at `max_lack=25`. EddyPro
+         rejects them; 72 of them have a good LI-7500 (51 by day). **`max_lack=30` set in the
+         2008 project on 23 Dec 2026** (2005 stays at 25); to do: run 2008 again and replace its FLUXNET file.
+         It can recover up to 136 half-hours. Compare them with the others before use.
+       - **Leave out 10 June 2008 10:30 and 11:00.** The QCL read 505-520 ppm from 10:31 to 11:00, after a
+         data gap, and went back to 380 ppm after the calibration at 11:01.
+       - **Keep 8 June 18:00 to 10 June 10:00.** The QCL CO2 is about 15 ppm lower than the LI-7500, but
+         the offset is steady and the fluxes agree (slope 0.97, r2 0.99, 16 half-hours).
+       - **Estimated settings.** With Fratini, the tube length, tube diameter and time constant do not
+         change the QCL CO2 flux. The separation (20 cm north, estimate) adds 0.8 % by day and 1.3 % at
+         night; 40 cm would add 1.7 % and 2.6 %.
+       - Result of the run of 23 Dec (AGC <= 55, `SSITC` 0, reduced major axis): 2008 QCL = 0.99 x
+         LI-7500 + 0.91 (r2 0.93, 253 half-hours). 2005 QCL = 0.91 x LI-7500 + 1.53 (r2 0.92, 134
+         half-hours, CO2 gain 1).
     5. Build the third comparison notebook in `25_L1.1_OPEN-PATH_CORRECTION/` with the code of `01` and
        `02` (QCL against the LI-7500, uncorrected, opco and the head model). Summer only, about 200
        daytime half-hours.
