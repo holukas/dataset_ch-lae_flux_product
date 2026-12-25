@@ -1659,19 +1659,89 @@ In order. Each item is blocked by the one above it, except that the flux items
       - the -1.1 µmol m-2 s-1 left on cold days in unsaturated air in 2016-2017 (2010-2011: -0.3);
       - the mechanism: heat in the path, or a CO2-specific response of the head; testable with the
         20 Hz data of 2016-2017.
-    - **Next.** Tests 1 and 2 are independent. Order (decided 19 Dec 2026): test 2 (QCL) first, then
-      test 1.
-      1. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
+    - **Names of the corrections (decided 24 Dec 2026).** "opco" is only the software package.
+      - **TREE:** the correction of the current product, called opco so far (`opco.physmodel`).
+      - **HLINE:** `a + b H`, by day and at night (`LinearBias` in `opco.biasmodels`).
+      - **HEAD:** the head model (`HeadBiasModel` in `opco.selfheat_physics`).
+      - **BURBA:** the published terms of Burba et al. (2008), B08 so far (`opco.literature`).
+      - **SCOP:** the u* classes of FP2021 (diive `ScopOptimizer`; in opco `ClassScale` with
+        `bulk_surface_heat`).
+      - **+HUMID:** add-on, the humid offset (`OffsetBias`), for example HLINE+HUMID. **NONE:** no
+        correction.
+      - To do: use the names in the docs and the stage 25 notebooks, and in opco. The column
+        `FC_L1.1_OPCO` is renamed with the rerun of the chain. Older entries of this plan keep "opco" for
+        TREE.
+    - **New structure of stage 25 (decided 24 Dec 2026): one notebook per question, not per period.** Each
+      notebook starts with the question, the result and the decision.
+      - `10` reference pairs: one file with all periods and the filters as flags. **Done 24 Dec 2026.**
+      - `11` CO2 error of the LI-7500 without correction. Replaces `01`, `02` and the first half of `07`.
+        **Done 24 Dec 2026.**
+      - `20` published corrections: BURBA, SCOP, BULK, WANG, OECHEL (from `03`); `21` HLINE (from `03`,
+        `05`); `22` HEAD (from `04`); `23` humid air (from `04`, `05`).
+      - `30` all corrections, each tested in a period it was not fitted on (from `05`, `07`); `31` annual sums
+        2016-2017 after the full chain.
+      - `40` H2O flux (from `06`).
+      - `99` final correction: fit on all periods, write the corrected flux for the chain. TREE
+        (`30_.../IRGA75/01`) moves here later.
+      - `01` to `07` stay until the new notebooks give the same main results. Then they go to `_archive/`, and
+        the docs pages get new links and figures.
+      - **First findings of `11`:** by day the error is largest in calm air and smaller with more wind, in all
+        three periods; HEAD has a wind term, HLINE does not. In humid air the large error starts at a
+        relative humidity of about 99 %, not 95 %, and mainly below 5 °C (-5 to -6.5 umol m-2 s-1 at
+        night and in weak sun). The +HUMID limit of 95 % is therefore too low; to be tested in `23`.
+    - **Models in opco (checked 25 Dec 2026 at `02224dd`):** `opco.corrections`, eight corrections by name
+      (`get_correction("HEAD+HUMID")`), all run on the CH-LAE record and the pairs of `10`. The humidity limit
+      is the setting `humid_rh`. New are three that need no reference: **BULK** (published bulk heating term),
+      **WANG** (a line on `H` from cold-season LI-7500 data) and **OECHEL** (BURBA with another mix for the
+      lower window).
+      - First look, mean difference by day in 2008 / 2010-11 / 2016-17 (umol m-2 s-1), each fitted without the
+        tested period: none -1.81 / -2.29 / -2.81, HLINE +0.32 / +0.13 / -0.59, HEAD +0.33 / -0.22 / -0.58,
+        TREE +0.99 / +0.67 / -0.92, SCOP +0.68 / +0.75 / -0.90. No fit: BULK (Jarvi) 0.00 / -0.34 / -1.19,
+        BURBA -1.01 / -1.41 / -1.93. +HUMID with a limit of 99 % does not help clearly.
+      - HEAD needs `LW_IN`: missing in 2004, in 74 % of 2005 and in 6-16 % of 2006-2015. `predict(fallback=)`
+        takes HLINE there and marks these half-hours.
+    - **Air temperature for all corrections (decided 24 Dec 2026): `TA_T1_47_1_HOMOGENIZED_gfXG`.** The raw
+      series is 1.32 K lower before 21 Jan 2016. `03` to `07` used it for HEAD, SCOP and BURBA, so their
+      numbers change a little. `10` holds the homogenized series as `TA`.
+    - **To fix before `31` and the final run:** the flux chain does not run with the current diive. diive
+      removed the Hampel option `by_time_of_day` on 22 Dec 2026 (`6165239e`); the `IRGA72` and `IRGA75`
+      chains and the u* detection use it.
+    - **Filters for the final correction (decided 24 Dec 2026).** Fit on lightly filtered data, judge on
+      fully filtered data.
+      - **Fit:** leave out only half-hours in which an instrument did not work properly: `SSITC` above 1,
+        rain, bad periods of the reference, and an LI-7500 AGC outside 40-65 % (as in the chain; new for
+        2010-2011 and 2016-2017, where it removes 1-2 % of the pairs).
+      - **Not for the fit:** the u* filter, because both analysers see the same air and the correction is
+        applied before that filter; and the outlier removal, because it removes the half-hours with the
+        largest LI-7500 error, so the error would look too small.
+      - **Judge:** fit the correction without 2016-2017, run the LI-7500 of these two years through the full
+        chain (filters, gap filling), and compare its annual sums with the LI-7200. This also shows how
+        much of the error in humid air is left after the outlier removal and the gap filling.
+      - **Check (24 Dec 2026, scratch):** the AGC filter and u* >= 0.32 m s-1 do not change the
+        conclusions. Mean difference to the reference with the notebook filters / with AGC and u*
+        (umol m-2 s-1): opco +0.50 / +0.67 (2010-2011), -0.12 / -0.09 (2016-2017, its training period),
+        +0.92 / +0.95 (2008); `a + b H`, fitted on the other periods, -0.13 / 0.00, -0.52 / -0.42,
+        +0.42 / +0.41. The error in humid air (RH >= 95 %) stays at about -2 umol m-2 s-1 in 2010-2011
+        and 2016-2017, so it reaches the chain.
+    - **Next.**
+      1. **Next step (noted 25 Dec 2026): build notebooks `20` to `23` and `30` with the models of opco,** on
+         the pairs of `10`, in the style of `10` and `11` (question, result, decision at the top).
+         - `20`: published corrections. `21`: HLINE. `22`: HEAD, with HLINE where `LW_IN` is missing. `23`:
+           humid air: +HUMID, or remove the half-hours; limit near 99 %, below 5 °C. `30`: all corrections,
+           each tested in a period it was not fitted on.
+         - Needed in opco for equal weights of the three periods: weights in `Correction.fit`. Without them,
+           2016-17 holds two thirds of the data. Needed for `30` and the final fit, not for `20` to `23`.
+      2. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
          with the tail flagged or with the humid offset. If they differ by less than ±95 gC m-2 per
          year, the simpler one is enough.
-      2. **Done for 2008 (23 Dec 2026, `25/07`, item 17 step 5):** opco over-corrects (k 0.47). The head
+      3. **Done for 2008 (23 Dec 2026, `25/07`, item 17 step 5):** opco over-corrects (k 0.47). The head
          model and `a + b H` are closer to the QCL and do not differ from each other. 2008 does not test the
          cold or the humid tail. Still optional: 2005 as a sensitivity check (item 17, step 6).
-      3. Check the cumulative NEE over the whole record (2004 to the end, LI-7500 then LI-7200) for each
+      4. Check the cumulative NEE over the whole record (2004 to the end, LI-7500 then LI-7200) for each
          candidate and for opco: how the curve looks at the change of analyser (1 Jan 2016), and whether
          its trend changes there. A change of slope at the swap points to a remaining bias of the
          LI-7500 correction. Noted 19 Dec 2026.
-      4. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
+      5. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
          there, let `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
     - **Literature (18 Dec 2026):** self-heating and open-path corrections, all relevant papers read
       in full: `research/reports/selfheating_literature_2026-12/REPORT.md` in the external data
