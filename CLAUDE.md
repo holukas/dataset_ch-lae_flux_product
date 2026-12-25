@@ -119,7 +119,10 @@ The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
 - **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026) holds everything on the open-path
   correction: one comparison notebook per period with a closed-path reference beside the LI-7500
   (`01` ISOFLUX 2010-2011, `02` LI-7200 2016-2017, `07` QCL 2008), built from the same code so only the settings
-  differ. It has no instrument subfolders. opco itself still runs in `30_.../IRGA75/01` and moves
+  differ. It has no instrument subfolders. New structure since 24 Dec 2026, one notebook per question: `10`
+  writes the file with all reference pairs that every other notebook reads, `11` the error without
+  correction, `20`-`23` the methods, `30`-`31` the comparison, `40` H2O, `99` the final correction
+  (`PLAN.md` item 26). `01` to `07` go to `_archive/` once they are replaced. opco itself still runs in `30_.../IRGA75/01` and moves
   here once the correction method is decided (`PLAN.md` item 26).
 
 ## Writing register
