@@ -116,14 +116,13 @@ The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
   The last notebook of a stage or instrument folder is numbered `99` and writes the
   file the next stage reads. `IRGA75` fluxes without the self-heating correction carry
   `noSHC` in their names. `80_FINALIZE/` collects everything into one file.
-- **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026) holds everything on the open-path
-  correction: one comparison notebook per period with a closed-path reference beside the LI-7500
-  (`01` ISOFLUX 2010-2011, `02` LI-7200 2016-2017, `07` QCL 2008), built from the same code so only the settings
-  differ. It has no instrument subfolders. New structure since 24 Dec 2026, one notebook per question: `10`
-  writes the file with all reference pairs that every other notebook reads, `11` the error without
-  correction, `20`-`23` the methods, `30`-`31` the comparison, `40` H2O, `99` the final correction
-  (`PLAN.md` item 26). `01` to `07` go to `_archive/` once they are replaced. opco itself still runs in `30_.../IRGA75/01` and moves
-  here once the correction method is decided (`PLAN.md` item 26).
+- **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026, rebuilt 26 Dec 2026) holds everything on the open-path
+  correction, without instrument subfolders: `00` writes the file with all reference pairs that the other notebooks
+  read, `01`-`03` compare the LI-7500 with the reference of each period, `04` shows the error in all periods,
+  `20`-`23` the corrections, `30`-`32` their comparison, `40` H2O, `99` the final correction. `common.py` holds the shared
+  code; change definitions there, not in a notebook. Notebook names in older `PLAN.md` entries mean the archived ones
+  (`_archive/25_L1.1_OPEN-PATH_CORRECTION/`). TREE, the correction of the current product, still runs in
+  `30_.../IRGA75/01` and moves here once the correction is decided (`PLAN.md` item 26).
 
 ## Writing register
 

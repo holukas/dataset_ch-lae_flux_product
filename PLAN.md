@@ -1671,26 +1671,54 @@ In order. Each item is blocked by the one above it, except that the flux items
       - To do: use the names in the docs and the stage 25 notebooks, and in opco. The column
         `FC_L1.1_OPCO` is renamed with the rerun of the chain. Older entries of this plan keep "opco" for
         TREE.
-    - **New structure of stage 25 (decided 24 Dec 2026): one notebook per question, not per period.** Each
-      notebook starts with the question, the result and the decision.
-      - `10` reference pairs: one file with all periods and the filters as flags. **Done 24 Dec 2026.**
-      - `11` CO2 error of the LI-7500 without correction. Replaces `01`, `02` and the first half of `07`.
-        **Done 24 Dec 2026.**
-      - `20` published corrections: BURBA, SCOP, BULK, WANG, OECHEL (from `03`); `21` HLINE (from `03`,
-        `05`); `22` HEAD (from `04`); `23` humid air (from `04`, `05`).
-      - `30` all corrections, each tested in a period it was not fitted on (from `05`, `07`); `31` annual sums
-        2016-2017 after the full chain.
-      - `40` H2O flux (from `06`).
-      - `99` final correction: fit on all periods, write the corrected flux for the chain. TREE
-        (`30_.../IRGA75/01`) moves here later.
-      - `01` to `07` stay until the new notebooks give the same main results. Then they go to `_archive/`, and
-        the docs pages get new links and figures.
-      - **First findings of `11`:** by day the error is largest in calm air and smaller with more wind, in all
-        three periods; HEAD has a wind term, HLINE does not. In humid air the large error starts at a
-        relative humidity of about 99 %, not 95 %, and mainly below 5 °C (-5 to -6.5 umol m-2 s-1 at
-        night and in weak sun). The +HUMID limit of 95 % is therefore too low; to be tested in `23`.
+    - **Stage 25 rebuilt (26 Dec 2026).** Each notebook starts with why, result and consequence. `common.py` holds the shared
+      code (pairs, opco input, test scheme, plots). The old notebooks `01` to `07`, `10` and `11` are in
+      `_archive/25_L1.1_OPEN-PATH_CORRECTION/`; **older entries of this plan mean these old numbers.**
+      - `00` reference pairs. `01` QCL 2008, `02` ISOFLUX 2010-11, `03` LI-7200 2016-17: the LI-7500 against each
+        reference. `04` the error in all periods.
+      - `20` published corrections, `21` HLINE, `22` HEAD, `23` humid air, `30` all corrections compared, `40` H2O.
+      - `31` annual and cumulative CO2 sums, `32` the winters 2012 to 2016. Still to build: `99` final correction, which writes the
+        corrected flux for the chain. TREE (`30_.../IRGA75/01`) moves here later.
+      - **Fit and test (26 Dec 2026):** fit on 2010-11 and 2016-17, every half-hour counts the same. Weights are not
+        needed: they change the mean correction by 36 (HLINE) and 8 (HEAD) gC m-2 per year. 2008 is only a test.
+    - **Results of the rebuilt notebooks (26 Dec 2026).** Mean error left by day in 2008 / 2010-11 / 2016-17
+      (umol m-2 s-1), never fitted on the tested period:
+      - no correction -1.81 / -2.29 / -2.81; HLINE +0.32 / +0.15 / -0.54; HEAD +0.34 / -0.20 / -0.48; TREE
+        +0.99 / +0.60 / -1.03. Typical size over day and night: 1.72, 0.42, 0.30, 0.72.
+      - **Published corrections:** none has the right size in all periods; BULK is the best (58 to 100 % by day).
+      - **Humid air:** below 5 °C and from RH 99 %, HEAD leaves -5.2 (2010-11, only 183 half-hours) and -3.1
+        (2016-17). +HUMID corrects too much in warm humid air. Without these half-hours the uptake is 2 and 3 % too
+        large instead of 8 and 13 %. They are 5 % of the good half-hours of 2004-2015, 20 % in December. Open: why
+        their share grows from 2-4 % (2004-2007) to 9-11 % (2013, 2014). **Answered in `32`:** weather, MeteoSwiss agrees.
+      - **Annual sums (`31`, gap-filled with MDS, accepted half-hours and storage of the current product):** mean 2004-2015
+        in gC m-2 per year: no correction -550, TREE -21, HLINE -79, HEAD with HLINE -135, **recommended -92** (HEAD with
+        HLINE, without cold, saturated air and without a bad `H`). The rerun of TREE is identical to the MDS series of
+        the chain. The two filters remove 15 % of the accepted half-hours (3 % and 13 %).
+      - **Test against the LI-7200 in 2016 / 2017, all fitted on 2010-11** (LI-7500 minus LI-7200): recommended +61 / -108;
+        HEAD with HLINE without the filters -144 / -233; HLINE -118 / -213, TREE -161 / -210. With the same two filters,
+        HLINE has a mean of +23 and TREE of -93 (recommended -24). **The gain comes from the filters;** the annual sums do
+        not separate HEAD and HLINE. No visible step in January 2016.
+      - **Problem found (`32`, 26 Dec 2026): `H` is often wrong from Dec 2011 to Feb 2016.** In these winters 12 to 20 % of the
+        half-hours at night have |H| above 150 W m-2 (other winters 3 to 6 %; 1,614 W m-2 on 21 Dec 2014 at 15:15). The
+        CO2 flux of the LI-7500 follows `H` there, through the WPL term. This is probably the "switching error" of
+        `docs/L1.1.md`, whose cause was not known. TREE has a term for it, HEAD and HLINE do not.
+        - Effect: CO2 release Nov 2014 to Mar 2015 of 765 gC m-2 with the recommended correction, 406 with TREE; the
+          LI-7200 winters are 310 to 495.
+        - **Fix (decided 27 Dec 2026): the recommended correction uses the CO2 flux only where `H` passed all filters of the
+          `H` chain (`IRGA75/35`).** Winter 2015: 531 gC m-2. November and December 2014 still rise steeply.
+        - Tested without success (scratch): outlier filter (653); leaving out implausible `H` (223, one-sided
+          selection); HEAD plus the full WPL term in weeks with the error (328, but -5 umol m-2 s-1 by day against
+          the references).
+        - Next: raw sonic data of these winters (work machine, `F:\CURRENT\`): temperature spikes, water or ice,
+          cable, settings; what changed about March 2016. If `H` can be repaired, recompute Level 1. If not, add the
+          `k` term of TREE to HEAD in opco. The filters of the product leave 2 to 3 % of such values in `H` (nights,
+          2012-2016).
+      - **H2O:** no self-heating correction, about ±4 %. The QCL of 2008 has no H2O of its own (it is the LI-7500
+        signal). The flux of May 2008 to Dec 2010 can still be about 10 % too high (autumn 2010 only).
+      - **Recommended, not decided:** HEAD, with HLINE where an input is missing (all of 2004, 74 % of 2005, 6-16 %
+        of 2006-2015), and removal of the cold, saturated half-hours and of those with a bad `H`.
     - **Models in opco (checked 25 Dec 2026 at `02224dd`):** `opco.corrections`, eight corrections by name
-      (`get_correction("HEAD+HUMID")`), all run on the CH-LAE record and the pairs of `10`. The humidity limit
+      (`get_correction("HEAD+HUMID")`), all run on the CH-LAE record and the reference pairs. The humidity limit
       is the setting `humid_rh`. New are three that need no reference: **BULK** (published bulk heating term),
       **WANG** (a line on `H` from cold-season LI-7500 data) and **OECHEL** (BURBA with another mix for the
       lower window).
@@ -1702,8 +1730,8 @@ In order. Each item is blocked by the one above it, except that the flux items
         takes HLINE there and marks these half-hours.
     - **Air temperature for all corrections (decided 24 Dec 2026): `TA_T1_47_1_HOMOGENIZED_gfXG`.** The raw
       series is 1.32 K lower before 21 Jan 2016. `03` to `07` used it for HEAD, SCOP and BURBA, so their
-      numbers change a little. `10` holds the homogenized series as `TA`.
-    - **To fix before `31` and the final run:** the flux chain does not run with the current diive. diive
+      numbers change a little. The pair file holds the homogenized series as `TA`.
+    - **To fix before the final run:** the flux chain does not run with the current diive. diive
       removed the Hampel option `by_time_of_day` on 22 Dec 2026 (`6165239e`); the `IRGA72` and `IRGA75`
       chains and the u* detection use it.
     - **Filters for the final correction (decided 24 Dec 2026).** Fit on lightly filtered data, judge on
@@ -1724,24 +1752,15 @@ In order. Each item is blocked by the one above it, except that the flux items
         +0.42 / +0.41. The error in humid air (RH >= 95 %) stays at about -2 umol m-2 s-1 in 2010-2011
         and 2016-2017, so it reaches the chain.
     - **Next.**
-      1. **Next step (noted 25 Dec 2026): build notebooks `20` to `23` and `30` with the models of opco,** on
-         the pairs of `10`, in the style of `10` and `11` (question, result, decision at the top).
-         - `20`: published corrections. `21`: HLINE. `22`: HEAD, with HLINE where `LW_IN` is missing. `23`:
-           humid air: +HUMID, or remove the half-hours; limit near 99 %, below 5 °C. `30`: all corrections,
-           each tested in a period it was not fitted on.
-         - Needed in opco for equal weights of the three periods: weights in `Correction.fit`. Without them,
-           2016-17 holds two thirds of the data. Needed for `30` and the final fit, not for `20` to `23`.
-      2. Run the candidates over 2004-2015 and compare the annual sums: head model or `a + b H`, each
-         with the tail flagged or with the humid offset. If they differ by less than ±95 gC m-2 per
-         year, the simpler one is enough.
-      3. **Done for 2008 (23 Dec 2026, `25/07`, item 17 step 5):** opco over-corrects (k 0.47). The head
-         model and `a + b H` are closer to the QCL and do not differ from each other. 2008 does not test the
-         cold or the humid tail. Still optional: 2005 as a sensitivity check (item 17, step 6).
-      4. Check the cumulative NEE over the whole record (2004 to the end, LI-7500 then LI-7200) for each
-         candidate and for opco: how the curve looks at the change of analyser (1 Jan 2016), and whether
-         its trend changes there. A change of slope at the swap points to a remaining bias of the
-         LI-7500 correction. Noted 19 Dec 2026.
-      5. Decide the correction. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
+      1. **Docs:** `L1.1_Reference_Tests.md` and `L1.1_Approaches.md` still link the archived notebooks and show their
+         figures and numbers. Rewrite both on the new notebooks **before the next docs build** (the archive is not
+         staged, so the links would be dead), and draw the figures in the new notebooks.
+      2. Fix the flux chain for the current diive (see above) and run it with the recommended correction (quality filters
+         and XGBoost gap filling). `31` uses the filters of the current product and MDS, so its sums are not final.
+      3. Decide before 2008: is the heat scale 0.6 of TREE still needed with HEAD?
+      4. **Done 26 Dec 2026 (`31`):** cumulative NEE over the whole record, no visible change of slope in January 2016. Repeat
+         with the final chain.
+      5. Decide the correction, build `99`. Then step 2 of stage 25: move opco (`30_.../IRGA75/01`) and its tests
          there, let `30_.../IRGA75/00` read the output of 25, and update the `L1.1` links.
     - **Literature (18 Dec 2026):** self-heating and open-path corrections, all relevant papers read
       in full: `research/reports/selfheating_literature_2026-12/REPORT.md` in the external data
