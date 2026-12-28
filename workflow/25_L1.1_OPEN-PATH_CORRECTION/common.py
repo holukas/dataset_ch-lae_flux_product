@@ -128,6 +128,14 @@ def class_means(d, col, bins, values, n_min=25):
 
 # --- plots and tables ----------------------------------------------------------------------------
 
+def save_docs(fig, name):
+    """Write the figure to docs/images/ for a docs page. Call before figcap, so the caption is not in the file."""
+    folder = Path(__file__).resolve().parents[2] / 'docs' / 'images'
+    if folder.is_dir():
+        fig.savefig(folder / f'{name}.png', dpi=130)
+        print(f"written: docs/images/{name}.png")
+
+
 def figcap(fig, text, width=150):
     """Place a caption under a figure drawn with a layout engine. Call after the last axes."""
     width = min(width, max(40, int(14.5 * fig.get_size_inches()[0])))
