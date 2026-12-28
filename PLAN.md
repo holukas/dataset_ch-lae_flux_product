@@ -1765,6 +1765,10 @@ In order. Each item is blocked by the one above it, except that the flux items
          and XGBoost gap filling). `31` uses the filters of the current product and MDS, so its sums are not final.
          Check the removal of cold, saturated air with XGBoost: an earlier test removed these nights at RH 99.5 % and widened the gap to
          the LI-7200 by 29 to 127 gC m-2 per year (`docs/Issues.md`).
+         - **Reminder (user, 28 Dec 2026): when the final fluxes exist, update the section "Effect on the annual sums" of
+           `docs/L1.1_Open_Path_Issues.md`** (cumulative plot `L1.1_OP_cumulative.png`, table, text, "Preliminary" box). Draw the plot
+           from the final fluxes; keep the uncorrected LI-7500 line and the LI-7200 from 2016. Also update `L1.1_Reference_Tests.md`
+           (annual sums).
       3. Decide before 2008: is the heat scale 0.6 of TREE still needed with HEAD?
       4. **Done 26 Dec 2026 (`31`):** cumulative NEE over the whole record, no visible change of slope in January 2016. Repeat
          with the final chain.
