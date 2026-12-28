@@ -1717,8 +1717,8 @@ In order. Each item is blocked by the one above it, except that the flux items
           2012-2016).
       - **Better treatment of humid air? (28 Dec 2026, `research/reports/humid_air_ideas_2026-12/REPORT.md`)** The LI-7500 loses
         the CO2 signal in cold, saturated air (probably water in the path or on the windows), so no correction works;
-        keep deleting. The night repair of a bad `H` is part of `31` since 28 Dec 2026. Still to test: a fill with XGBoost and fog
-        drivers.
+        keep deleting. The night repair of a bad `H` is part of `31` since 28 Dec 2026. A fill with XGBoost and fog
+        drivers was tested on 28 Dec 2026 and is worse (see Next, point 2).
       - **H2O:** no self-heating correction, about ±4 %. The QCL of 2008 has no H2O of its own (it is the LI-7500
         signal). The flux of May 2008 to Dec 2010 can still be about 10 % too high (autumn 2010 only).
       - **Recommended, not decided:** HEAD, with HLINE where an input is missing (all of 2004, 74 % of 2005, 6-16 %
@@ -1763,12 +1763,22 @@ In order. Each item is blocked by the one above it, except that the flux items
          from the stage 25 notebooks (`save_docs` in `common.py`).
       2. Fix the flux chain for the current diive (see above) and run it with the recommended correction (quality filters
          and XGBoost gap filling). `31` uses the filters of the current product and MDS, so its sums are not final.
-         Check the removal of cold, saturated air with XGBoost: an earlier test removed these nights at RH 99.5 % and widened the gap to
-         the LI-7200 by 29 to 127 gC m-2 per year (`docs/Issues.md`).
+         **Gap filling tested (28 Dec 2026, `research/reports/gap_filling_test_2026-12/REPORT.md`):** for the LI-7500, MDS is closer to
+         the LI-7200 than XGBoost (filled minus measured LI-7200 -0.55 against -1.13 umol m-2 s-1; sums 2016 / 2017 +29 / -70 against
+         -40 / -224 gC m-2). Fog drivers make XGBoost worse. Removing cold, saturated air helps with both methods. **Decided by the user:
+         one method for the whole record, XGBoost.** Joint model tested (28 Dec 2026, part 2 of the report): XGBoost trained on the own
+         years plus the wet half-hours of the LI-7200 years, separate day and night models, 300 trees, several seeds. Filled minus
+         reference -0.45 (2016-17) and -2.06 (2010-11, ISOFLUX), as good as MDS (-0.55 / -2.07) and better than the chain setup
+         (-1.05 / -2.80). It also works for the LI-7200. Next: build it into diive, then test it with the chain. Check the tree
+         selection of diive too: 60 to 80 trees pull the fill towards uptake.
          - **Reminder (user, 28 Dec 2026): when the final fluxes exist, update the section "Effect on the annual sums" of
            `docs/L1.1_Open_Path_Issues.md`** (cumulative plot `L1.1_OP_cumulative.png`, table, text, "Preliminary" box). Draw the plot
            from the final fluxes; keep the uncorrected LI-7500 line and the LI-7200 from 2016. Also update `L1.1_Reference_Tests.md`
            (annual sums).
+         - **Work machine, open: check the raw sonic temperature of the winters 2012 to 2016** (Dec 2011 to Feb 2016). Look at a few bad
+           half-hours first, for example 21 Dec 2014, 05:15 (`H` 901 W m-2) and 15:15 (1,614 W m-2). If the temperature can be repaired, run
+           EddyPro again for these periods; this replaces the night repair of `31`. The self-heating correction itself stays on the
+           30-min fluxes. Not a condition for the final chain run, but do it before the release if possible.
       3. Decide before 2008: is the heat scale 0.6 of TREE still needed with HEAD?
       4. **Done 26 Dec 2026 (`31`):** cumulative NEE over the whole record, no visible change of slope in January 2016. Repeat
          with the final chain.
