@@ -1691,21 +1691,23 @@ In order. Each item is blocked by the one above it, except that the flux items
         large instead of 8 and 13 %. They are 5 % of the good half-hours of 2004-2015, 20 % in December. Open: why
         their share grows from 2-4 % (2004-2007) to 9-11 % (2013, 2014). **Answered in `32`:** weather, MeteoSwiss agrees.
       - **Annual sums (`31`, gap-filled with MDS, accepted half-hours and storage of the current product):** mean 2004-2015
-        in gC m-2 per year: no correction -550, TREE -21, HLINE -79, HEAD with HLINE -135, **recommended -92** (HEAD with
-        HLINE, without cold, saturated air and without a bad `H`). The rerun of TREE is identical to the MDS series of
-        the chain. The two filters remove 15 % of the accepted half-hours (3 % and 13 %).
-      - **Test against the LI-7200 in 2016 / 2017, all fitted on 2010-11** (LI-7500 minus LI-7200): recommended +61 / -108;
-        HEAD with HLINE without the filters -144 / -233; HLINE -118 / -213, TREE -161 / -210. With the same two filters,
-        HLINE has a mean of +23 and TREE of -93 (recommended -24). **The gain comes from the filters;** the annual sums do
-        not separate HEAD and HLINE. No visible step in January 2016.
+        in gC m-2 per year: no correction -550, TREE -21, HLINE -79, HEAD with HLINE -135, **recommended -62**. The rerun of
+        TREE is identical to the MDS series of the chain.
+      - **Recommended correction (28 Dec 2026):** HEAD, with HLINE where an input is missing; no half-hours below 5 °C and from RH
+        99 %; a bad `H` replaced at night by the gap-filled `H` (WPL heat term), by day the half-hour removed. The extra steps
+        remove 9 % of the accepted half-hours and repair 6 %.
+      - **Test against the LI-7200 in 2016 / 2017, all fitted on 2010-11** (LI-7500 minus LI-7200): recommended +29 / -70;
+        HEAD with HLINE without the extra steps -144 / -233; HLINE -118 / -213, TREE -161 / -210. With the same steps, HLINE
+        +70 / -32 and TREE -25 / -149. **The gain comes from the extra steps;** the annual sums do not separate HEAD and HLINE.
+        No visible step in January 2016.
       - **Problem found (`32`, 26 Dec 2026): `H` is often wrong from Dec 2011 to Feb 2016.** In these winters 12 to 20 % of the
         half-hours at night have |H| above 150 W m-2 (other winters 3 to 6 %; 1,614 W m-2 on 21 Dec 2014 at 15:15). The
         CO2 flux of the LI-7500 follows `H` there, through the WPL term. This is probably the "switching error" of
         `docs/L1.1.md`, whose cause was not known. TREE has a term for it, HEAD and HLINE do not.
-        - Effect: CO2 release Nov 2014 to Mar 2015 of 765 gC m-2 with the recommended correction, 406 with TREE; the
+        - Effect: CO2 release Nov 2014 to Mar 2015 of 765 gC m-2 with HEAD and HLINE but without a treatment of `H`, 406 with TREE; the
           LI-7200 winters are 310 to 495.
-        - **Fix (decided 27 Dec 2026): the recommended correction uses the CO2 flux only where `H` passed all filters of the
-          `H` chain (`IRGA75/35`).** Winter 2015: 531 gC m-2. November and December 2014 still rise steeply.
+        - **Fix (decided 28 Dec 2026):** repair at night, removal by day (by day the repair leaves -3.7 / -2.8 umol m-2 s-1 in
+          winter). Winter 2015: 474 gC m-2; winter 2012: 564, above the LI-7200 range.
         - Tested without success (scratch): outlier filter (653); leaving out implausible `H` (223, one-sided
           selection); HEAD plus the full WPL term in weeks with the error (328, but -5 umol m-2 s-1 by day against
           the references).
@@ -1713,6 +1715,10 @@ In order. Each item is blocked by the one above it, except that the flux items
           cable, settings; what changed about March 2016. If `H` can be repaired, recompute Level 1. If not, add the
           `k` term of TREE to HEAD in opco. The filters of the product leave 2 to 3 % of such values in `H` (nights,
           2012-2016).
+      - **Better treatment of humid air? (28 Dec 2026, `research/reports/humid_air_ideas_2026-12/REPORT.md`)** The LI-7500 loses
+        the CO2 signal in cold, saturated air (probably water in the path or on the windows), so no correction works;
+        keep deleting. The night repair of a bad `H` is part of `31` since 28 Dec 2026. Still to test: a fill with XGBoost and fog
+        drivers.
       - **H2O:** no self-heating correction, about ±4 %. The QCL of 2008 has no H2O of its own (it is the LI-7500
         signal). The flux of May 2008 to Dec 2010 can still be about 10 % too high (autumn 2010 only).
       - **Recommended, not decided:** HEAD, with HLINE where an input is missing (all of 2004, 74 % of 2005, 6-16 %
@@ -1752,11 +1758,13 @@ In order. Each item is blocked by the one above it, except that the flux items
         +0.42 / +0.41. The error in humid air (RH >= 95 %) stays at about -2 umol m-2 s-1 in 2010-2011
         and 2016-2017, so it reaches the chain.
     - **Next.**
-      1. **Docs:** `L1.1_Reference_Tests.md` and `L1.1_Approaches.md` still link the archived notebooks and show their
-         figures and numbers. Rewrite both on the new notebooks **before the next docs build** (the archive is not
-         staged, so the links would be dead), and draw the figures in the new notebooks.
+      1. **Docs, done 28 Dec 2026, not built:** new page `L1.1_Open_Path_Issues.md` (all open-path problems, solutions, recommended
+         correction), `L1.1_Reference_Tests.md` rewritten on the new notebooks, links in the other pages updated. The figures come
+         from the stage 25 notebooks (`save_docs` in `common.py`).
       2. Fix the flux chain for the current diive (see above) and run it with the recommended correction (quality filters
          and XGBoost gap filling). `31` uses the filters of the current product and MDS, so its sums are not final.
+         Check the removal of cold, saturated air with XGBoost: an earlier test removed these nights at RH 99.5 % and widened the gap to
+         the LI-7200 by 29 to 127 gC m-2 per year (`docs/Issues.md`).
       3. Decide before 2008: is the heat scale 0.6 of TREE still needed with HEAD?
       4. **Done 26 Dec 2026 (`31`):** cumulative NEE over the whole record, no visible change of slope in January 2016. Repeat
          with the final chain.
