@@ -66,6 +66,20 @@ current processing, `FLAG_FLUX_SOURCE` gives the analyser of each half-hour.
 [Current processing](Current_Processing.md#what-it-adds) lists the LI-7500 data that the record
 leaves out.
 
+[Problems of the open-path fluxes](L1.1_Open_Path_Issues.md) gives an overview of all known problems of the LI-7500
+and their solutions. The sections below give the details.
+
+## The heat flux of the winters 2012 to 2016 is often wrong {#wrong-heat-flux}
+
+This concerns `H` and `NEE` of the LI-7500 from December 2011 to February 2016. In these winters, 12 to 20 % of the
+measured `H` values at night are implausible (above 150 or below -150 W m^-2^), against 3 to 6 % in the other winters. The
+filters of the chain remove most of them from `H`: 2 to 3 % are left. But the CO~2~ flux of the LI-7500 is calculated with the
+measured `H`, so it is wrong in these half-hours too. The cause in the sonic anemometer is not known.
+
+The current processing does not treat this problem. TREE, the correction of [Level 1.1](L1.1.md), removes a part of the error. The recommended correction
+repairs it at night and removes the half-hours by day
+([Problems of the open-path fluxes](L1.1_Open_Path_Issues.md#wrong-h)).
+
 ## The storage term of the LI-7500 drifts
 
 This issue concerned `NEE` and the storage term of 2004-2017 in the first LI-7500 runs of the
@@ -201,9 +215,10 @@ What this means for the data:
 - Do not compare LI-7500 and LI-7200 nights selected by a relative humidity near saturation. The
   selection differs between the two humidity probes.
 
-This issue is not resolved yet. These changes are under test: a nighttime term of the Level-1.1
-correction driven by cloud cover, a cloud-cover driver for the gap-filling and a screen of
-wet-window records.
+This issue is not resolved in the current processing. The tests of December 2026 recommend to remove all half-hours below 5 °C with a
+relative humidity of 99 % or more, because the LI-7500 loses the CO~2~ signal there
+([Problems of the open-path fluxes](L1.1_Open_Path_Issues.md#cold-saturated-air)). With the MDS gap-filling, this brings the annual
+sums closer to the LI-7200. The earlier test above, with XGBoost, gave the opposite. The full chain must show which result holds.
 
 ## Biases of the LI-7500 NEE against a climate baseline
 

@@ -77,11 +77,13 @@ investigation of the LI-7500 years continues. The annual sums of 2004-2007 carry
 uncertainty from the range of that scale, 0.4 to 1.0 ([Level 1.1](L1.1.md#known-limitations)).
 The early years are the least certain of the record. They carry no flag.
 [Comparisons of the LI-7500 years](IRGA75_Comparisons.md) compares them with FLUXNET and with
-published estimates. [Tests against closed-path references](L1.1_Reference_Tests.md) gives the
-tests of the open-path correction against two closed-path analysers.
+published estimates. [Problems of the open-path fluxes](L1.1_Open_Path_Issues.md) collects all known problems and gives the
+recommended correction, which the chain does not use yet.
 
 [Issues](Issues.md) describes the known limitations of the LI-7500 years:
 
+- **Heat flux of the winters 2012 to 2016.** The measured `H` is often wrong from December 2011 to February 2016. This
+  also disturbs the CO~2~ flux of the LI-7500 ([Issues](Issues.md#wrong-heat-flux)).
 - **Storage term.** Wet or blocked windows make the LI-7500 read too high a CO~2~ concentration.
   Its storage term does not sum to about zero over a year
   ([Issues](Issues.md#the-storage-term-of-the-li-7500-drifts)). The chain screens the

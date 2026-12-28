@@ -216,7 +216,7 @@ by night, from every half-hour, separately before and from 2008. The row below t
 correction in the same way, with its monthly median (first value) or mean (second value). Both
 rows are approximations. {#tbl-seasons}
 
-- **The correction explains most of the difference.** opco as applied adds about
+- **The correction explains most of the difference.** TREE, the correction as applied, adds about
   +526 gC m-2 per year, and the correction of @etzold_carbon_2011 about +214 to +308. With their
   correction, this product gives -210 to -116 per year against their -418, and it follows their
   seasonal pattern. About 60 % of the difference of 520 gC m-2 per year is therefore the size of
