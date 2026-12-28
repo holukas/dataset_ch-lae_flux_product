@@ -217,8 +217,9 @@ What this means for the data:
 
 This issue is not resolved in the current processing. The tests of December 2026 recommend to remove all half-hours below 5 °C with a
 relative humidity of 99 % or more, because the LI-7500 loses the CO~2~ signal there
-([Problems of the open-path fluxes](L1.1_Open_Path_Issues.md#cold-saturated-air)). With the MDS gap-filling, this brings the annual
-sums closer to the LI-7200. The earlier test above, with XGBoost, gave the opposite. The full chain must show which result holds.
+([Problems of the open-path fluxes](L1.1_Open_Path_Issues.md#cold-saturated-air)). This brings the annual
+sums closer to the LI-7200, with MDS and with XGBoost ([Gap-filling](L1.1_Open_Path_Issues.md#gap-filling)). The earlier test above used the
+correction TREE and gave the opposite.
 
 ## Biases of the LI-7500 NEE against a climate baseline
 
