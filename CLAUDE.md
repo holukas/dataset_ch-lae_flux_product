@@ -119,7 +119,7 @@ The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
 - **`25_L1.1_OPEN-PATH_CORRECTION/`** (since 18 Dec 2026, rebuilt 26 Dec 2026) holds everything on the open-path
   correction, without instrument subfolders: `00` writes the file with all reference pairs that the other notebooks
   read, `01`-`03` compare the LI-7500 with the reference of each period, `04` shows the error in all periods,
-  `20`-`23` the corrections, `30`-`32` their comparison, `40` H2O, `99` the final correction. `common.py` holds the shared
+  `20`-`23` the corrections, `30`-`32` their comparison, `33` the gap filling, `40` H2O, `99` the final correction. `common.py` holds the shared
   code; change definitions there, not in a notebook. Notebook names in older `PLAN.md` entries mean the archived ones
   (`_archive/25_L1.1_OPEN-PATH_CORRECTION/`). TREE, the correction of the current product, still runs in
   `30_.../IRGA75/01` and moves here once the correction is decided (`PLAN.md` item 26).

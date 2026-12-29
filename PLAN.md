@@ -1769,10 +1769,12 @@ In order. Each item is blocked by the one above it, except that the flux items
          one method for the whole record, XGBoost.** Joint model tested (28 Dec 2026, part 2 of the report): XGBoost trained on the own
          years plus the wet half-hours of the LI-7200 years, separate day and night models, 300 trees, several seeds. Filled minus
          reference -0.45 (2016-17) and -2.06 (2010-11, ISOFLUX), as good as MDS (-0.55 / -2.07) and better than the chain setup
-         (-1.05 / -2.80). It also works for the LI-7200. Next: build it into diive, then test it with the chain. Check the tree
+         (-1.05 / -2.80). It also works for the LI-7200. The model for all years is in stage 25, notebook `33`: mean 2004-2015
+         -35 gC m-2 per year, 2016-2025 +7 (MDS -62 / -87, product XGBoost 2016-2025 -23). Next: check the fill of the LI-7200 years, build it
+         into diive, then test it with the chain. Check the tree
          selection of diive too: 60 to 80 trees pull the fill towards uptake.
          - **Reminder (user, 28 Dec 2026): when the final fluxes exist, update the section "Effect on the annual sums" of
-           `docs/L1.1_Open_Path_Issues.md`** (cumulative plot `L1.1_OP_cumulative.png`, table, text, "Preliminary" box). Draw the plot
+           `docs/L1.1_Open_Path_Issues.md`** (cumulative plot `L1.1_OP_cumulative.png`, drawn by notebook `33`, table, text, "Preliminary" box). Draw the plot
            from the final fluxes; keep the uncorrected LI-7500 line and the LI-7200 from 2016. Also update `L1.1_Reference_Tests.md`
            (annual sums).
          - **Work machine, open: check the raw sonic temperature of the winters 2012 to 2016** (Dec 2011 to Feb 2016). Look at a few bad
